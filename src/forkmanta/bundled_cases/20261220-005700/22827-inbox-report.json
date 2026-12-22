@@ -1,0 +1,168 @@
+{
+  "shared": [
+    {
+      "resource": "table:UHYp0dARdgRIqD2z",
+      "decision": "split-state",
+      "A": [
+        {
+          "node": "Get Classes",
+          "access": "read"
+        },
+        {
+          "node": "Get Class To Book",
+          "access": "read"
+        },
+        {
+          "node": "Increment Class Count",
+          "access": "write"
+        },
+        {
+          "node": "Get Class To Decrement",
+          "access": "read"
+        },
+        {
+          "node": "Decrement Class Count",
+          "access": "write"
+        },
+        {
+          "node": "Insert Class",
+          "access": "write"
+        },
+        {
+          "node": "Get Class For Reminder",
+          "access": "read"
+        }
+      ],
+      "B": [
+        {
+          "node": "Get Classes",
+          "access": "read"
+        },
+        {
+          "node": "Get Class To Book",
+          "access": "read"
+        },
+        {
+          "node": "Increment Class Count",
+          "access": "write"
+        },
+        {
+          "node": "Get Class To Decrement",
+          "access": "read"
+        },
+        {
+          "node": "Decrement Class Count",
+          "access": "write"
+        },
+        {
+          "node": "Insert Class",
+          "access": "write"
+        },
+        {
+          "node": "Get Class For Reminder",
+          "access": "read"
+        }
+      ]
+    },
+    {
+      "resource": "table:KLDvm4aKyMg91i12",
+      "decision": "split-state",
+      "A": [
+        {
+          "node": "Insert Booking",
+          "access": "write"
+        },
+        {
+          "node": "Get My Booking",
+          "access": "read"
+        },
+        {
+          "node": "Mark Booking Cancelled",
+          "access": "write"
+        },
+        {
+          "node": "Get My Bookings",
+          "access": "read"
+        },
+        {
+          "node": "Get Booked Bookings",
+          "access": "read"
+        }
+      ],
+      "B": [
+        {
+          "node": "Insert Booking",
+          "access": "write"
+        },
+        {
+          "node": "Get My Booking",
+          "access": "read"
+        },
+        {
+          "node": "Mark Booking Cancelled",
+          "access": "write"
+        },
+        {
+          "node": "Get My Bookings",
+          "access": "read"
+        },
+        {
+          "node": "Get Booked Bookings",
+          "access": "read"
+        }
+      ]
+    }
+  ],
+  "unknown": [
+    {
+      "side": "A",
+      "node": "Format Classes",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "A",
+      "node": "Decide Booking",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "A",
+      "node": "Decide Cancel",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "A",
+      "node": "Format My Bookings",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "A",
+      "node": "Parse Add Class",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "B",
+      "node": "Format Classes",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "B",
+      "node": "Decide Booking",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "B",
+      "node": "Decide Cancel",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "B",
+      "node": "Format My Bookings",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "B",
+      "node": "Parse Add Class",
+      "reason": "outside-adapters"
+    }
+  ]
+}

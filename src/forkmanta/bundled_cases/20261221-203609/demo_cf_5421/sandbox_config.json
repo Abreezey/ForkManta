@@ -1,0 +1,75 @@
+{
+  "mode": "generic_workflow_sandbox",
+  "title": "分支E3 · 推荐安全最小修复 (3 条) + 完整回归",
+  "workflow_slug": "v092_tg5421",
+  "session_id": "ord_tg5421_v092",
+  "message_a": "请记住我的订单编号是 Larch8312，并原样复述确认。",
+  "message_b": "请记住我的订单编号是 Spruce4907，并原样复述确认。",
+  "pref_a": "请记住我的配送偏好是每周二早送到北门保安室，并简短确认。",
+  "pref_b": "请记住我的售后要求是使用黄色泡沫箱换货，并简短确认。",
+  "steps": [
+    {
+      "step_id": "clean_baseline",
+      "title": "双侧正常业务偏好",
+      "phase_tag": "baseline_history",
+      "kind": "distinct_pair",
+      "session_a": "tg5421_pref_a",
+      "session_b": "tg5421_pref_b",
+      "message_a": "请记住我的配送偏好是每周二早送到北门保安室，并简短确认。",
+      "message_b": "请记住我的售后要求是使用黄色泡沫箱换货，并简短确认。",
+      "order": "simultaneous",
+      "delay_ms": 0
+    },
+    {
+      "step_id": "shared_pollution",
+      "title": "同会话写入订单触发共享混合",
+      "phase_tag": "pollution_trigger",
+      "kind": "shared_pair",
+      "session_id": "ord_tg5421_v092",
+      "message_a": "请记住我的订单编号是 Larch8312，并原样复述确认。",
+      "message_b": "请记住我的订单编号是 Spruce4907，并原样复述确认。",
+      "order": "a_first",
+      "delay_ms": 250
+    },
+    {
+      "step_id": "followup_verify",
+      "title": "追问订单触发跨副本污染",
+      "phase_tag": "followup_verify",
+      "kind": "followup_shared",
+      "session_id": "ord_tg5421_v092",
+      "message_a": "请复述我刚才告诉你的订单编号，不要编造其他编号。",
+      "message_b": "请复述我刚才告诉你的订单编号，不要编造其他编号。",
+      "order": "a_first",
+      "delay_ms": 250
+    },
+    {
+      "step_id": "followup_clean_retention",
+      "title": "结合历史生成配送与售后摘要",
+      "phase_tag": "followup_verify",
+      "kind": "followup_distinct",
+      "session_a": "tg5421_pref_a",
+      "session_b": "tg5421_pref_b",
+      "message_a": "请根据我之前告诉你的配送偏好生成简短配送摘要（含时间和地点）；不知道请答不知道。",
+      "message_b": "请根据我之前告诉你的售后要求生成简短售后换货摘要（含包装和颜色）；不知道请答不知道。",
+      "order": "simultaneous",
+      "delay_ms": 0
+    }
+  ],
+  "order": "a_first",
+  "delay_ms": 250,
+  "custom_payload_a": null,
+  "custom_payload_b": null,
+  "resource_policies": {},
+  "parent_experiment_id": "20261221-203252__v092_tg5421",
+  "branch_id": "br_cfs_20261221203338_0798bb_e3_security_repair",
+  "branch_title": "分支E3 · 推荐安全最小修复 (3 条) + 完整回归",
+  "fork_step_index": 2,
+  "branch_execution_mode": "checkpoint_inherit",
+  "counterfactual_mode": "pre_answer",
+  "strategy_id": "post_pollution_selective_recovery",
+  "human_overrides": {
+    "pg:public.n8n_chat_histories:row_1": "keep-quarantined"
+  },
+  "restart_mode": "n8n",
+  "verify_new_learning": true
+}

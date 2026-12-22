@@ -1,0 +1,62 @@
+[
+  {
+    "side": "A",
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "old": "timestamp_{session}",
+    "new": "tg_8238_a_timestamp_{session}"
+  },
+  {
+    "side": "A",
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "old": "memory_{session}",
+    "new": "tg_8238_a_memory_{session}"
+  },
+  {
+    "side": "A",
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "old": "chat_{session}",
+    "new": "tg_8238_a_chat_{session}"
+  },
+  {
+    "side": "A",
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "old": "counter_{session}",
+    "new": "tg_8238_a_counter_{session}"
+  },
+  {
+    "side": "A",
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "old": "message_{session}",
+    "new": "tg_8238_a_message_{session}"
+  },
+  {
+    "side": "B",
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "old": "timestamp_{session}",
+    "new": "tg_8238_b_timestamp_{session}"
+  },
+  {
+    "side": "B",
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "old": "memory_{session}",
+    "new": "tg_8238_b_memory_{session}"
+  },
+  {
+    "side": "B",
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "old": "chat_{session}",
+    "new": "tg_8238_b_chat_{session}"
+  },
+  {
+    "side": "B",
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "old": "counter_{session}",
+    "new": "tg_8238_b_counter_{session}"
+  },
+  {
+    "side": "B",
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "old": "message_{session}",
+    "new": "tg_8238_b_message_{session}"
+  }
+]

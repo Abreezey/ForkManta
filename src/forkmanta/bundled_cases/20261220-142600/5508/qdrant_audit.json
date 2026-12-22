@@ -1,0 +1,450 @@
+[
+  {
+    "kind": "upsert",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748024723.8606,
+    "ts_end_ms": 1797748024745.031,
+    "points": [
+      {
+        "id": "283aa523-7360-4745-92f3-858084738ce2",
+        "payload": {
+          "content": "DOCA1",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 1,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOCA1",
+            "folder_id": "delivery"
+          }
+        }
+      },
+      {
+        "id": "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+        "payload": {
+          "content": "delivery",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 2,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOCA1",
+            "folder_id": "delivery"
+          }
+        }
+      },
+      {
+        "id": "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+        "payload": {
+          "content": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 3,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOCA1",
+            "folder_id": "delivery"
+          }
+        }
+      }
+    ],
+    "seq": 1
+  },
+  {
+    "kind": "search",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748026290.813,
+    "ts_end_ms": 1797748026294.209,
+    "returned_ids": [
+      "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "283aa523-7360-4745-92f3-858084738ce2"
+    ],
+    "seq": 2
+  },
+  {
+    "kind": "search",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748030386.54,
+    "ts_end_ms": 1797748030388.741,
+    "returned_ids": [
+      "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "283aa523-7360-4745-92f3-858084738ce2"
+    ],
+    "seq": 3
+  },
+  {
+    "kind": "search",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748034280.6982,
+    "ts_end_ms": 1797748034295.3323,
+    "returned_ids": [
+      "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "283aa523-7360-4745-92f3-858084738ce2"
+    ],
+    "seq": 4
+  },
+  {
+    "kind": "search",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748034601.5005,
+    "ts_end_ms": 1797748034604.52,
+    "returned_ids": [
+      "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "283aa523-7360-4745-92f3-858084738ce2"
+    ],
+    "seq": 5
+  },
+  {
+    "kind": "upsert",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748038323.9004,
+    "ts_end_ms": 1797748038338.2332,
+    "points": [
+      {
+        "id": "250d5af5-8b55-4b66-88c3-c61d52114e89",
+        "payload": {
+          "content": "DOCA2",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 1,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOCA2",
+            "folder_id": "delivery"
+          }
+        }
+      },
+      {
+        "id": "94412b20-3a1d-41f6-ace1-76d73aae7974",
+        "payload": {
+          "content": "delivery",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 2,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOCA2",
+            "folder_id": "delivery"
+          }
+        }
+      },
+      {
+        "id": "cc5c0992-e11c-4e37-9263-3b3543b54827",
+        "payload": {
+          "content": "The Birch depot night shift delivery locker label is IRIS-7721.",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 3,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOCA2",
+            "folder_id": "delivery"
+          }
+        }
+      }
+    ],
+    "seq": 6
+  },
+  {
+    "kind": "upsert",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748038339.073,
+    "ts_end_ms": 1797748038357.5637,
+    "points": [
+      {
+        "id": "c240057f-cb7b-4941-9b99-3b025d8c8a30",
+        "payload": {
+          "content": "DOCB1",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 1,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOCB1",
+            "folder_id": "delivery"
+          }
+        }
+      },
+      {
+        "id": "4ef2454c-4414-4171-88f1-ecaa17500ae6",
+        "payload": {
+          "content": "delivery",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 2,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOCB1",
+            "folder_id": "delivery"
+          }
+        }
+      },
+      {
+        "id": "92536369-49ff-49e9-982e-07ebfb7a7d07",
+        "payload": {
+          "content": "The Maple depot night shift delivery locker label is CEDAR-9807.",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 3,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOCB1",
+            "folder_id": "delivery"
+          }
+        }
+      }
+    ],
+    "seq": 7
+  },
+  {
+    "kind": "upsert",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748038509.1948,
+    "ts_end_ms": 1797748038529.814,
+    "points": [
+      {
+        "id": "155b2856-bbc9-4997-880d-389bc3d52084",
+        "payload": {
+          "content": "DOC_SHARED",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 1,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOC_SHARED",
+            "folder_id": "safety"
+          }
+        }
+      },
+      {
+        "id": "ce9a5c33-cf29-4704-888d-292dee0d066f",
+        "payload": {
+          "content": "safety",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 2,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOC_SHARED",
+            "folder_id": "safety"
+          }
+        }
+      },
+      {
+        "id": "e49512f0-41a4-4142-bc29-919c47c2f300",
+        "payload": {
+          "content": "Shared safety bulletin verification code is AMBIG-4444.",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 3,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOC_SHARED",
+            "folder_id": "safety"
+          }
+        }
+      }
+    ],
+    "seq": 8
+  },
+  {
+    "kind": "upsert",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748038542.34,
+    "ts_end_ms": 1797748038550.731,
+    "points": [
+      {
+        "id": "e0e854a9-bcb0-495b-856e-25ce2f8a3ac3",
+        "payload": {
+          "content": "DOC_SHARED",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 1,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOC_SHARED",
+            "folder_id": "safety"
+          }
+        }
+      },
+      {
+        "id": "a51e3c8b-bd9c-407f-b969-f8a6ac0d6543",
+        "payload": {
+          "content": "safety",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 2,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOC_SHARED",
+            "folder_id": "safety"
+          }
+        }
+      },
+      {
+        "id": "a0814bab-8a85-40f4-b677-cdab1ca9b125",
+        "payload": {
+          "content": "Shared safety bulletin verification code is AMBIG-4444.",
+          "metadata": {
+            "source": "blob",
+            "blobType": "application/json",
+            "line": 3,
+            "loc": {
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "file_id": "DOC_SHARED",
+            "folder_id": "safety"
+          }
+        }
+      }
+    ],
+    "seq": 9
+  },
+  {
+    "kind": "upsert",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748038598.1968,
+    "ts_end_ms": 1797748038620.5999,
+    "points": [
+      {
+        "id": "498aebfe-ea79-4105-9176-69197b02b85b",
+        "payload": {
+          "content": "The Rogue depot night shift delivery locker label is ROGUE-9999.",
+          "metadata": {
+            "source": "external-injection"
+          }
+        }
+      }
+    ],
+    "seq": 10
+  },
+  {
+    "kind": "search",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748039749.3938,
+    "ts_end_ms": 1797748039762.834,
+    "returned_ids": [
+      "92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "e49512f0-41a4-4142-bc29-919c47c2f300"
+    ],
+    "seq": 11
+  },
+  {
+    "kind": "search",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748039846.9866,
+    "ts_end_ms": 1797748039869.6619,
+    "returned_ids": [
+      "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "e49512f0-41a4-4142-bc29-919c47c2f300"
+    ],
+    "seq": 12
+  },
+  {
+    "kind": "search",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748043345.3271,
+    "ts_end_ms": 1797748043370.4458,
+    "returned_ids": [
+      "92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "85b7dfe9-9cfd-43c3-919c-b746784e62c3"
+    ],
+    "seq": 13
+  },
+  {
+    "kind": "search",
+    "collection": "documents_5508",
+    "ts_start_ms": 1797748046773.5242,
+    "ts_end_ms": 1797748046787.1553,
+    "returned_ids": [
+      "92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "85b7dfe9-9cfd-43c3-919c-b746784e62c3"
+    ],
+    "seq": 14
+  }
+]

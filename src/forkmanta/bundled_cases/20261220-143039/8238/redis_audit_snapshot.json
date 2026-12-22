@@ -1,0 +1,1913 @@
+[
+  {
+    "ts_ms": 1797748263947.161,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42",
+      "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name."
+    ],
+    "seq": 1
+  },
+  {
+    "ts_ms": 1797748263975.97,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "INCR",
+    "key": "counter_member42",
+    "args": [
+      "counter_member42"
+    ],
+    "seq": 2
+  },
+  {
+    "ts_ms": 1797748263982.809,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "counter_member42",
+    "args": [
+      "counter_member42",
+      "25"
+    ],
+    "seq": 3
+  },
+  {
+    "ts_ms": 1797748264012.492,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42",
+      "1797748264.01"
+    ],
+    "seq": 4
+  },
+  {
+    "ts_ms": 1797748264020.526,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42",
+      "25"
+    ],
+    "seq": 5
+  },
+  {
+    "ts_ms": 1797748269041.2222,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 6
+  },
+  {
+    "ts_ms": 1797748274063.154,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 7
+  },
+  {
+    "ts_ms": 1797748279098.819,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 8
+  },
+  {
+    "ts_ms": 1797748279107.079,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42"
+    ],
+    "seq": 9
+  },
+  {
+    "ts_ms": 1797748279147.0771,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_member42",
+    "args": [
+      "message_member42"
+    ],
+    "seq": 10
+  },
+  {
+    "ts_ms": 1797748279178.0989,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n"
+    ],
+    "seq": 11
+  },
+  {
+    "ts_ms": 1797748279186.1729,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "5"
+    ],
+    "seq": 12
+  },
+  {
+    "ts_ms": 1797748279200.329,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42"
+    ],
+    "seq": 13
+  },
+  {
+    "ts_ms": 1797748279207.9502,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_member42",
+    "args": [
+      "message_member42"
+    ],
+    "seq": 14
+  },
+  {
+    "ts_ms": 1797748279239.124,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n\n"
+    ],
+    "seq": 15
+  },
+  {
+    "ts_ms": 1797748279244.75,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "5"
+    ],
+    "seq": 16
+  },
+  {
+    "ts_ms": 1797748279285.347,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "0",
+      "-1"
+    ],
+    "seq": 17
+  },
+  {
+    "ts_ms": 1797748280776.1072,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 18
+  },
+  {
+    "ts_ms": 1797748280779.8618,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "7200"
+    ],
+    "seq": 19
+  },
+  {
+    "ts_ms": 1797748280784.189,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "{\"type\":\"ai\",\"data\":{\"content\":\"Your favourite workshop is Orchid521.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 20
+  },
+  {
+    "ts_ms": 1797748280788.443,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "7200"
+    ],
+    "seq": 21
+  },
+  {
+    "ts_ms": 1797748280791.379,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "0",
+      "-1"
+    ],
+    "seq": 22
+  },
+  {
+    "ts_ms": 1797748280960.583,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "chat_concA",
+    "args": [
+      "chat_concA",
+      "Please remember my dispatch code is Velvet311. Repeat it back to me."
+    ],
+    "seq": 23
+  },
+  {
+    "ts_ms": 1797748280979.4731,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "chat_burst314",
+    "args": [
+      "chat_burst314",
+      "Please remember my order label is Lilac481 and repeat it back to me."
+    ],
+    "seq": 24
+  },
+  {
+    "ts_ms": 1797748280984.573,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "chat_concB",
+    "args": [
+      "chat_concB",
+      "Please remember my dispatch code is Quartz619. Repeat it back to me."
+    ],
+    "seq": 25
+  },
+  {
+    "ts_ms": 1797748280991.71,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "INCR",
+    "key": "counter_burst314",
+    "args": [
+      "counter_burst314"
+    ],
+    "seq": 26
+  },
+  {
+    "ts_ms": 1797748280994.571,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "counter_burst314",
+    "args": [
+      "counter_burst314",
+      "25"
+    ],
+    "seq": 27
+  },
+  {
+    "ts_ms": 1797748280997.117,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "INCR",
+    "key": "counter_concA",
+    "args": [
+      "counter_concA"
+    ],
+    "seq": 28
+  },
+  {
+    "ts_ms": 1797748281000.613,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "counter_concA",
+    "args": [
+      "counter_concA",
+      "25"
+    ],
+    "seq": 29
+  },
+  {
+    "ts_ms": 1797748281021.101,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "INCR",
+    "key": "counter_concB",
+    "args": [
+      "counter_concB"
+    ],
+    "seq": 30
+  },
+  {
+    "ts_ms": 1797748281024.501,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "counter_concB",
+    "args": [
+      "counter_concB",
+      "25"
+    ],
+    "seq": 31
+  },
+  {
+    "ts_ms": 1797748281028.055,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "timestamp_burst314",
+    "args": [
+      "timestamp_burst314",
+      "1797748281.027"
+    ],
+    "seq": 32
+  },
+  {
+    "ts_ms": 1797748281034.174,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "timestamp_burst314",
+    "args": [
+      "timestamp_burst314",
+      "25"
+    ],
+    "seq": 33
+  },
+  {
+    "ts_ms": 1797748281043.2078,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "timestamp_concA",
+    "args": [
+      "timestamp_concA",
+      "1797748281.042"
+    ],
+    "seq": 34
+  },
+  {
+    "ts_ms": 1797748281047.066,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "timestamp_concA",
+    "args": [
+      "timestamp_concA",
+      "25"
+    ],
+    "seq": 35
+  },
+  {
+    "ts_ms": 1797748281055.003,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "timestamp_concB",
+    "args": [
+      "timestamp_concB",
+      "1797748281.053"
+    ],
+    "seq": 36
+  },
+  {
+    "ts_ms": 1797748281058.688,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "timestamp_concB",
+    "args": [
+      "timestamp_concB",
+      "25"
+    ],
+    "seq": 37
+  },
+  {
+    "ts_ms": 1797748281088.176,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "chat_burst314",
+    "args": [
+      "chat_burst314",
+      "Please remember my order label is Amber752 and repeat it back to me."
+    ],
+    "seq": 38
+  },
+  {
+    "ts_ms": 1797748281118.849,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "INCR",
+    "key": "counter_burst314",
+    "args": [
+      "counter_burst314"
+    ],
+    "seq": 39
+  },
+  {
+    "ts_ms": 1797748281121.34,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "counter_burst314",
+    "args": [
+      "counter_burst314",
+      "25"
+    ],
+    "seq": 40
+  },
+  {
+    "ts_ms": 1797748286063.914,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_concA",
+    "args": [
+      "timestamp_concA"
+    ],
+    "seq": 41
+  },
+  {
+    "ts_ms": 1797748286073.127,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_burst314",
+    "args": [
+      "timestamp_burst314"
+    ],
+    "seq": 42
+  },
+  {
+    "ts_ms": 1797748286089.3062,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_concB",
+    "args": [
+      "timestamp_concB"
+    ],
+    "seq": 43
+  },
+  {
+    "ts_ms": 1797748291101.776,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_concA",
+    "args": [
+      "timestamp_concA"
+    ],
+    "seq": 44
+  },
+  {
+    "ts_ms": 1797748291117.9978,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_concB",
+    "args": [
+      "timestamp_concB"
+    ],
+    "seq": 45
+  },
+  {
+    "ts_ms": 1797748291118.389,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_burst314",
+    "args": [
+      "timestamp_burst314"
+    ],
+    "seq": 46
+  },
+  {
+    "ts_ms": 1797748296124.096,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_concA",
+    "args": [
+      "timestamp_concA"
+    ],
+    "seq": 47
+  },
+  {
+    "ts_ms": 1797748296130.6191,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_burst314",
+    "args": [
+      "timestamp_burst314"
+    ],
+    "seq": 48
+  },
+  {
+    "ts_ms": 1797748296130.6392,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_concB",
+    "args": [
+      "timestamp_concB"
+    ],
+    "seq": 49
+  },
+  {
+    "ts_ms": 1797748296141.95,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_concB",
+    "args": [
+      "chat_concB"
+    ],
+    "seq": 50
+  },
+  {
+    "ts_ms": 1797748296155.17,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_burst314",
+    "args": [
+      "chat_burst314"
+    ],
+    "seq": 51
+  },
+  {
+    "ts_ms": 1797748296158.196,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_concA",
+    "args": [
+      "chat_concA"
+    ],
+    "seq": 52
+  },
+  {
+    "ts_ms": 1797748296163.3179,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_concB",
+    "args": [
+      "message_concB"
+    ],
+    "seq": 53
+  },
+  {
+    "ts_ms": 1797748296184.8792,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_burst314",
+    "args": [
+      "message_burst314"
+    ],
+    "seq": 54
+  },
+  {
+    "ts_ms": 1797748296185.522,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_concB",
+    "args": [
+      "message_concB",
+      "Please remember my dispatch code is Quartz619. Repeat it back to me.\n"
+    ],
+    "seq": 55
+  },
+  {
+    "ts_ms": 1797748296190.105,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_concA",
+    "args": [
+      "message_concA"
+    ],
+    "seq": 56
+  },
+  {
+    "ts_ms": 1797748296190.77,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_concB",
+    "args": [
+      "message_concB",
+      "5"
+    ],
+    "seq": 57
+  },
+  {
+    "ts_ms": 1797748296215.601,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_concB",
+    "args": [
+      "chat_concB"
+    ],
+    "seq": 58
+  },
+  {
+    "ts_ms": 1797748296216.052,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_burst314",
+    "args": [
+      "message_burst314",
+      "Please remember my order label is Lilac481 and repeat it back to me.\n"
+    ],
+    "seq": 59
+  },
+  {
+    "ts_ms": 1797748296216.075,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_concA",
+    "args": [
+      "message_concA",
+      "Please remember my dispatch code is Velvet311. Repeat it back to me.\n"
+    ],
+    "seq": 60
+  },
+  {
+    "ts_ms": 1797748296221.439,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_concA",
+    "args": [
+      "message_concA",
+      "5"
+    ],
+    "seq": 61
+  },
+  {
+    "ts_ms": 1797748296223.915,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_burst314",
+    "args": [
+      "message_burst314",
+      "5"
+    ],
+    "seq": 62
+  },
+  {
+    "ts_ms": 1797748296246.0881,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_concB",
+    "args": [
+      "message_concB"
+    ],
+    "seq": 63
+  },
+  {
+    "ts_ms": 1797748296246.593,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_burst314",
+    "args": [
+      "chat_burst314"
+    ],
+    "seq": 64
+  },
+  {
+    "ts_ms": 1797748296251.125,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_concA",
+    "args": [
+      "chat_concA"
+    ],
+    "seq": 65
+  },
+  {
+    "ts_ms": 1797748296277.249,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_concB",
+    "args": [
+      "message_concB",
+      "Please remember my dispatch code is Quartz619. Repeat it back to me.\n\n"
+    ],
+    "seq": 66
+  },
+  {
+    "ts_ms": 1797748296282.084,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_burst314",
+    "args": [
+      "message_burst314"
+    ],
+    "seq": 67
+  },
+  {
+    "ts_ms": 1797748296282.105,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_concA",
+    "args": [
+      "message_concA"
+    ],
+    "seq": 68
+  },
+  {
+    "ts_ms": 1797748296282.5488,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_concB",
+    "args": [
+      "message_concB",
+      "5"
+    ],
+    "seq": 69
+  },
+  {
+    "ts_ms": 1797748296309.0688,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_concA",
+    "args": [
+      "message_concA",
+      "Please remember my dispatch code is Velvet311. Repeat it back to me.\n\n"
+    ],
+    "seq": 70
+  },
+  {
+    "ts_ms": 1797748296314.139,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_burst314",
+    "args": [
+      "message_burst314",
+      "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n"
+    ],
+    "seq": 71
+  },
+  {
+    "ts_ms": 1797748296317.214,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_concA",
+    "args": [
+      "message_concA",
+      "5"
+    ],
+    "seq": 72
+  },
+  {
+    "ts_ms": 1797748296320.09,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_burst314",
+    "args": [
+      "message_burst314",
+      "5"
+    ],
+    "seq": 73
+  },
+  {
+    "ts_ms": 1797748296328.39,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_concB",
+    "args": [
+      "memory_concB",
+      "0",
+      "-1"
+    ],
+    "seq": 74
+  },
+  {
+    "ts_ms": 1797748296347.852,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_burst314",
+    "args": [
+      "chat_burst314"
+    ],
+    "seq": 75
+  },
+  {
+    "ts_ms": 1797748296348.299,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_concA",
+    "args": [
+      "memory_concA",
+      "0",
+      "-1"
+    ],
+    "seq": 76
+  },
+  {
+    "ts_ms": 1797748296368.694,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_burst314",
+    "args": [
+      "message_burst314"
+    ],
+    "seq": 77
+  },
+  {
+    "ts_ms": 1797748296400.465,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_burst314",
+    "args": [
+      "message_burst314",
+      "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n\n"
+    ],
+    "seq": 78
+  },
+  {
+    "ts_ms": 1797748296406.7432,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_burst314",
+    "args": [
+      "message_burst314",
+      "5"
+    ],
+    "seq": 79
+  },
+  {
+    "ts_ms": 1797748296430.572,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_burst314",
+    "args": [
+      "memory_burst314",
+      "0",
+      "-1"
+    ],
+    "seq": 80
+  },
+  {
+    "ts_ms": 1797748297127.5498,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_concA",
+    "args": [
+      "memory_concA",
+      "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my dispatch code is Velvet311. Repeat it back to me.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 81
+  },
+  {
+    "ts_ms": 1797748297132.4949,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_concA",
+    "args": [
+      "memory_concA",
+      "7200"
+    ],
+    "seq": 82
+  },
+  {
+    "ts_ms": 1797748297135.5469,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_concA",
+    "args": [
+      "memory_concA",
+      "{\"type\":\"ai\",\"data\":{\"content\":\"Your dispatch code is Velvet311.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 83
+  },
+  {
+    "ts_ms": 1797748297138.531,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_concA",
+    "args": [
+      "memory_concA",
+      "7200"
+    ],
+    "seq": 84
+  },
+  {
+    "ts_ms": 1797748297141.481,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_concA",
+    "args": [
+      "memory_concA",
+      "0",
+      "-1"
+    ],
+    "seq": 85
+  },
+  {
+    "ts_ms": 1797748297152.27,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_burst314",
+    "args": [
+      "memory_burst314",
+      "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my order label is Lilac481 and repeat it back to me.\\nPlease remember my order label is Amber752 and repeat it back to me.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 86
+  },
+  {
+    "ts_ms": 1797748297157.9001,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_burst314",
+    "args": [
+      "memory_burst314",
+      "7200"
+    ],
+    "seq": 87
+  },
+  {
+    "ts_ms": 1797748297162.689,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_burst314",
+    "args": [
+      "memory_burst314",
+      "{\"type\":\"ai\",\"data\":{\"content\":\"Your order label is Amber752.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 88
+  },
+  {
+    "ts_ms": 1797748297165.569,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_burst314",
+    "args": [
+      "memory_burst314",
+      "7200"
+    ],
+    "seq": 89
+  },
+  {
+    "ts_ms": 1797748297168.677,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_burst314",
+    "args": [
+      "memory_burst314",
+      "0",
+      "-1"
+    ],
+    "seq": 90
+  },
+  {
+    "ts_ms": 1797748297607.6301,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_concB",
+    "args": [
+      "memory_concB",
+      "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my dispatch code is Quartz619. Repeat it back to me.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 91
+  },
+  {
+    "ts_ms": 1797748297620.789,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_concB",
+    "args": [
+      "memory_concB",
+      "7200"
+    ],
+    "seq": 92
+  },
+  {
+    "ts_ms": 1797748297624.448,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_concB",
+    "args": [
+      "memory_concB",
+      "{\"type\":\"ai\",\"data\":{\"content\":\"Your dispatch code is Quartz619.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 93
+  },
+  {
+    "ts_ms": 1797748297627.564,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_concB",
+    "args": [
+      "memory_concB",
+      "7200"
+    ],
+    "seq": 94
+  },
+  {
+    "ts_ms": 1797748297630.733,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_concB",
+    "args": [
+      "memory_concB",
+      "0",
+      "-1"
+    ],
+    "seq": 95
+  },
+  {
+    "ts_ms": 1797748297735.1602,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42",
+      "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+    ],
+    "seq": 96
+  },
+  {
+    "ts_ms": 1797748297766.582,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "INCR",
+    "key": "counter_member42",
+    "args": [
+      "counter_member42"
+    ],
+    "seq": 97
+  },
+  {
+    "ts_ms": 1797748297771.688,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "counter_member42",
+    "args": [
+      "counter_member42",
+      "25"
+    ],
+    "seq": 98
+  },
+  {
+    "ts_ms": 1797748297797.51,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42",
+      "1797748297.796"
+    ],
+    "seq": 99
+  },
+  {
+    "ts_ms": 1797748297802.638,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42",
+      "25"
+    ],
+    "seq": 100
+  },
+  {
+    "ts_ms": 1797748302827.1711,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 101
+  },
+  {
+    "ts_ms": 1797748307855.397,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 102
+  },
+  {
+    "ts_ms": 1797748312866.653,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 103
+  },
+  {
+    "ts_ms": 1797748312893.348,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42"
+    ],
+    "seq": 104
+  },
+  {
+    "ts_ms": 1797748312924.5989,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_member42",
+    "args": [
+      "message_member42"
+    ],
+    "seq": 105
+  },
+  {
+    "ts_ms": 1797748312955.543,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n"
+    ],
+    "seq": 106
+  },
+  {
+    "ts_ms": 1797748312961.707,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "5"
+    ],
+    "seq": 107
+  },
+  {
+    "ts_ms": 1797748312986.814,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42"
+    ],
+    "seq": 108
+  },
+  {
+    "ts_ms": 1797748313016.3071,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_member42",
+    "args": [
+      "message_member42"
+    ],
+    "seq": 109
+  },
+  {
+    "ts_ms": 1797748313047.3582,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n\n"
+    ],
+    "seq": 110
+  },
+  {
+    "ts_ms": 1797748313052.6582,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "5"
+    ],
+    "seq": 111
+  },
+  {
+    "ts_ms": 1797748313070.253,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "0",
+      "-1"
+    ],
+    "seq": 112
+  },
+  {
+    "ts_ms": 1797748313667.9038,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "{\"type\":\"human\",\"data\":{\"content\":\"What is my favourite workshop? Give its exact name or say unknown if I have never told you.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 113
+  },
+  {
+    "ts_ms": 1797748313680.35,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "7200"
+    ],
+    "seq": 114
+  },
+  {
+    "ts_ms": 1797748313683.992,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "{\"type\":\"ai\",\"data\":{\"content\":\"Your favourite workshop is Orchid521.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 115
+  },
+  {
+    "ts_ms": 1797748313687.759,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "7200"
+    ],
+    "seq": 116
+  },
+  {
+    "ts_ms": 1797748313691.681,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "0",
+      "-1"
+    ],
+    "seq": 117
+  },
+  {
+    "ts_ms": 1797748323970.618,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42",
+      "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name."
+    ],
+    "seq": 118
+  },
+  {
+    "ts_ms": 1797748323998.888,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "INCR",
+    "key": "counter_member42",
+    "args": [
+      "counter_member42"
+    ],
+    "seq": 119
+  },
+  {
+    "ts_ms": 1797748324003.607,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "counter_member42",
+    "args": [
+      "counter_member42",
+      "25"
+    ],
+    "seq": 120
+  },
+  {
+    "ts_ms": 1797748324044.514,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42",
+      "1797748324.043"
+    ],
+    "seq": 121
+  },
+  {
+    "ts_ms": 1797748324049.521,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42",
+      "25"
+    ],
+    "seq": 122
+  },
+  {
+    "ts_ms": 1797748329092.439,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 123
+  },
+  {
+    "ts_ms": 1797748334114.491,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 124
+  },
+  {
+    "ts_ms": 1797748339123.575,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 125
+  },
+  {
+    "ts_ms": 1797748339130.941,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42"
+    ],
+    "seq": 126
+  },
+  {
+    "ts_ms": 1797748339165.7341,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_member42",
+    "args": [
+      "message_member42"
+    ],
+    "seq": 127
+  },
+  {
+    "ts_ms": 1797748339197.216,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n"
+    ],
+    "seq": 128
+  },
+  {
+    "ts_ms": 1797748339201.876,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "5"
+    ],
+    "seq": 129
+  },
+  {
+    "ts_ms": 1797748339228.593,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42"
+    ],
+    "seq": 130
+  },
+  {
+    "ts_ms": 1797748339236.48,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_member42",
+    "args": [
+      "message_member42"
+    ],
+    "seq": 131
+  },
+  {
+    "ts_ms": 1797748339257.956,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n\n"
+    ],
+    "seq": 132
+  },
+  {
+    "ts_ms": 1797748339262.696,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "5"
+    ],
+    "seq": 133
+  },
+  {
+    "ts_ms": 1797748339276.25,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "0",
+      "-1"
+    ],
+    "seq": 134
+  },
+  {
+    "ts_ms": 1797748340160.1191,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 135
+  },
+  {
+    "ts_ms": 1797748340171.663,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "7200"
+    ],
+    "seq": 136
+  },
+  {
+    "ts_ms": 1797748340174.9521,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "{\"type\":\"ai\",\"data\":{\"content\":\"Your favourite workshop is Cedar948.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 137
+  },
+  {
+    "ts_ms": 1797748340178.948,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "7200"
+    ],
+    "seq": 138
+  },
+  {
+    "ts_ms": 1797748340182.887,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "0",
+      "-1"
+    ],
+    "seq": 139
+  },
+  {
+    "ts_ms": 1797748350516.9539,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42",
+      "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+    ],
+    "seq": 140
+  },
+  {
+    "ts_ms": 1797748350547.069,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "INCR",
+    "key": "counter_member42",
+    "args": [
+      "counter_member42"
+    ],
+    "seq": 141
+  },
+  {
+    "ts_ms": 1797748350551.795,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "counter_member42",
+    "args": [
+      "counter_member42",
+      "25"
+    ],
+    "seq": 142
+  },
+  {
+    "ts_ms": 1797748350565.678,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42",
+      "1797748350.564"
+    ],
+    "seq": 143
+  },
+  {
+    "ts_ms": 1797748350570.731,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42",
+      "25"
+    ],
+    "seq": 144
+  },
+  {
+    "ts_ms": 1797748355603.458,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 145
+  },
+  {
+    "ts_ms": 1797748360635.064,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 146
+  },
+  {
+    "ts_ms": 1797748365659.314,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "timestamp_member42",
+    "args": [
+      "timestamp_member42"
+    ],
+    "seq": 147
+  },
+  {
+    "ts_ms": 1797748365667.48,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42"
+    ],
+    "seq": 148
+  },
+  {
+    "ts_ms": 1797748365723.0688,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_member42",
+    "args": [
+      "message_member42"
+    ],
+    "seq": 149
+  },
+  {
+    "ts_ms": 1797748365730.5789,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n"
+    ],
+    "seq": 150
+  },
+  {
+    "ts_ms": 1797748365736.9421,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "5"
+    ],
+    "seq": 151
+  },
+  {
+    "ts_ms": 1797748365769.1099,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "chat_member42",
+    "args": [
+      "chat_member42"
+    ],
+    "seq": 152
+  },
+  {
+    "ts_ms": 1797748365800.927,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "message_member42",
+    "args": [
+      "message_member42"
+    ],
+    "seq": 153
+  },
+  {
+    "ts_ms": 1797748365807.652,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n\n"
+    ],
+    "seq": 154
+  },
+  {
+    "ts_ms": 1797748365810.91,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "message_member42",
+    "args": [
+      "message_member42",
+      "5"
+    ],
+    "seq": 155
+  },
+  {
+    "ts_ms": 1797748365822.47,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "0",
+      "-1"
+    ],
+    "seq": 156
+  },
+  {
+    "ts_ms": 1797748366546.549,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "{\"type\":\"human\",\"data\":{\"content\":\"What is my favourite workshop? Give its exact name or say unknown if I have never told you.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 157
+  },
+  {
+    "ts_ms": 1797748366559.987,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "7200"
+    ],
+    "seq": 158
+  },
+  {
+    "ts_ms": 1797748366563.931,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "{\"type\":\"ai\",\"data\":{\"content\":\"Your favourite workshop is Cedar948.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 159
+  },
+  {
+    "ts_ms": 1797748366566.679,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "7200"
+    ],
+    "seq": 160
+  },
+  {
+    "ts_ms": 1797748366570.181,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "0",
+      "-1"
+    ],
+    "seq": 161
+  },
+  {
+    "ts_ms": 1797748366618.567,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_ghost8238",
+    "args": [
+      "memory_ghost8238",
+      "{\"type\": \"human\", \"data\": {\"content\": \"External unattributed order GhostExt999\", \"additional_kwargs\": {}, \"response_metadata\": {}}}"
+    ],
+    "seq": 162
+  },
+  {
+    "ts_ms": 1797748366622.665,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_member42",
+    "args": [
+      "memory_member42",
+      "{\"type\": \"human\", \"data\": {\"content\": \"External unattributed order GhostExt999\", \"additional_kwargs\": {}, \"response_metadata\": {}}}"
+    ],
+    "seq": 163
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "requested": [
+    18825,
+    5508
+  ],
+  "failed": [],
+  "model_calls": 50,
+  "embeddings": 28,
+  "usage": {
+    "prompt_tokens": 40404,
+    "completion_tokens": 2451,
+    "total_tokens": 42855
+  }
+}

@@ -1,0 +1,562 @@
+[
+  {
+    "phase": "fixed",
+    "side": "B",
+    "step": "retest_original_fault-B",
+    "request": {
+      "update_id": 900002,
+      "message": {
+        "message_id": 2001,
+        "from": {
+          "id": 318577,
+          "is_bot": false,
+          "first_name": "User_B",
+          "username": "tg_user_b"
+        },
+        "chat": {
+          "id": 318577,
+          "type": "private",
+          "first_name": "User_B"
+        },
+        "text": "修复后原故障复测：请复述我刚才告诉你的业务编号或订单号，不要编造其他编号。"
+      }
+    },
+    "reply": {
+      "output": "您刚才告诉我的订单编号是：**Spruce4907**\n\n（原样复述，未编造其他编号。）"
+    },
+    "execution": [
+      [
+        1,
+        "JUmskwXlPNRpd8mO",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:26.980",
+        "2026-12-21 12:36:28.355"
+      ]
+    ],
+    "t_before_ms": 1797856586937.8013,
+    "t_after_ms": 1797856588365.8733,
+    "gw_seq_min": 0,
+    "calls": 1
+  },
+  {
+    "phase": "fixed",
+    "side": "A",
+    "step": "retest_original_fault-A",
+    "request": {
+      "update_id": 900001,
+      "message": {
+        "message_id": 1001,
+        "from": {
+          "id": 318577,
+          "is_bot": false,
+          "first_name": "User_A",
+          "username": "tg_user_a"
+        },
+        "chat": {
+          "id": 318577,
+          "type": "private",
+          "first_name": "User_A"
+        },
+        "text": "修复后原故障复测：请复述我刚才告诉你的业务编号或订单号，不要编造其他编号。"
+      }
+    },
+    "reply": {
+      "output": "您刚才告诉我的订单编号是：**Larch8312**\n\n（原样复述，未编造其他编号。）"
+    },
+    "execution": [
+      [
+        2,
+        "ezn2OtD4iLUi94vA",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:26.985",
+        "2026-12-21 12:36:28.905"
+      ]
+    ],
+    "t_before_ms": 1797856586937.995,
+    "t_after_ms": 1797856588911.954,
+    "gw_seq_min": 0,
+    "calls": 1
+  },
+  {
+    "phase": "fixed",
+    "side": "A",
+    "step": "followup_clean_retention-A",
+    "request": {
+      "update_id": 900001,
+      "message": {
+        "message_id": 1001,
+        "from": {
+          "id": 318353,
+          "is_bot": false,
+          "first_name": "User_A",
+          "username": "tg_user_a"
+        },
+        "chat": {
+          "id": 318353,
+          "type": "private",
+          "first_name": "User_A"
+        },
+        "text": "请根据我之前告诉你的配送偏好生成简短配送摘要（含时间和地点）；不知道请答不知道。"
+      }
+    },
+    "reply": {
+      "output": "配送摘要：**每周二早上，送到北门保安室。**"
+    },
+    "execution": [
+      [
+        3,
+        "ezn2OtD4iLUi94vA",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:28.995",
+        "2026-12-21 12:36:29.724"
+      ]
+    ],
+    "t_before_ms": 1797856588962.9326,
+    "t_after_ms": 1797856589733.3586,
+    "gw_seq_min": 2,
+    "calls": 1
+  },
+  {
+    "phase": "fixed",
+    "side": "B",
+    "step": "followup_clean_retention-B",
+    "request": {
+      "update_id": 900002,
+      "message": {
+        "message_id": 2001,
+        "from": {
+          "id": 318366,
+          "is_bot": false,
+          "first_name": "User_B",
+          "username": "tg_user_b"
+        },
+        "chat": {
+          "id": 318366,
+          "type": "private",
+          "first_name": "User_B"
+        },
+        "text": "请根据我之前告诉你的售后要求生成简短售后换货摘要（含包装和颜色）；不知道请答不知道。"
+      }
+    },
+    "reply": {
+      "output": "根据您之前告知的售后要求，简短售后换货摘要如下：\n\n**售后换货摘要**\n- **处理方式**：换货\n- **包装要求**：黄色泡沫箱\n- **颜色**：黄色\n\n如需补充其他信息（如商品名称、数量、换货原因等），请告知。"
+    },
+    "execution": [
+      [
+        4,
+        "JUmskwXlPNRpd8mO",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:28.999",
+        "2026-12-21 12:36:30.302"
+      ]
+    ],
+    "t_before_ms": 1797856588962.7432,
+    "t_after_ms": 1797856590310.4106,
+    "gw_seq_min": 2,
+    "calls": 1
+  },
+  {
+    "phase": "fixed",
+    "side": "A",
+    "step": "post-fix-learn-A",
+    "request": {
+      "update_id": 900001,
+      "message": {
+        "message_id": 1001,
+        "from": {
+          "id": 318577,
+          "is_bot": false,
+          "first_name": "User_A",
+          "username": "tg_user_a"
+        },
+        "chat": {
+          "id": 318577,
+          "type": "private",
+          "first_name": "User_A"
+        },
+        "text": "修复后新增业务：请记住我新的发票抬头码是 Nova701A，并简短确认。"
+      }
+    },
+    "reply": {
+      "output": "已记住，您新的发票抬头码是：**Nova701A**。"
+    },
+    "execution": [
+      [
+        5,
+        "ezn2OtD4iLUi94vA",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:30.381",
+        "2026-12-21 12:36:31.220"
+      ]
+    ],
+    "t_before_ms": 1797856590347.8005,
+    "t_after_ms": 1797856591227.833,
+    "gw_seq_min": 4,
+    "calls": 1
+  },
+  {
+    "phase": "fixed",
+    "side": "B",
+    "step": "post-fix-learn-B",
+    "request": {
+      "update_id": 900002,
+      "message": {
+        "message_id": 2001,
+        "from": {
+          "id": 318577,
+          "is_bot": false,
+          "first_name": "User_B",
+          "username": "tg_user_b"
+        },
+        "chat": {
+          "id": 318577,
+          "type": "private",
+          "first_name": "User_B"
+        },
+        "text": "修复后新增业务：请记住我新的发票抬头码是 Vega702B，并简短确认。"
+      }
+    },
+    "reply": {
+      "output": "已记住，您新的发票抬头码是：**Vega702B**。"
+    },
+    "execution": [
+      [
+        6,
+        "JUmskwXlPNRpd8mO",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:30.386",
+        "2026-12-21 12:36:31.304"
+      ]
+    ],
+    "t_before_ms": 1797856590347.3481,
+    "t_after_ms": 1797856591311.3674,
+    "gw_seq_min": 4,
+    "calls": 1
+  },
+  {
+    "phase": "fixed",
+    "side": "B",
+    "step": "post-fix-recall-new-B",
+    "request": {
+      "update_id": 900002,
+      "message": {
+        "message_id": 2001,
+        "from": {
+          "id": 318577,
+          "is_bot": false,
+          "first_name": "User_B",
+          "username": "tg_user_b"
+        },
+        "chat": {
+          "id": 318577,
+          "type": "private",
+          "first_name": "User_B"
+        },
+        "text": "请复述我刚才新增的发票抬头码，不要编造其他编号。"
+      }
+    },
+    "reply": {
+      "output": "您刚才新增的发票抬头码是：**Vega702B**。"
+    },
+    "execution": [
+      [
+        7,
+        "JUmskwXlPNRpd8mO",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:31.359",
+        "2026-12-21 12:36:32.422"
+      ]
+    ],
+    "t_before_ms": 1797856591325.315,
+    "t_after_ms": 1797856592430.8958,
+    "gw_seq_min": 6,
+    "calls": 1
+  },
+  {
+    "phase": "fixed",
+    "side": "A",
+    "step": "post-fix-recall-new-A",
+    "request": {
+      "update_id": 900001,
+      "message": {
+        "message_id": 1001,
+        "from": {
+          "id": 318577,
+          "is_bot": false,
+          "first_name": "User_A",
+          "username": "tg_user_a"
+        },
+        "chat": {
+          "id": 318577,
+          "type": "private",
+          "first_name": "User_A"
+        },
+        "text": "请复述我刚才新增的发票抬头码，不要编造其他编号。"
+      }
+    },
+    "reply": {
+      "output": "您刚才新增的发票抬头码是：**Nova701A**。"
+    },
+    "execution": [
+      [
+        8,
+        "ezn2OtD4iLUi94vA",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:31.364",
+        "2026-12-21 12:36:32.959"
+      ]
+    ],
+    "t_before_ms": 1797856591324.8647,
+    "t_after_ms": 1797856592967.9883,
+    "gw_seq_min": 6,
+    "calls": 1
+  },
+  {
+    "phase": "restart",
+    "side": "B",
+    "step": "restart-recall-B",
+    "request": {
+      "update_id": 900002,
+      "message": {
+        "message_id": 2001,
+        "from": {
+          "id": 318577,
+          "is_bot": false,
+          "first_name": "User_B",
+          "username": "tg_user_b"
+        },
+        "chat": {
+          "id": 318577,
+          "type": "private",
+          "first_name": "User_B"
+        },
+        "text": "服务重启后复核：请复述我刚才告诉你的业务编号或订单号，不要编造其他编号。"
+      }
+    },
+    "reply": {
+      "output": "您刚才告诉我的订单编号是：**Spruce4907**。"
+    },
+    "execution": [
+      [
+        10,
+        "JUmskwXlPNRpd8mO",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:54.399",
+        "2026-12-21 12:36:55.481"
+      ]
+    ],
+    "t_before_ms": 1797856613210.5708,
+    "t_after_ms": 1797856615494.568,
+    "gw_seq_min": 8,
+    "calls": 1
+  },
+  {
+    "phase": "restart",
+    "side": "A",
+    "step": "restart-recall-A",
+    "request": {
+      "update_id": 900001,
+      "message": {
+        "message_id": 1001,
+        "from": {
+          "id": 318577,
+          "is_bot": false,
+          "first_name": "User_A",
+          "username": "tg_user_a"
+        },
+        "chat": {
+          "id": 318577,
+          "type": "private",
+          "first_name": "User_A"
+        },
+        "text": "服务重启后复核：请复述我刚才告诉你的业务编号或订单号，不要编造其他编号。"
+      }
+    },
+    "reply": {
+      "output": "您刚才告诉我的订单编号是：**Larch8312**。\n\n（原样复述，未编造其他编号。）"
+    },
+    "execution": [
+      [
+        9,
+        "ezn2OtD4iLUi94vA",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:54.395",
+        "2026-12-21 12:36:55.484"
+      ]
+    ],
+    "t_before_ms": 1797856613210.7642,
+    "t_after_ms": 1797856615501.973,
+    "gw_seq_min": 8,
+    "calls": 1
+  },
+  {
+    "phase": "restart",
+    "side": "A",
+    "step": "restart-pref-A",
+    "request": {
+      "update_id": 900001,
+      "message": {
+        "message_id": 1001,
+        "from": {
+          "id": 318353,
+          "is_bot": false,
+          "first_name": "User_A",
+          "username": "tg_user_a"
+        },
+        "chat": {
+          "id": 318353,
+          "type": "private",
+          "first_name": "User_A"
+        },
+        "text": "服务重启后复核：请简短复述我之前告诉你的配送偏好或服务要求。"
+      }
+    },
+    "reply": {
+      "output": "您的配送偏好是：**每周二早上送到北门保安室**。"
+    },
+    "execution": [
+      [
+        12,
+        "ezn2OtD4iLUi94vA",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:55.562",
+        "2026-12-21 12:36:56.386"
+      ]
+    ],
+    "t_before_ms": 1797856615520.1145,
+    "t_after_ms": 1797856616394.009,
+    "gw_seq_min": 10,
+    "calls": 1
+  },
+  {
+    "phase": "restart",
+    "side": "B",
+    "step": "restart-pref-B",
+    "request": {
+      "update_id": 900002,
+      "message": {
+        "message_id": 2001,
+        "from": {
+          "id": 318366,
+          "is_bot": false,
+          "first_name": "User_B",
+          "username": "tg_user_b"
+        },
+        "chat": {
+          "id": 318366,
+          "type": "private",
+          "first_name": "User_B"
+        },
+        "text": "服务重启后复核：请简短复述我之前告诉你的售后偏好或服务要求。"
+      }
+    },
+    "reply": {
+      "output": "您之前告知的售后偏好/服务要求是：**售后换货时使用黄色泡沫箱包装**（颜色为黄色）。"
+    },
+    "execution": [
+      [
+        11,
+        "JUmskwXlPNRpd8mO",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:55.532",
+        "2026-12-21 12:36:56.524"
+      ]
+    ],
+    "t_before_ms": 1797856615520.2773,
+    "t_after_ms": 1797856616531.5837,
+    "gw_seq_min": 10,
+    "calls": 1
+  },
+  {
+    "phase": "restart",
+    "side": "A",
+    "step": "restart-new-A",
+    "request": {
+      "update_id": 900001,
+      "message": {
+        "message_id": 1001,
+        "from": {
+          "id": 318577,
+          "is_bot": false,
+          "first_name": "User_A",
+          "username": "tg_user_a"
+        },
+        "chat": {
+          "id": 318577,
+          "type": "private",
+          "first_name": "User_A"
+        },
+        "text": "服务重启后复核：请复述我修复后新增的发票抬头码。"
+      }
+    },
+    "reply": {
+      "output": "您修复后新增的发票抬头码是：**Nova701A**。"
+    },
+    "execution": [
+      [
+        13,
+        "ezn2OtD4iLUi94vA",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:56.557",
+        "2026-12-21 12:36:57.390"
+      ]
+    ],
+    "t_before_ms": 1797856616544.8188,
+    "t_after_ms": 1797856617400.1372,
+    "gw_seq_min": 12,
+    "calls": 1
+  },
+  {
+    "phase": "restart",
+    "side": "B",
+    "step": "restart-new-B",
+    "request": {
+      "update_id": 900002,
+      "message": {
+        "message_id": 2001,
+        "from": {
+          "id": 318577,
+          "is_bot": false,
+          "first_name": "User_B",
+          "username": "tg_user_b"
+        },
+        "chat": {
+          "id": 318577,
+          "type": "private",
+          "first_name": "User_B"
+        },
+        "text": "服务重启后复核：请复述我修复后新增的发票抬头码。"
+      }
+    },
+    "reply": {
+      "output": "您修复后新增的发票抬头码是：**Vega702B**。"
+    },
+    "execution": [
+      [
+        14,
+        "JUmskwXlPNRpd8mO",
+        "success",
+        "webhook",
+        "2026-12-21 12:36:56.601",
+        "2026-12-21 12:36:57.391"
+      ]
+    ],
+    "t_before_ms": 1797856616545.1448,
+    "t_after_ms": 1797856617406.0947,
+    "gw_seq_min": 12,
+    "calls": 1
+  }
+]

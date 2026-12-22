@@ -1,0 +1,24 @@
+{
+  "previous": 19760,
+  "current": 8536,
+  "databases": {
+    "postgres": {
+      "previous_pid": 15668,
+      "current_pid": 12112,
+      "port": 63491
+    },
+    "redis": {
+      "previous_pid": 16808,
+      "current_pid": 8472,
+      "previous_run_id": "eb42717c65af5bf8c4f1a99f14043bcae7556d9c",
+      "current_run_id": "6f6a98673e8d49f7942798d871167ea0781efb2e",
+      "persistent_aof": true,
+      "port": 63493
+    },
+    "qdrant": {
+      "previous_pid": 12168,
+      "current_pid": 5792,
+      "port": 63500
+    }
+  }
+}

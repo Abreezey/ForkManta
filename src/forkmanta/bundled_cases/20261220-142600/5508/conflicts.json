@@ -1,0 +1,84 @@
+{
+  "shared": [
+    {
+      "scope": "pg/7721268698605993636/postgres",
+      "key": "public.n8n_chat_histories",
+      "decision": "split-memory",
+      "A": [
+        {
+          "node": "Postgres Chat Memory",
+          "kind": "memoryPostgresChat",
+          "credential": "fXqtNa5duWFMyncE",
+          "scope": "pg/7721268698605993636/postgres",
+          "selector": "public.n8n_chat_histories",
+          "session": "{session}",
+          "access": "memory",
+          "field": "tableName"
+        }
+      ],
+      "B": [
+        {
+          "node": "Postgres Chat Memory",
+          "kind": "memoryPostgresChat",
+          "credential": "mbLtiFNEruLlhcuA",
+          "scope": "pg/7721268698605993636/postgres",
+          "selector": "public.n8n_chat_histories",
+          "session": "{session}",
+          "access": "memory",
+          "field": "tableName"
+        }
+      ]
+    },
+    {
+      "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+      "key": "documents_5508",
+      "decision": "split-state",
+      "A": [
+        {
+          "node": "Qdrant Vector Store",
+          "kind": "vectorStoreQdrant",
+          "credential": "6NDT9JY8MmvEuiaF",
+          "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+          "selector": "documents_5508",
+          "logical": "documents_5508",
+          "access": "read",
+          "field": "qdrantCollection"
+        },
+        {
+          "node": "Qdrant Vector Store Insert",
+          "kind": "vectorStoreQdrant",
+          "credential": "6NDT9JY8MmvEuiaF",
+          "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+          "selector": "documents_5508",
+          "logical": "documents_5508",
+          "access": "write",
+          "field": "qdrantCollection"
+        }
+      ],
+      "B": [
+        {
+          "node": "Qdrant Vector Store",
+          "kind": "vectorStoreQdrant",
+          "credential": "wXevtnpfVYkThDXs",
+          "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+          "selector": "documents_5508",
+          "logical": "preview_5508",
+          "access": "read",
+          "field": "qdrantCollection"
+        },
+        {
+          "node": "Qdrant Vector Store Insert",
+          "kind": "vectorStoreQdrant",
+          "credential": "wXevtnpfVYkThDXs",
+          "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+          "selector": "documents_5508",
+          "logical": "preview_5508",
+          "access": "write",
+          "field": "qdrantCollection"
+        }
+      ]
+    }
+  ],
+  "unknown": [],
+  "distinct": []
+}

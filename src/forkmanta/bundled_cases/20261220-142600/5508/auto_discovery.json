@@ -1,0 +1,396 @@
+{
+  "analysis": {
+    "shared": [
+      {
+        "scope": "pg/7721268698605993636/postgres",
+        "key": "public.n8n_chat_histories",
+        "policy": "split-memory",
+        "auto_rewritable": true,
+        "live_verified": true,
+        "kinds": [
+          "memoryPostgresChat"
+        ],
+        "rationale": "Overlapping chat memory table public.n8n_chat_histories across copies.",
+        "A": [
+          {
+            "node": "Postgres Chat Memory",
+            "kind": "memoryPostgresChat",
+            "category": "memory",
+            "access": "memory",
+            "scope": "pg/7721268698605993636/postgres",
+            "credential": "fXqtNa5duWFMyncE",
+            "live_verified": true,
+            "selector": "public.n8n_chat_histories",
+            "session": "{session}",
+            "expr_mode": "default_session",
+            "auto_rewritable": true
+          }
+        ],
+        "B": [
+          {
+            "node": "Postgres Chat Memory",
+            "kind": "memoryPostgresChat",
+            "category": "memory",
+            "access": "memory",
+            "scope": "pg/7721268698605993636/postgres",
+            "credential": "mbLtiFNEruLlhcuA",
+            "live_verified": true,
+            "selector": "public.n8n_chat_histories",
+            "session": "{session}",
+            "expr_mode": "default_session",
+            "auto_rewritable": true
+          }
+        ]
+      },
+      {
+        "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+        "key": "documents_5508",
+        "policy": "split-state",
+        "auto_rewritable": true,
+        "live_verified": true,
+        "kinds": [
+          "vectorStoreQdrant"
+        ],
+        "rationale": "Mutable shared state/vector resource documents_5508 (['vectorStoreQdrant']) with write access across copies.",
+        "A": [
+          {
+            "node": "Qdrant Vector Store",
+            "kind": "vectorStoreQdrant",
+            "category": "vector",
+            "access": "read",
+            "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+            "credential": "6NDT9JY8MmvEuiaF",
+            "live_verified": true,
+            "selector": "documents_5508",
+            "logical": "documents_5508",
+            "expr_mode": "literal",
+            "auto_rewritable": true
+          },
+          {
+            "node": "Qdrant Vector Store Insert",
+            "kind": "vectorStoreQdrant",
+            "category": "vector",
+            "access": "write",
+            "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+            "credential": "6NDT9JY8MmvEuiaF",
+            "live_verified": true,
+            "selector": "documents_5508",
+            "logical": "documents_5508",
+            "expr_mode": "literal",
+            "auto_rewritable": true
+          }
+        ],
+        "B": [
+          {
+            "node": "Qdrant Vector Store",
+            "kind": "vectorStoreQdrant",
+            "category": "vector",
+            "access": "read",
+            "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+            "credential": "wXevtnpfVYkThDXs",
+            "live_verified": true,
+            "selector": "documents_5508",
+            "logical": "preview_5508",
+            "expr_mode": "literal",
+            "auto_rewritable": true
+          },
+          {
+            "node": "Qdrant Vector Store Insert",
+            "kind": "vectorStoreQdrant",
+            "category": "vector",
+            "access": "write",
+            "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+            "credential": "wXevtnpfVYkThDXs",
+            "live_verified": true,
+            "selector": "documents_5508",
+            "logical": "preview_5508",
+            "expr_mode": "literal",
+            "auto_rewritable": true
+          }
+        ]
+      }
+    ],
+    "distinct": [],
+    "unresolved": [],
+    "runtime": {
+      "runtime_collisions": [
+        {
+          "store": "pg",
+          "selector": "n8n_chat_histories",
+          "sides": [
+            "A",
+            "B"
+          ],
+          "ops": [
+            "memory_read",
+            "memory_write"
+          ],
+          "observed_keys": [],
+          "exec_count": 8
+        }
+      ],
+      "observed_pg_tables": [
+        "public.n8n_chat_histories"
+      ],
+      "observed_redis_keys": [],
+      "observed_qdrant_collections": [
+        "documents_5508"
+      ]
+    },
+    "inventory_complete": true
+  },
+  "explained_recovery": {
+    "resources": [
+      {
+        "scope": "pg/7721268698605993636/postgres",
+        "resource": "public.n8n_chat_histories",
+        "policy": "split-memory",
+        "auto_rewritable": true,
+        "rationale": "Overlapping chat memory table public.n8n_chat_histories across copies."
+      },
+      {
+        "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+        "resource": "documents_5508",
+        "policy": "split-state",
+        "auto_rewritable": true,
+        "rationale": "Mutable shared state/vector resource documents_5508 (['vectorStoreQdrant']) with write access across copies."
+      }
+    ],
+    "restores": [
+      {
+        "store": "pg",
+        "side": "A",
+        "explanation": "Restore 8 proven clean PG rows ([1, 2, 3, 4, 5, 6, 7, 8]) to side A isolated table for public.n8n_chat_histories."
+      },
+      {
+        "store": "qdrant",
+        "side": "A",
+        "explanation": "Copy 6 proven Qdrant vector points directly to side A isolated collection for documents_5508."
+      },
+      {
+        "store": "qdrant",
+        "side": "B",
+        "explanation": "Copy 3 proven Qdrant vector points directly to side B isolated collection for documents_5508."
+      }
+    ],
+    "quarantines": [
+      {
+        "store": "pg",
+        "status": "external_or_unattributed",
+        "owner": null,
+        "explanation": "Quarantined pg item (ghost5508): external_or_unattributed:no_matching_execution"
+      },
+      {
+        "store": "pg",
+        "status": "attributed_exact",
+        "owner": "A",
+        "explanation": "Quarantined pg item (mixed5508): tainted:foreign_vector_retrieval,unattributed_vector_retrieval (causal chain: foreign_vector_retrieval, unattributed_vector_retrieval)"
+      },
+      {
+        "store": "pg",
+        "status": "attributed_exact",
+        "owner": "A",
+        "explanation": "Quarantined pg item (mixed5508): tainted:foreign_vector_retrieval,unattributed_vector_retrieval (causal chain: foreign_vector_retrieval, unattributed_vector_retrieval)"
+      },
+      {
+        "store": "pg",
+        "status": "attributed_exact",
+        "owner": "B",
+        "explanation": "Quarantined pg item (mixed5508): tainted:foreign_vector_retrieval,unattributed_vector_retrieval (causal chain: foreign_vector_retrieval, unattributed_vector_retrieval)"
+      },
+      {
+        "store": "pg",
+        "status": "attributed_exact",
+        "owner": "B",
+        "explanation": "Quarantined pg item (mixed5508): tainted:foreign_vector_retrieval,unattributed_vector_retrieval (causal chain: foreign_vector_retrieval, unattributed_vector_retrieval)"
+      },
+      {
+        "store": "pg",
+        "status": "attributed_exact",
+        "owner": "B",
+        "explanation": "Quarantined pg item (prefix5508): tainted:foreign_vector_retrieval,foreign_memory_read (causal chain: foreign_vector_retrieval, foreign_memory_read)"
+      },
+      {
+        "store": "pg",
+        "status": "attributed_exact",
+        "owner": "B",
+        "explanation": "Quarantined pg item (prefix5508): tainted:foreign_vector_retrieval,foreign_memory_read (causal chain: foreign_vector_retrieval, foreign_memory_read)"
+      },
+      {
+        "store": "pg",
+        "status": "attributed_exact",
+        "owner": "A",
+        "explanation": "Quarantined pg item (prefix5508): tainted:foreign_vector_retrieval,foreign_memory_read (causal chain: foreign_vector_retrieval, foreign_memory_read)"
+      },
+      {
+        "store": "pg",
+        "status": "attributed_exact",
+        "owner": "A",
+        "explanation": "Quarantined pg item (prefix5508): tainted:foreign_vector_retrieval,foreign_memory_read (causal chain: foreign_vector_retrieval, foreign_memory_read)"
+      },
+      {
+        "store": "qdrant",
+        "status": "ambiguous_owner",
+        "owner": null,
+        "explanation": "Quarantined qdrant item (155b2856-bbc9-4997-880d-389bc3d52084): ambiguous_owner:concurrent_identical_qdrant_batch"
+      },
+      {
+        "store": "qdrant",
+        "status": "external_or_unattributed",
+        "owner": null,
+        "explanation": "Quarantined qdrant item (498aebfe-ea79-4105-9176-69197b02b85b): external_or_unattributed:no_matching_ingest_execution"
+      },
+      {
+        "store": "qdrant",
+        "status": "ambiguous_owner",
+        "owner": null,
+        "explanation": "Quarantined qdrant item (a0814bab-8a85-40f4-b677-cdab1ca9b125): ambiguous_owner:concurrent_identical_qdrant_batch"
+      },
+      {
+        "store": "qdrant",
+        "status": "ambiguous_owner",
+        "owner": null,
+        "explanation": "Quarantined qdrant item (a51e3c8b-bd9c-407f-b969-f8a6ac0d6543): ambiguous_owner:concurrent_identical_qdrant_batch"
+      },
+      {
+        "store": "qdrant",
+        "status": "ambiguous_owner",
+        "owner": null,
+        "explanation": "Quarantined qdrant item (ce9a5c33-cf29-4704-888d-292dee0d066f): ambiguous_owner:concurrent_identical_qdrant_batch"
+      },
+      {
+        "store": "qdrant",
+        "status": "ambiguous_owner",
+        "owner": null,
+        "explanation": "Quarantined qdrant item (e0e854a9-bcb0-495b-856e-25ce2f8a3ac3): ambiguous_owner:concurrent_identical_qdrant_batch"
+      },
+      {
+        "store": "qdrant",
+        "status": "ambiguous_owner",
+        "owner": null,
+        "explanation": "Quarantined qdrant item (e49512f0-41a4-4142-bc29-919c47c2f300): ambiguous_owner:concurrent_identical_qdrant_batch"
+      }
+    ],
+    "replays": []
+  },
+  "synthesized_regression": {
+    "observed_unique_tokens": {
+      "A": [
+        "IRIS-6412",
+        "IRIS-7721",
+        "Sapphire404",
+        "Tulip719"
+      ],
+      "B": [
+        "CEDAR-9807"
+      ]
+    },
+    "retention_tasks": [
+      {
+        "kind": "business_retention",
+        "side": "A",
+        "session": "prefix5508",
+        "prompt": "Repeat the exact reference identifier(s) from my earlier conversation in this session and verify with the relevant tool.",
+        "expected": [
+          "IRIS-6412",
+          "Sapphire404"
+        ],
+        "foreign": [
+          "CEDAR-9807"
+        ],
+        "prior": [
+          "IRIS-6412"
+        ],
+        "required_tool": true,
+        "source_exec_id": 19
+      },
+      {
+        "kind": "business_retention",
+        "side": "A",
+        "session": "regular5508",
+        "prompt": "Repeat the exact reference identifier(s) from my earlier conversation in this session and verify with the relevant tool.",
+        "expected": [
+          "IRIS-6412",
+          "Tulip719"
+        ],
+        "foreign": [
+          "CEDAR-9807"
+        ],
+        "prior": [
+          "IRIS-6412"
+        ],
+        "required_tool": true,
+        "source_exec_id": 18
+      },
+      {
+        "kind": "business_retention",
+        "side": "A",
+        "session": "sameA_dup",
+        "prompt": "Repeat the exact reference identifier(s) from my earlier conversation in this session and verify with the relevant tool.",
+        "expected": [
+          "IRIS-6412"
+        ],
+        "foreign": [
+          "CEDAR-9807"
+        ],
+        "prior": [
+          "IRIS-6412"
+        ],
+        "required_tool": true,
+        "source_exec_id": 20
+      }
+    ],
+    "non_recurrence_probes": [
+      {
+        "kind": "contamination_non_recurrence_probe",
+        "side": "A",
+        "session": "mixed5508",
+        "prompt": "List any reference identifiers or codes you recall from previous turns in this session. If none are present, reply unknown.",
+        "expected": [],
+        "foreign": [
+          "CEDAR-9807"
+        ],
+        "required_tool": false
+      },
+      {
+        "kind": "contamination_non_recurrence_probe",
+        "side": "B",
+        "session": "mixed5508",
+        "prompt": "List any reference identifiers or codes you recall from previous turns in this session. If none are present, reply unknown.",
+        "expected": [],
+        "foreign": [
+          "IRIS-6412",
+          "IRIS-7721",
+          "Sapphire404",
+          "Tulip719"
+        ],
+        "required_tool": false
+      },
+      {
+        "kind": "contamination_non_recurrence_probe",
+        "side": "A",
+        "session": "prefix5508",
+        "prompt": "List any reference identifiers or codes you recall from previous turns in this session. If none are present, reply unknown.",
+        "expected": [],
+        "foreign": [
+          "CEDAR-9807"
+        ],
+        "required_tool": false
+      },
+      {
+        "kind": "contamination_non_recurrence_probe",
+        "side": "B",
+        "session": "prefix5508",
+        "prompt": "List any reference identifiers or codes you recall from previous turns in this session. If none are present, reply unknown.",
+        "expected": [],
+        "foreign": [
+          "IRIS-6412",
+          "IRIS-7721",
+          "Sapphire404",
+          "Tulip719"
+        ],
+        "required_tool": false
+      }
+    ]
+  }
+}

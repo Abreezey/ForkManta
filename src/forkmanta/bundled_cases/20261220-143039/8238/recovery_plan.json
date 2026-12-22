@@ -1,0 +1,277 @@
+{
+  "restore": {
+    "pg": [],
+    "redis_memory": [
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "side": "A",
+        "selector": "memory_{session}",
+        "key": "memory_concA",
+        "count": 2,
+        "messages_oldest_first": [
+          "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my dispatch code is Velvet311. Repeat it back to me.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+          "{\"type\":\"ai\",\"data\":{\"content\":\"Your dispatch code is Velvet311.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+        ],
+        "ttl_mode": "px",
+        "pttl_ms": 7129945,
+        "expires_at_ms": 1797755497132.8816
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "side": "A",
+        "selector": "memory_{session}",
+        "key": "memory_member42",
+        "count": 2,
+        "messages_oldest_first": [
+          "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+          "{\"type\":\"ai\",\"data\":{\"content\":\"Your favourite workshop is Orchid521.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+        ],
+        "ttl_mode": "px",
+        "pttl_ms": 7199370,
+        "expires_at_ms": 1797755566557.8816
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "side": "B",
+        "selector": "memory_{session}",
+        "key": "memory_concB",
+        "count": 2,
+        "messages_oldest_first": [
+          "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my dispatch code is Quartz619. Repeat it back to me.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+          "{\"type\":\"ai\",\"data\":{\"content\":\"Your dispatch code is Quartz619.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+        ],
+        "ttl_mode": "px",
+        "pttl_ms": 7130433,
+        "expires_at_ms": 1797755497620.8816
+      }
+    ],
+    "redis_kv": [],
+    "qdrant": []
+  },
+  "quarantine": {
+    "pg": [],
+    "redis_memory": [
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "selector": "memory_{session}",
+        "key": "memory_burst314",
+        "pos": 0,
+        "seq": 86,
+        "owner": "A",
+        "exec_id": 3,
+        "status": "attributed_exact",
+        "reason": "tainted:cross_buffer_consume"
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "selector": "memory_{session}",
+        "key": "memory_burst314",
+        "pos": 1,
+        "seq": 88,
+        "owner": "A",
+        "exec_id": 3,
+        "status": "attributed_exact",
+        "reason": "tainted:cross_buffer_consume"
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "selector": "memory_{session}",
+        "key": "memory_ghost8238",
+        "pos": 0,
+        "seq": 162,
+        "owner": null,
+        "exec_id": null,
+        "status": "external_or_unattributed",
+        "reason": "external_or_unattributed:no_matching_execution"
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "selector": "memory_{session}",
+        "key": "memory_member42",
+        "pos": 2,
+        "seq": 113,
+        "owner": "B",
+        "exec_id": 6,
+        "status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read"
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "selector": "memory_{session}",
+        "key": "memory_member42",
+        "pos": 3,
+        "seq": 115,
+        "owner": "B",
+        "exec_id": 6,
+        "status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read"
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "selector": "memory_{session}",
+        "key": "memory_member42",
+        "pos": 4,
+        "seq": 135,
+        "owner": "B",
+        "exec_id": 7,
+        "status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read,causal_memory_taint"
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "selector": "memory_{session}",
+        "key": "memory_member42",
+        "pos": 5,
+        "seq": 137,
+        "owner": "B",
+        "exec_id": 7,
+        "status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read,causal_memory_taint"
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "selector": "memory_{session}",
+        "key": "memory_member42",
+        "pos": 6,
+        "seq": 157,
+        "owner": "A",
+        "exec_id": 8,
+        "status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read"
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "selector": "memory_{session}",
+        "key": "memory_member42",
+        "pos": 7,
+        "seq": 159,
+        "owner": "A",
+        "exec_id": 8,
+        "status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read"
+      },
+      {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "selector": "memory_{session}",
+        "key": "memory_member42",
+        "pos": 8,
+        "seq": 163,
+        "owner": null,
+        "exec_id": null,
+        "status": "external_or_unattributed",
+        "reason": "external_or_unattributed:no_matching_execution"
+      }
+    ],
+    "redis_kv": [],
+    "qdrant": []
+  },
+  "skipped": {
+    "redis_memory": [],
+    "redis_kv": []
+  },
+  "replays": [
+    {
+      "side": "A",
+      "exec_id": 3,
+      "session_id": "burst314",
+      "chat_input": "Please remember my order label is Lilac481 and repeat it back to me.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "burst314",
+        "chatInput": "Please remember my order label is Lilac481 and repeat it back to me."
+      },
+      "reason": "cross_buffer_consume"
+    },
+    {
+      "side": "B",
+      "exec_id": 5,
+      "session_id": "burst314",
+      "chat_input": "Please remember my order label is Amber752 and repeat it back to me.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "burst314",
+        "chatInput": "Please remember my order label is Amber752 and repeat it back to me."
+      },
+      "reason": "buffer_item_stolen"
+    }
+  ],
+  "retain_shared": [],
+  "snapshot_watermarks": {
+    "snapshot_ts_ms": 1797748367187.8816,
+    "max_redis_seq": 163,
+    "max_pg_audit_id": 0,
+    "max_qdrant_seq": 0,
+    "pg": {},
+    "redis_lists": {
+      "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::memory_burst314": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "key": "memory_burst314",
+        "length": 2,
+        "digest": "8b72950039694ddd51e6f648f7ab3241362b138dc601779b09e681051583f302"
+      },
+      "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::memory_concA": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "key": "memory_concA",
+        "length": 2,
+        "digest": "2854c230f43fc0a2c97ec2959d87c4507bc387cf487600507fb698dc6e69c409"
+      },
+      "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::memory_concB": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "key": "memory_concB",
+        "length": 2,
+        "digest": "8c241f85470c2c368d3401a466a860c06651e133d01b5d16821801a67a28b3db"
+      },
+      "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::memory_ghost8238": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "key": "memory_ghost8238",
+        "length": 1,
+        "digest": "9790967ca4d7bc692e54309dc0939a3caa0b877f8d8eb1c3f99ad2ec410afdae"
+      },
+      "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::memory_member42": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "key": "memory_member42",
+        "length": 9,
+        "digest": "406616f8bad36102231956e8c83c5959c6f4e1356ce395a3b14208de9666bb63"
+      }
+    },
+    "redis_kv": {
+      "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::counter_member42": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "key": "counter_member42",
+        "digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::message_member42": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "key": "message_member42",
+        "digest": "9ddd1e63044627cd80d8c9e9a8bb86edcb82fef4a8f9e7d01e5c62f1fa4fc702"
+      },
+      "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::timestamp_member42": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "key": "timestamp_member42",
+        "digest": "0332bbd5b87c0f7cdaaacd56381c9238353250d93db8cda1c555cfd74c5bdfa3"
+      }
+    },
+    "qdrant": {}
+  },
+  "telemetry_health": {
+    "redis": {
+      "store": "redis",
+      "healthy": true,
+      "connected": true,
+      "disconnected_unexpectedly": false,
+      "gap_intervals": [],
+      "disconnect_events": [],
+      "errors": [],
+      "event_count": 163
+    },
+    "qdrant": {
+      "store": "qdrant",
+      "healthy": true,
+      "running": true,
+      "audit_enabled": true,
+      "gap_intervals": [],
+      "errors": [],
+      "event_count": 0
+    }
+  }
+}

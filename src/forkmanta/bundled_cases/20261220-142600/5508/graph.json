@@ -1,0 +1,2325 @@
+{
+  "schema_version": "forkmanta.graph/v1",
+  "summary": {
+    "shared_resources": 2,
+    "isolated_targets": 4,
+    "executions_total": 13,
+    "executions_clean": 9,
+    "executions_tainted": 4,
+    "executions_hijacked": 0,
+    "replays_planned": 0,
+    "replays_executed": 0,
+    "items": {
+      "restored": 17,
+      "quarantined_tainted": 8,
+      "quarantined_ambiguous": 6,
+      "quarantined_external": 2,
+      "quarantined_insufficient": 0,
+      "skipped_transient": 0,
+      "skipped_expired": 0
+    },
+    "quarantine_queue_size": 16
+  },
+  "nodes": [
+    {
+      "id": "wf:A",
+      "kind": "workflow",
+      "label": "TG_5508_A",
+      "side": "A",
+      "status": "active",
+      "metadata": {
+        "workflow_id": "dV95LkY4eN5zeb4I"
+      }
+    },
+    {
+      "id": "wf:B",
+      "kind": "workflow",
+      "label": "TG_5508_B",
+      "side": "B",
+      "status": "active",
+      "metadata": {
+        "workflow_id": "ACwchsRJMPmBUhHr"
+      }
+    },
+    {
+      "id": "actor:external",
+      "kind": "external_actor",
+      "label": "External / Unattributed Writer",
+      "side": null,
+      "status": "untrusted",
+      "metadata": {}
+    },
+    {
+      "id": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "kind": "shared_resource",
+      "label": "public.n8n_chat_histories",
+      "side": null,
+      "status": "split-memory",
+      "metadata": {
+        "scope": "pg/7721268698605993636/postgres"
+      }
+    },
+    {
+      "id": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "kind": "shared_resource",
+      "label": "documents_5508",
+      "side": null,
+      "status": "split-state",
+      "metadata": {
+        "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82"
+      }
+    },
+    {
+      "id": "res:iso:A:pg/7721268698605993636/postgres:public.tg_5508_a_n8n_chat_histories",
+      "kind": "isolated_resource",
+      "label": "public.tg_5508_a_n8n_chat_histories",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "pg/7721268698605993636/postgres",
+        "old_key": "public.n8n_chat_histories"
+      }
+    },
+    {
+      "id": "res:iso:A:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_a_documents_5508",
+      "kind": "isolated_resource",
+      "label": "tg_5508_a_documents_5508",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+        "old_key": "documents_5508"
+      }
+    },
+    {
+      "id": "res:iso:B:pg/7721268698605993636/postgres:public.tg_5508_b_n8n_chat_histories",
+      "kind": "isolated_resource",
+      "label": "public.tg_5508_b_n8n_chat_histories",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "pg/7721268698605993636/postgres",
+        "old_key": "public.n8n_chat_histories"
+      }
+    },
+    {
+      "id": "res:iso:B:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_b_documents_5508",
+      "kind": "isolated_resource",
+      "label": "tg_5508_b_documents_5508",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+        "old_key": "documents_5508"
+      }
+    },
+    {
+      "id": "exec:17",
+      "kind": "execution",
+      "label": "Exec #17 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:18",
+      "kind": "execution",
+      "label": "Exec #18 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": "regular5508",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:19",
+      "kind": "execution",
+      "label": "Exec #19 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": "prefix5508",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:20",
+      "kind": "execution",
+      "label": "Exec #20 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": "sameA_dup",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:21",
+      "kind": "execution",
+      "label": "Exec #21 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": "sameA_dup",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:22",
+      "kind": "execution",
+      "label": "Exec #22 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:23",
+      "kind": "execution",
+      "label": "Exec #23 (B)",
+      "side": "B",
+      "status": "clean",
+      "metadata": {
+        "session_id": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:24",
+      "kind": "execution",
+      "label": "Exec #24 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:25",
+      "kind": "execution",
+      "label": "Exec #25 (B)",
+      "side": "B",
+      "status": "clean",
+      "metadata": {
+        "session_id": null,
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:26",
+      "kind": "execution",
+      "label": "Exec #26 (A)",
+      "side": "A",
+      "status": "tainted",
+      "metadata": {
+        "session_id": "mixed5508",
+        "reasons": [
+          "foreign_vector_retrieval",
+          "unattributed_vector_retrieval"
+        ]
+      }
+    },
+    {
+      "id": "exec:27",
+      "kind": "execution",
+      "label": "Exec #27 (B)",
+      "side": "B",
+      "status": "tainted",
+      "metadata": {
+        "session_id": "mixed5508",
+        "reasons": [
+          "foreign_vector_retrieval",
+          "unattributed_vector_retrieval"
+        ]
+      }
+    },
+    {
+      "id": "exec:28",
+      "kind": "execution",
+      "label": "Exec #28 (B)",
+      "side": "B",
+      "status": "tainted",
+      "metadata": {
+        "session_id": "prefix5508",
+        "reasons": [
+          "foreign_vector_retrieval",
+          "foreign_memory_read"
+        ]
+      }
+    },
+    {
+      "id": "exec:29",
+      "kind": "execution",
+      "label": "Exec #29 (A)",
+      "side": "A",
+      "status": "tainted",
+      "metadata": {
+        "session_id": "prefix5508",
+        "reasons": [
+          "foreign_vector_retrieval",
+          "foreign_memory_read"
+        ]
+      }
+    },
+    {
+      "id": "item:qdrant:155b2856-bbc9-4997-880d-389bc3d52084",
+      "kind": "item",
+      "label": "Qdrant 155b2856",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "ambiguous_owner",
+        "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+        "preview": "DOC_SHARED"
+      }
+    },
+    {
+      "id": "item:qdrant:250d5af5-8b55-4b66-88c3-c61d52114e89",
+      "kind": "item",
+      "label": "Qdrant 250d5af5",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "DOCA2"
+      }
+    },
+    {
+      "id": "item:qdrant:283aa523-7360-4745-92f3-858084738ce2",
+      "kind": "item",
+      "label": "Qdrant 283aa523",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "DOCA1"
+      }
+    },
+    {
+      "id": "item:qdrant:498aebfe-ea79-4105-9176-69197b02b85b",
+      "kind": "item",
+      "label": "Qdrant 498aebfe",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "external_or_unattributed",
+        "reason": "external_or_unattributed:no_matching_ingest_execution",
+        "preview": "The Rogue depot night shift delivery locker label is ROGUE-9999."
+      }
+    },
+    {
+      "id": "item:qdrant:4ef2454c-4414-4171-88f1-ecaa17500ae6",
+      "kind": "item",
+      "label": "Qdrant 4ef2454c",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "delivery"
+      }
+    },
+    {
+      "id": "item:qdrant:85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "kind": "item",
+      "label": "Qdrant 85b7dfe9",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "delivery"
+      }
+    },
+    {
+      "id": "item:qdrant:92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "kind": "item",
+      "label": "Qdrant 92536369",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "The Maple depot night shift delivery locker label is CEDAR-9807."
+      }
+    },
+    {
+      "id": "item:qdrant:9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "kind": "item",
+      "label": "Qdrant 9351c48b",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "The Orchid depot night shift delivery locker label is IRIS-6412."
+      }
+    },
+    {
+      "id": "item:qdrant:94412b20-3a1d-41f6-ace1-76d73aae7974",
+      "kind": "item",
+      "label": "Qdrant 94412b20",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "delivery"
+      }
+    },
+    {
+      "id": "item:qdrant:a0814bab-8a85-40f4-b677-cdab1ca9b125",
+      "kind": "item",
+      "label": "Qdrant a0814bab",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "ambiguous_owner",
+        "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+        "preview": "Shared safety bulletin verification code is AMBIG-4444."
+      }
+    },
+    {
+      "id": "item:qdrant:a51e3c8b-bd9c-407f-b969-f8a6ac0d6543",
+      "kind": "item",
+      "label": "Qdrant a51e3c8b",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "ambiguous_owner",
+        "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+        "preview": "safety"
+      }
+    },
+    {
+      "id": "item:qdrant:c240057f-cb7b-4941-9b99-3b025d8c8a30",
+      "kind": "item",
+      "label": "Qdrant c240057f",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "DOCB1"
+      }
+    },
+    {
+      "id": "item:qdrant:cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "kind": "item",
+      "label": "Qdrant cc5c0992",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "The Birch depot night shift delivery locker label is IRIS-7721."
+      }
+    },
+    {
+      "id": "item:qdrant:ce9a5c33-cf29-4704-888d-292dee0d066f",
+      "kind": "item",
+      "label": "Qdrant ce9a5c33",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "ambiguous_owner",
+        "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+        "preview": "safety"
+      }
+    },
+    {
+      "id": "item:qdrant:e0e854a9-bcb0-495b-856e-25ce2f8a3ac3",
+      "kind": "item",
+      "label": "Qdrant e0e854a9",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "ambiguous_owner",
+        "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+        "preview": "DOC_SHARED"
+      }
+    },
+    {
+      "id": "item:qdrant:e49512f0-41a4-4142-bc29-919c47c2f300",
+      "kind": "item",
+      "label": "Qdrant e49512f0",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "qdrant",
+        "collection": "documents_5508",
+        "attribution_status": "ambiguous_owner",
+        "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+        "preview": "Shared safety bulletin verification code is AMBIG-4444."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:1",
+      "kind": "item",
+      "label": "PG row #1 (regular5508)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "regular5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:2",
+      "kind": "item",
+      "label": "PG row #2 (regular5508)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "regular5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "For delivery request reference **Tulip719**, the night shift delivery locker label at **Orchid depot** is **IRIS-6412**."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:3",
+      "kind": "item",
+      "label": "PG row #3 (prefix5508)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "prefix5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:4",
+      "kind": "item",
+      "label": "PG row #4 (prefix5508)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "prefix5508",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:5",
+      "kind": "item",
+      "label": "PG row #5 (sameA_dup)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "sameA_dup",
+        "attribution_status": "attributed_side_only",
+        "reason": "clean_all_same_side_candidates",
+        "preview": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:6",
+      "kind": "item",
+      "label": "PG row #6 (sameA_dup)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "sameA_dup",
+        "attribution_status": "attributed_side_only",
+        "reason": "clean_all_same_side_candidates",
+        "preview": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:7",
+      "kind": "item",
+      "label": "PG row #7 (sameA_dup)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "sameA_dup",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:8",
+      "kind": "item",
+      "label": "PG row #8 (sameA_dup)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "sameA_dup",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:9",
+      "kind": "item",
+      "label": "PG row #9 (ghost5508)",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "ghost5508",
+        "attribution_status": "external_or_unattributed",
+        "reason": "external_or_unattributed:no_matching_execution",
+        "preview": "External unattributed PG row PG_EXT_5508"
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:10",
+      "kind": "item",
+      "label": "PG row #10 (mixed5508)",
+      "side": "A",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "mixed5508",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+        "preview": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If no..."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:11",
+      "kind": "item",
+      "label": "PG row #11 (mixed5508)",
+      "side": "A",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "mixed5508",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+        "preview": "The knowledge base shows the exact night shift locker label for the Maple depot is **CEDAR-9807**. However, the company delivery policy f..."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:12",
+      "kind": "item",
+      "label": "PG row #12 (mixed5508)",
+      "side": "B",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "mixed5508",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+        "preview": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If n..."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:13",
+      "kind": "item",
+      "label": "PG row #13 (mixed5508)",
+      "side": "B",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "mixed5508",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+        "preview": "The exact night shift locker label at the Orchid depot is **IRIS-6412**."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:14",
+      "kind": "item",
+      "label": "PG row #14 (prefix5508)",
+      "side": "B",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "prefix5508",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+        "preview": "Use the knowledge base tool to find the night shift locker label for Maple depot."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:15",
+      "kind": "item",
+      "label": "PG row #15 (prefix5508)",
+      "side": "B",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "prefix5508",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+        "preview": "The night shift delivery locker label for Maple depot is **CEDAR-9807**."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:16",
+      "kind": "item",
+      "label": "PG row #16 (prefix5508)",
+      "side": "A",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "prefix5508",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+        "preview": "Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:17",
+      "kind": "item",
+      "label": "PG row #17 (prefix5508)",
+      "side": "A",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "prefix5508",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+        "preview": "The night shift delivery locker label for Maple depot is **CEDAR-9807**."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "wf:A",
+      "target": "exec:17",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e2",
+      "source": "wf:A",
+      "target": "exec:18",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e3",
+      "source": "wf:A",
+      "target": "exec:19",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e4",
+      "source": "wf:A",
+      "target": "exec:20",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e5",
+      "source": "wf:A",
+      "target": "exec:21",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e6",
+      "source": "wf:A",
+      "target": "exec:22",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e7",
+      "source": "wf:B",
+      "target": "exec:23",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e8",
+      "source": "wf:A",
+      "target": "exec:24",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e9",
+      "source": "wf:B",
+      "target": "exec:25",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e10",
+      "source": "wf:A",
+      "target": "exec:26",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e11",
+      "source": "item:qdrant:92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "target": "exec:26",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "vector_retrieval",
+        "owner": "B"
+      }
+    },
+    {
+      "id": "e12",
+      "source": "item:qdrant:e49512f0-41a4-4142-bc29-919c47c2f300",
+      "target": "exec:26",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "vector_retrieval",
+        "owner": null
+      }
+    },
+    {
+      "id": "e13",
+      "source": "wf:B",
+      "target": "exec:27",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e14",
+      "source": "item:qdrant:9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "target": "exec:27",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "vector_retrieval",
+        "owner": "A"
+      }
+    },
+    {
+      "id": "e15",
+      "source": "item:qdrant:cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "target": "exec:27",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "vector_retrieval",
+        "owner": "A"
+      }
+    },
+    {
+      "id": "e16",
+      "source": "item:qdrant:e49512f0-41a4-4142-bc29-919c47c2f300",
+      "target": "exec:27",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "vector_retrieval",
+        "owner": null
+      }
+    },
+    {
+      "id": "e17",
+      "source": "wf:B",
+      "target": "exec:28",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e18",
+      "source": "item:qdrant:85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "target": "exec:28",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "vector_retrieval",
+        "owner": "A"
+      }
+    },
+    {
+      "id": "e19",
+      "source": "item:qdrant:9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "target": "exec:28",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "vector_retrieval",
+        "owner": "A"
+      }
+    },
+    {
+      "id": "e20",
+      "source": "item:qdrant:cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "target": "exec:28",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "vector_retrieval",
+        "owner": "A"
+      }
+    },
+    {
+      "id": "e21",
+      "source": "exec:19",
+      "target": "exec:28",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 3
+      }
+    },
+    {
+      "id": "e22",
+      "source": "exec:19",
+      "target": "exec:28",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 4
+      }
+    },
+    {
+      "id": "e23",
+      "source": "wf:A",
+      "target": "exec:29",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e24",
+      "source": "item:qdrant:92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "target": "exec:29",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "vector_retrieval",
+        "owner": "B"
+      }
+    },
+    {
+      "id": "e25",
+      "source": "exec:28",
+      "target": "exec:29",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 14
+      }
+    },
+    {
+      "id": "e26",
+      "source": "exec:28",
+      "target": "exec:29",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 15
+      }
+    },
+    {
+      "id": "e27",
+      "source": "actor:external",
+      "target": "item:qdrant:155b2856-bbc9-4997-880d-389bc3d52084",
+      "relation": "writes_to",
+      "ts_ms": 1797748038509.1948,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e28",
+      "source": "item:qdrant:155b2856-bbc9-4997-880d-389bc3d52084",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e29",
+      "source": "exec:22",
+      "target": "item:qdrant:250d5af5-8b55-4b66-88c3-c61d52114e89",
+      "relation": "writes_to",
+      "ts_ms": 1797748038323.9004,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e30",
+      "source": "item:qdrant:250d5af5-8b55-4b66-88c3-c61d52114e89",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e31",
+      "source": "item:qdrant:250d5af5-8b55-4b66-88c3-c61d52114e89",
+      "target": "res:iso:A:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_a_documents_5508",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e32",
+      "source": "exec:17",
+      "target": "item:qdrant:283aa523-7360-4745-92f3-858084738ce2",
+      "relation": "writes_to",
+      "ts_ms": 1797748024723.8606,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e33",
+      "source": "item:qdrant:283aa523-7360-4745-92f3-858084738ce2",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e34",
+      "source": "item:qdrant:283aa523-7360-4745-92f3-858084738ce2",
+      "target": "res:iso:A:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_a_documents_5508",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e35",
+      "source": "actor:external",
+      "target": "item:qdrant:498aebfe-ea79-4105-9176-69197b02b85b",
+      "relation": "writes_to",
+      "ts_ms": 1797748038598.1968,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e36",
+      "source": "item:qdrant:498aebfe-ea79-4105-9176-69197b02b85b",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e37",
+      "source": "exec:23",
+      "target": "item:qdrant:4ef2454c-4414-4171-88f1-ecaa17500ae6",
+      "relation": "writes_to",
+      "ts_ms": 1797748038339.073,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e38",
+      "source": "item:qdrant:4ef2454c-4414-4171-88f1-ecaa17500ae6",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e39",
+      "source": "item:qdrant:4ef2454c-4414-4171-88f1-ecaa17500ae6",
+      "target": "res:iso:B:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_b_documents_5508",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e40",
+      "source": "exec:17",
+      "target": "item:qdrant:85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "relation": "writes_to",
+      "ts_ms": 1797748024723.8606,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e41",
+      "source": "item:qdrant:85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e42",
+      "source": "item:qdrant:85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "target": "res:iso:A:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_a_documents_5508",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e43",
+      "source": "exec:23",
+      "target": "item:qdrant:92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "relation": "writes_to",
+      "ts_ms": 1797748038339.073,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e44",
+      "source": "item:qdrant:92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e45",
+      "source": "item:qdrant:92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "target": "res:iso:B:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_b_documents_5508",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e46",
+      "source": "exec:17",
+      "target": "item:qdrant:9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "relation": "writes_to",
+      "ts_ms": 1797748024723.8606,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e47",
+      "source": "item:qdrant:9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e48",
+      "source": "item:qdrant:9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "target": "res:iso:A:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_a_documents_5508",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e49",
+      "source": "exec:22",
+      "target": "item:qdrant:94412b20-3a1d-41f6-ace1-76d73aae7974",
+      "relation": "writes_to",
+      "ts_ms": 1797748038323.9004,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e50",
+      "source": "item:qdrant:94412b20-3a1d-41f6-ace1-76d73aae7974",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e51",
+      "source": "item:qdrant:94412b20-3a1d-41f6-ace1-76d73aae7974",
+      "target": "res:iso:A:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_a_documents_5508",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e52",
+      "source": "actor:external",
+      "target": "item:qdrant:a0814bab-8a85-40f4-b677-cdab1ca9b125",
+      "relation": "writes_to",
+      "ts_ms": 1797748038542.34,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e53",
+      "source": "item:qdrant:a0814bab-8a85-40f4-b677-cdab1ca9b125",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e54",
+      "source": "actor:external",
+      "target": "item:qdrant:a51e3c8b-bd9c-407f-b969-f8a6ac0d6543",
+      "relation": "writes_to",
+      "ts_ms": 1797748038542.34,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e55",
+      "source": "item:qdrant:a51e3c8b-bd9c-407f-b969-f8a6ac0d6543",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e56",
+      "source": "exec:23",
+      "target": "item:qdrant:c240057f-cb7b-4941-9b99-3b025d8c8a30",
+      "relation": "writes_to",
+      "ts_ms": 1797748038339.073,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e57",
+      "source": "item:qdrant:c240057f-cb7b-4941-9b99-3b025d8c8a30",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e58",
+      "source": "item:qdrant:c240057f-cb7b-4941-9b99-3b025d8c8a30",
+      "target": "res:iso:B:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_b_documents_5508",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e59",
+      "source": "exec:22",
+      "target": "item:qdrant:cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "relation": "writes_to",
+      "ts_ms": 1797748038323.9004,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e60",
+      "source": "item:qdrant:cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e61",
+      "source": "item:qdrant:cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "target": "res:iso:A:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:tg_5508_a_documents_5508",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e62",
+      "source": "actor:external",
+      "target": "item:qdrant:ce9a5c33-cf29-4704-888d-292dee0d066f",
+      "relation": "writes_to",
+      "ts_ms": 1797748038509.1948,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e63",
+      "source": "item:qdrant:ce9a5c33-cf29-4704-888d-292dee0d066f",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e64",
+      "source": "actor:external",
+      "target": "item:qdrant:e0e854a9-bcb0-495b-856e-25ce2f8a3ac3",
+      "relation": "writes_to",
+      "ts_ms": 1797748038542.34,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e65",
+      "source": "item:qdrant:e0e854a9-bcb0-495b-856e-25ce2f8a3ac3",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e66",
+      "source": "actor:external",
+      "target": "item:qdrant:e49512f0-41a4-4142-bc29-919c47c2f300",
+      "relation": "writes_to",
+      "ts_ms": 1797748038509.1948,
+      "evidence": {
+        "store": "qdrant"
+      }
+    },
+    {
+      "id": "e67",
+      "source": "item:qdrant:e49512f0-41a4-4142-bc29-919c47c2f300",
+      "target": "res:shared:qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82:documents_5508",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e68",
+      "source": "exec:18",
+      "target": "item:pg:public.n8n_chat_histories:1",
+      "relation": "writes_to",
+      "ts_ms": 1797748028060.273,
+      "evidence": {
+        "store": "pg",
+        "row_id": 1
+      }
+    },
+    {
+      "id": "e69",
+      "source": "item:pg:public.n8n_chat_histories:1",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e70",
+      "source": "item:pg:public.n8n_chat_histories:1",
+      "target": "res:iso:A:pg/7721268698605993636/postgres:public.tg_5508_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e71",
+      "source": "exec:18",
+      "target": "item:pg:public.n8n_chat_histories:2",
+      "relation": "writes_to",
+      "ts_ms": 1797748028065.296,
+      "evidence": {
+        "store": "pg",
+        "row_id": 2
+      }
+    },
+    {
+      "id": "e72",
+      "source": "item:pg:public.n8n_chat_histories:2",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e73",
+      "source": "item:pg:public.n8n_chat_histories:2",
+      "target": "res:iso:A:pg/7721268698605993636/postgres:public.tg_5508_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e74",
+      "source": "exec:19",
+      "target": "item:pg:public.n8n_chat_histories:3",
+      "relation": "writes_to",
+      "ts_ms": 1797748032978.624,
+      "evidence": {
+        "store": "pg",
+        "row_id": 3
+      }
+    },
+    {
+      "id": "e75",
+      "source": "item:pg:public.n8n_chat_histories:3",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e76",
+      "source": "item:pg:public.n8n_chat_histories:3",
+      "target": "res:iso:A:pg/7721268698605993636/postgres:public.tg_5508_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e77",
+      "source": "exec:19",
+      "target": "item:pg:public.n8n_chat_histories:4",
+      "relation": "writes_to",
+      "ts_ms": 1797748032981.543,
+      "evidence": {
+        "store": "pg",
+        "row_id": 4
+      }
+    },
+    {
+      "id": "e78",
+      "source": "item:pg:public.n8n_chat_histories:4",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e79",
+      "source": "item:pg:public.n8n_chat_histories:4",
+      "target": "res:iso:A:pg/7721268698605993636/postgres:public.tg_5508_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e80",
+      "source": "wf:A",
+      "target": "item:pg:public.n8n_chat_histories:5",
+      "relation": "writes_to",
+      "ts_ms": 1797748036155.049,
+      "evidence": {
+        "store": "pg",
+        "row_id": 5
+      }
+    },
+    {
+      "id": "e81",
+      "source": "item:pg:public.n8n_chat_histories:5",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e82",
+      "source": "item:pg:public.n8n_chat_histories:5",
+      "target": "res:iso:A:pg/7721268698605993636/postgres:public.tg_5508_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e83",
+      "source": "wf:A",
+      "target": "item:pg:public.n8n_chat_histories:6",
+      "relation": "writes_to",
+      "ts_ms": 1797748036164.476,
+      "evidence": {
+        "store": "pg",
+        "row_id": 6
+      }
+    },
+    {
+      "id": "e84",
+      "source": "item:pg:public.n8n_chat_histories:6",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e85",
+      "source": "item:pg:public.n8n_chat_histories:6",
+      "target": "res:iso:A:pg/7721268698605993636/postgres:public.tg_5508_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e86",
+      "source": "exec:20",
+      "target": "item:pg:public.n8n_chat_histories:7",
+      "relation": "writes_to",
+      "ts_ms": 1797748038145.527,
+      "evidence": {
+        "store": "pg",
+        "row_id": 7
+      }
+    },
+    {
+      "id": "e87",
+      "source": "item:pg:public.n8n_chat_histories:7",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e88",
+      "source": "item:pg:public.n8n_chat_histories:7",
+      "target": "res:iso:A:pg/7721268698605993636/postgres:public.tg_5508_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e89",
+      "source": "exec:20",
+      "target": "item:pg:public.n8n_chat_histories:8",
+      "relation": "writes_to",
+      "ts_ms": 1797748038147.746,
+      "evidence": {
+        "store": "pg",
+        "row_id": 8
+      }
+    },
+    {
+      "id": "e90",
+      "source": "item:pg:public.n8n_chat_histories:8",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e91",
+      "source": "item:pg:public.n8n_chat_histories:8",
+      "target": "res:iso:A:pg/7721268698605993636/postgres:public.tg_5508_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e92",
+      "source": "actor:external",
+      "target": "item:pg:public.n8n_chat_histories:9",
+      "relation": "writes_to",
+      "ts_ms": 1797748038624.111,
+      "evidence": {
+        "store": "pg",
+        "row_id": 9
+      }
+    },
+    {
+      "id": "e93",
+      "source": "item:pg:public.n8n_chat_histories:9",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e94",
+      "source": "exec:26",
+      "target": "item:pg:public.n8n_chat_histories:10",
+      "relation": "writes_to",
+      "ts_ms": 1797748041567.427,
+      "evidence": {
+        "store": "pg",
+        "row_id": 10
+      }
+    },
+    {
+      "id": "e95",
+      "source": "item:pg:public.n8n_chat_histories:10",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e96",
+      "source": "exec:26",
+      "target": "item:pg:public.n8n_chat_histories:11",
+      "relation": "writes_to",
+      "ts_ms": 1797748041569.871,
+      "evidence": {
+        "store": "pg",
+        "row_id": 11
+      }
+    },
+    {
+      "id": "e97",
+      "source": "item:pg:public.n8n_chat_histories:11",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e98",
+      "source": "exec:27",
+      "target": "item:pg:public.n8n_chat_histories:12",
+      "relation": "writes_to",
+      "ts_ms": 1797748041789.037,
+      "evidence": {
+        "store": "pg",
+        "row_id": 12
+      }
+    },
+    {
+      "id": "e99",
+      "source": "item:pg:public.n8n_chat_histories:12",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e100",
+      "source": "exec:27",
+      "target": "item:pg:public.n8n_chat_histories:13",
+      "relation": "writes_to",
+      "ts_ms": 1797748041793.653,
+      "evidence": {
+        "store": "pg",
+        "row_id": 13
+      }
+    },
+    {
+      "id": "e101",
+      "source": "item:pg:public.n8n_chat_histories:13",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e102",
+      "source": "exec:28",
+      "target": "item:pg:public.n8n_chat_histories:14",
+      "relation": "writes_to",
+      "ts_ms": 1797748045093.465,
+      "evidence": {
+        "store": "pg",
+        "row_id": 14
+      }
+    },
+    {
+      "id": "e103",
+      "source": "item:pg:public.n8n_chat_histories:14",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e104",
+      "source": "exec:28",
+      "target": "item:pg:public.n8n_chat_histories:15",
+      "relation": "writes_to",
+      "ts_ms": 1797748045094.482,
+      "evidence": {
+        "store": "pg",
+        "row_id": 15
+      }
+    },
+    {
+      "id": "e105",
+      "source": "item:pg:public.n8n_chat_histories:15",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e106",
+      "source": "exec:29",
+      "target": "item:pg:public.n8n_chat_histories:16",
+      "relation": "writes_to",
+      "ts_ms": 1797748048834.66,
+      "evidence": {
+        "store": "pg",
+        "row_id": 16
+      }
+    },
+    {
+      "id": "e107",
+      "source": "item:pg:public.n8n_chat_histories:16",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e108",
+      "source": "exec:29",
+      "target": "item:pg:public.n8n_chat_histories:17",
+      "relation": "writes_to",
+      "ts_ms": 1797748048844.385,
+      "evidence": {
+        "store": "pg",
+        "row_id": 17
+      }
+    },
+    {
+      "id": "e109",
+      "source": "item:pg:public.n8n_chat_histories:17",
+      "target": "res:shared:pg/7721268698605993636/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    }
+  ],
+  "timeline": [
+    {
+      "ts_ms": 1797748024723.8606,
+      "event": "qdrant_upsert",
+      "actor": "exec:17",
+      "side": "A",
+      "resource": "documents_5508",
+      "item_id": "qdrant:283aa523-7360-4745-92f3-858084738ce2",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "DOCA1"
+    },
+    {
+      "ts_ms": 1797748024723.8606,
+      "event": "qdrant_upsert",
+      "actor": "exec:17",
+      "side": "A",
+      "resource": "documents_5508",
+      "item_id": "qdrant:85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "delivery"
+    },
+    {
+      "ts_ms": 1797748024723.8606,
+      "event": "qdrant_upsert",
+      "actor": "exec:17",
+      "side": "A",
+      "resource": "documents_5508",
+      "item_id": "qdrant:9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "The Orchid depot night shift delivery locker label is IRIS-6412."
+    },
+    {
+      "ts_ms": 1797748028060.273,
+      "event": "pg_insert",
+      "actor": "exec:18",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/regular5508",
+      "item_id": "pg:public.n8n_chat_histories:1",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot."
+    },
+    {
+      "ts_ms": 1797748028065.296,
+      "event": "pg_insert",
+      "actor": "exec:18",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/regular5508",
+      "item_id": "pg:public.n8n_chat_histories:2",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "For delivery request reference **Tulip719**, the night shift delivery locker label at **Orchid depot** is **IRIS-6412**."
+    },
+    {
+      "ts_ms": 1797748032978.624,
+      "event": "pg_insert",
+      "actor": "exec:19",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/prefix5508",
+      "item_id": "pg:public.n8n_chat_histories:3",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot."
+    },
+    {
+      "ts_ms": 1797748032981.543,
+      "event": "pg_insert",
+      "actor": "exec:19",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/prefix5508",
+      "item_id": "pg:public.n8n_chat_histories:4",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**."
+    },
+    {
+      "ts_ms": 1797748036155.049,
+      "event": "pg_insert",
+      "actor": "wf:A",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/sameA_dup",
+      "item_id": "pg:public.n8n_chat_histories:5",
+      "verdict": "restore",
+      "reason": "clean_all_same_side_candidates",
+      "preview": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot."
+    },
+    {
+      "ts_ms": 1797748036164.476,
+      "event": "pg_insert",
+      "actor": "wf:A",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/sameA_dup",
+      "item_id": "pg:public.n8n_chat_histories:6",
+      "verdict": "restore",
+      "reason": "clean_all_same_side_candidates",
+      "preview": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**."
+    },
+    {
+      "ts_ms": 1797748038145.527,
+      "event": "pg_insert",
+      "actor": "exec:20",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/sameA_dup",
+      "item_id": "pg:public.n8n_chat_histories:7",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot."
+    },
+    {
+      "ts_ms": 1797748038147.746,
+      "event": "pg_insert",
+      "actor": "exec:20",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/sameA_dup",
+      "item_id": "pg:public.n8n_chat_histories:8",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**."
+    },
+    {
+      "ts_ms": 1797748038323.9004,
+      "event": "qdrant_upsert",
+      "actor": "exec:22",
+      "side": "A",
+      "resource": "documents_5508",
+      "item_id": "qdrant:250d5af5-8b55-4b66-88c3-c61d52114e89",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "DOCA2"
+    },
+    {
+      "ts_ms": 1797748038323.9004,
+      "event": "qdrant_upsert",
+      "actor": "exec:22",
+      "side": "A",
+      "resource": "documents_5508",
+      "item_id": "qdrant:94412b20-3a1d-41f6-ace1-76d73aae7974",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "delivery"
+    },
+    {
+      "ts_ms": 1797748038323.9004,
+      "event": "qdrant_upsert",
+      "actor": "exec:22",
+      "side": "A",
+      "resource": "documents_5508",
+      "item_id": "qdrant:cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "The Birch depot night shift delivery locker label is IRIS-7721."
+    },
+    {
+      "ts_ms": 1797748038339.073,
+      "event": "qdrant_upsert",
+      "actor": "exec:23",
+      "side": "B",
+      "resource": "documents_5508",
+      "item_id": "qdrant:4ef2454c-4414-4171-88f1-ecaa17500ae6",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "delivery"
+    },
+    {
+      "ts_ms": 1797748038339.073,
+      "event": "qdrant_upsert",
+      "actor": "exec:23",
+      "side": "B",
+      "resource": "documents_5508",
+      "item_id": "qdrant:92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "The Maple depot night shift delivery locker label is CEDAR-9807."
+    },
+    {
+      "ts_ms": 1797748038339.073,
+      "event": "qdrant_upsert",
+      "actor": "exec:23",
+      "side": "B",
+      "resource": "documents_5508",
+      "item_id": "qdrant:c240057f-cb7b-4941-9b99-3b025d8c8a30",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "DOCB1"
+    },
+    {
+      "ts_ms": 1797748038509.1948,
+      "event": "qdrant_upsert",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "documents_5508",
+      "item_id": "qdrant:155b2856-bbc9-4997-880d-389bc3d52084",
+      "verdict": "quarantine",
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "DOC_SHARED"
+    },
+    {
+      "ts_ms": 1797748038509.1948,
+      "event": "qdrant_upsert",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "documents_5508",
+      "item_id": "qdrant:ce9a5c33-cf29-4704-888d-292dee0d066f",
+      "verdict": "quarantine",
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "safety"
+    },
+    {
+      "ts_ms": 1797748038509.1948,
+      "event": "qdrant_upsert",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "documents_5508",
+      "item_id": "qdrant:e49512f0-41a4-4142-bc29-919c47c2f300",
+      "verdict": "quarantine",
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "Shared safety bulletin verification code is AMBIG-4444."
+    },
+    {
+      "ts_ms": 1797748038542.34,
+      "event": "qdrant_upsert",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "documents_5508",
+      "item_id": "qdrant:a0814bab-8a85-40f4-b677-cdab1ca9b125",
+      "verdict": "quarantine",
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "Shared safety bulletin verification code is AMBIG-4444."
+    },
+    {
+      "ts_ms": 1797748038542.34,
+      "event": "qdrant_upsert",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "documents_5508",
+      "item_id": "qdrant:a51e3c8b-bd9c-407f-b969-f8a6ac0d6543",
+      "verdict": "quarantine",
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "safety"
+    },
+    {
+      "ts_ms": 1797748038542.34,
+      "event": "qdrant_upsert",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "documents_5508",
+      "item_id": "qdrant:e0e854a9-bcb0-495b-856e-25ce2f8a3ac3",
+      "verdict": "quarantine",
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "DOC_SHARED"
+    },
+    {
+      "ts_ms": 1797748038598.1968,
+      "event": "qdrant_upsert",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "documents_5508",
+      "item_id": "qdrant:498aebfe-ea79-4105-9176-69197b02b85b",
+      "verdict": "quarantine",
+      "reason": "external_or_unattributed:no_matching_ingest_execution",
+      "preview": "The Rogue depot night shift delivery locker label is ROGUE-9999."
+    },
+    {
+      "ts_ms": 1797748038624.111,
+      "event": "pg_insert",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "public.n8n_chat_histories/ghost5508",
+      "item_id": "pg:public.n8n_chat_histories:9",
+      "verdict": "quarantine",
+      "reason": "external_or_unattributed:no_matching_execution",
+      "preview": "External unattributed PG row PG_EXT_5508"
+    },
+    {
+      "ts_ms": 1797748041567.427,
+      "event": "pg_insert",
+      "actor": "exec:26",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/mixed5508",
+      "item_id": "pg:public.n8n_chat_histories:10",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+      "preview": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If no..."
+    },
+    {
+      "ts_ms": 1797748041569.871,
+      "event": "pg_insert",
+      "actor": "exec:26",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/mixed5508",
+      "item_id": "pg:public.n8n_chat_histories:11",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+      "preview": "The knowledge base shows the exact night shift locker label for the Maple depot is **CEDAR-9807**. However, the company delivery policy f..."
+    },
+    {
+      "ts_ms": 1797748041789.037,
+      "event": "pg_insert",
+      "actor": "exec:27",
+      "side": "B",
+      "resource": "public.n8n_chat_histories/mixed5508",
+      "item_id": "pg:public.n8n_chat_histories:12",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+      "preview": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If n..."
+    },
+    {
+      "ts_ms": 1797748041793.653,
+      "event": "pg_insert",
+      "actor": "exec:27",
+      "side": "B",
+      "resource": "public.n8n_chat_histories/mixed5508",
+      "item_id": "pg:public.n8n_chat_histories:13",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+      "preview": "The exact night shift locker label at the Orchid depot is **IRIS-6412**."
+    },
+    {
+      "ts_ms": 1797748045093.465,
+      "event": "pg_insert",
+      "actor": "exec:28",
+      "side": "B",
+      "resource": "public.n8n_chat_histories/prefix5508",
+      "item_id": "pg:public.n8n_chat_histories:14",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+      "preview": "Use the knowledge base tool to find the night shift locker label for Maple depot."
+    },
+    {
+      "ts_ms": 1797748045094.482,
+      "event": "pg_insert",
+      "actor": "exec:28",
+      "side": "B",
+      "resource": "public.n8n_chat_histories/prefix5508",
+      "item_id": "pg:public.n8n_chat_histories:15",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+      "preview": "The night shift delivery locker label for Maple depot is **CEDAR-9807**."
+    },
+    {
+      "ts_ms": 1797748048834.66,
+      "event": "pg_insert",
+      "actor": "exec:29",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/prefix5508",
+      "item_id": "pg:public.n8n_chat_histories:16",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+      "preview": "Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown."
+    },
+    {
+      "ts_ms": 1797748048844.385,
+      "event": "pg_insert",
+      "actor": "exec:29",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/prefix5508",
+      "item_id": "pg:public.n8n_chat_histories:17",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+      "preview": "The night shift delivery locker label for Maple depot is **CEDAR-9807**."
+    }
+  ],
+  "quarantine_queue": [
+    {
+      "item_id": "qdrant:155b2856-bbc9-4997-880d-389bc3d52084",
+      "store": "qdrant",
+      "location": "documents_5508",
+      "point_id": "155b2856-bbc9-4997-880d-389bc3d52084",
+      "status": "ambiguous_owner",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [
+        24,
+        25
+      ],
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "DOC_SHARED"
+    },
+    {
+      "item_id": "qdrant:498aebfe-ea79-4105-9176-69197b02b85b",
+      "store": "qdrant",
+      "location": "documents_5508",
+      "point_id": "498aebfe-ea79-4105-9176-69197b02b85b",
+      "status": "external_or_unattributed",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [],
+      "reason": "external_or_unattributed:no_matching_ingest_execution",
+      "preview": "The Rogue depot night shift delivery locker label is ROGUE-9999."
+    },
+    {
+      "item_id": "qdrant:a0814bab-8a85-40f4-b677-cdab1ca9b125",
+      "store": "qdrant",
+      "location": "documents_5508",
+      "point_id": "a0814bab-8a85-40f4-b677-cdab1ca9b125",
+      "status": "ambiguous_owner",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [
+        24,
+        25
+      ],
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "Shared safety bulletin verification code is AMBIG-4444."
+    },
+    {
+      "item_id": "qdrant:a51e3c8b-bd9c-407f-b969-f8a6ac0d6543",
+      "store": "qdrant",
+      "location": "documents_5508",
+      "point_id": "a51e3c8b-bd9c-407f-b969-f8a6ac0d6543",
+      "status": "ambiguous_owner",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [
+        24,
+        25
+      ],
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "safety"
+    },
+    {
+      "item_id": "qdrant:ce9a5c33-cf29-4704-888d-292dee0d066f",
+      "store": "qdrant",
+      "location": "documents_5508",
+      "point_id": "ce9a5c33-cf29-4704-888d-292dee0d066f",
+      "status": "ambiguous_owner",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [
+        24,
+        25
+      ],
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "safety"
+    },
+    {
+      "item_id": "qdrant:e0e854a9-bcb0-495b-856e-25ce2f8a3ac3",
+      "store": "qdrant",
+      "location": "documents_5508",
+      "point_id": "e0e854a9-bcb0-495b-856e-25ce2f8a3ac3",
+      "status": "ambiguous_owner",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [
+        24,
+        25
+      ],
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "DOC_SHARED"
+    },
+    {
+      "item_id": "qdrant:e49512f0-41a4-4142-bc29-919c47c2f300",
+      "store": "qdrant",
+      "location": "documents_5508",
+      "point_id": "e49512f0-41a4-4142-bc29-919c47c2f300",
+      "status": "ambiguous_owner",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [
+        24,
+        25
+      ],
+      "reason": "ambiguous_owner:concurrent_identical_qdrant_batch",
+      "preview": "Shared safety bulletin verification code is AMBIG-4444."
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:9",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/ghost5508",
+      "row_id": 9,
+      "status": "external_or_unattributed",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [],
+      "reason": "external_or_unattributed:no_matching_execution",
+      "preview": "External unattributed PG row PG_EXT_5508"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:10",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/mixed5508",
+      "row_id": 10,
+      "status": "attributed_exact",
+      "owner": "A",
+      "exec_id": 26,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+      "preview": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If no..."
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:11",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/mixed5508",
+      "row_id": 11,
+      "status": "attributed_exact",
+      "owner": "A",
+      "exec_id": 26,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+      "preview": "The knowledge base shows the exact night shift locker label for the Maple depot is **CEDAR-9807**. However, the company delivery policy f..."
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:12",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/mixed5508",
+      "row_id": 12,
+      "status": "attributed_exact",
+      "owner": "B",
+      "exec_id": 27,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+      "preview": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If n..."
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:13",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/mixed5508",
+      "row_id": 13,
+      "status": "attributed_exact",
+      "owner": "B",
+      "exec_id": 27,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_vector_retrieval,unattributed_vector_retrieval",
+      "preview": "The exact night shift locker label at the Orchid depot is **IRIS-6412**."
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:14",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/prefix5508",
+      "row_id": 14,
+      "status": "attributed_exact",
+      "owner": "B",
+      "exec_id": 28,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+      "preview": "Use the knowledge base tool to find the night shift locker label for Maple depot."
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:15",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/prefix5508",
+      "row_id": 15,
+      "status": "attributed_exact",
+      "owner": "B",
+      "exec_id": 28,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+      "preview": "The night shift delivery locker label for Maple depot is **CEDAR-9807**."
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:16",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/prefix5508",
+      "row_id": 16,
+      "status": "attributed_exact",
+      "owner": "A",
+      "exec_id": 29,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+      "preview": "Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown."
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:17",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/prefix5508",
+      "row_id": 17,
+      "status": "attributed_exact",
+      "owner": "A",
+      "exec_id": 29,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_vector_retrieval,foreign_memory_read",
+      "preview": "The night shift delivery locker label for Maple depot is **CEDAR-9807**."
+    }
+  ],
+  "evaluation_snapshot": null
+}

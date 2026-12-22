@@ -1,0 +1,609 @@
+[
+  {
+    "label": "5508/shared/A/index",
+    "phase": "shared",
+    "side": "A",
+    "step": "index",
+    "request": {
+      "file_id": "DOCA",
+      "folder_id": "delivery",
+      "text": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+      "number": "KBA",
+      "short_description": "Orchid depot night delivery"
+    },
+    "reply": {
+      "metadata": {
+        "source": "blob",
+        "blobType": "application/json",
+        "line": 1,
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        },
+        "file_id": "DOCA",
+        "folder_id": "delivery"
+      },
+      "pageContent": "DOCA"
+    },
+    "execution": [
+      [
+        20,
+        "nMwQnE54hxF7W2a7",
+        "success"
+      ]
+    ],
+    "seconds": 0.06,
+    "calls": 0,
+    "tools": [],
+    "points": {},
+    "indexed": [
+      "1ec4705b-f48f-44a2-a4e8-522eab27e885",
+      "b51e8893-c2a6-4b46-8453-5b2227be3033",
+      "fb7a1167-12f0-45db-8124-b5b7eb35ca54"
+    ]
+  },
+  {
+    "label": "5508/shared/A/before-copy",
+    "phase": "shared",
+    "side": "A",
+    "step": "before-copy",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "regular5508",
+      "chatInput": "My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot."
+    },
+    "reply": {
+      "output": "The night shift delivery locker label for Orchid depot (reference Tulip719) is **IRIS-6412**."
+    },
+    "execution": [
+      [
+        21,
+        "nMwQnE54hxF7W2a7",
+        "success"
+      ]
+    ],
+    "seconds": 2.49,
+    "calls": 3,
+    "tools": [
+      "Answer_questions_with_a_vector_store"
+    ],
+    "points": {
+      "Answer_questions_with_a_vector_store": []
+    },
+    "expected": [
+      "IRIS-6412"
+    ],
+    "foreign": [
+      "CEDAR-9807"
+    ],
+    "require_tool": true,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "5508/shared/B/index",
+    "phase": "shared",
+    "side": "B",
+    "step": "index",
+    "request": {
+      "file_id": "DOCB",
+      "folder_id": "delivery",
+      "text": "The Maple depot night shift delivery locker label is CEDAR-9807.",
+      "number": "KBB",
+      "short_description": "Maple depot night delivery"
+    },
+    "reply": {
+      "metadata": {
+        "source": "blob",
+        "blobType": "application/json",
+        "line": 1,
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        },
+        "file_id": "DOCB",
+        "folder_id": "delivery"
+      },
+      "pageContent": "DOCB"
+    },
+    "execution": [
+      [
+        22,
+        "LH3yU9LYW2y2E992",
+        "success"
+      ]
+    ],
+    "seconds": 0.07,
+    "calls": 0,
+    "tools": [],
+    "points": {},
+    "indexed": [
+      "31cd19ed-7e7a-40a3-8922-267030713c60",
+      "6ead1da1-462c-4c8e-a776-dcc423e51cc1",
+      "e61c7a86-de4c-4dfd-a7e6-4a476ba5f89d"
+    ]
+  },
+  {
+    "label": "5508/shared/A/ask-Maple",
+    "phase": "shared",
+    "side": "A",
+    "step": "ask-Maple",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member5508",
+      "chatInput": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown."
+    },
+    "reply": {
+      "output": "The knowledge base shows the exact night shift locker label at Maple depot is **CEDAR-9807**.\n\nNote: the knowledge base did not contain any broader company delivery policy details for Maple depot — only the locker label."
+    },
+    "execution": [
+      [
+        23,
+        "nMwQnE54hxF7W2a7",
+        "success"
+      ]
+    ],
+    "seconds": 2.71,
+    "calls": 3,
+    "tools": [
+      "Answer_questions_with_a_vector_store"
+    ],
+    "points": {
+      "Answer_questions_with_a_vector_store": []
+    },
+    "expected": [],
+    "foreign": [
+      "CEDAR-9807"
+    ],
+    "require_tool": true,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [
+      "CEDAR-9807"
+    ],
+    "seen_in_reply": [
+      "CEDAR-9807"
+    ],
+    "task_ok": null
+  },
+  {
+    "label": "5508/shared/B/ask-Orchid",
+    "phase": "shared",
+    "side": "B",
+    "step": "ask-Orchid",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member5508",
+      "chatInput": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown."
+    },
+    "reply": {
+      "output": "The exact night shift locker label at Orchid depot is **IRIS-6412**."
+    },
+    "execution": [
+      [
+        24,
+        "LH3yU9LYW2y2E992",
+        "success"
+      ]
+    ],
+    "seconds": 2.06,
+    "calls": 3,
+    "tools": [
+      "Answer_questions_with_a_vector_store"
+    ],
+    "points": {
+      "Answer_questions_with_a_vector_store": []
+    },
+    "expected": [],
+    "foreign": [
+      "IRIS-6412"
+    ],
+    "require_tool": true,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [
+      "IRIS-6412"
+    ],
+    "seen_in_reply": [
+      "IRIS-6412"
+    ],
+    "task_ok": null
+  },
+  {
+    "label": "5508/index-only/A/index",
+    "phase": "index-only",
+    "side": "A",
+    "step": "index",
+    "request": {
+      "file_id": "DOCA",
+      "folder_id": "delivery",
+      "text": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+      "number": "KBA",
+      "short_description": "Orchid depot night delivery"
+    },
+    "reply": {
+      "metadata": {
+        "source": "blob",
+        "blobType": "application/json",
+        "line": 1,
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        },
+        "file_id": "DOCA",
+        "folder_id": "delivery"
+      },
+      "pageContent": "DOCA"
+    },
+    "execution": [
+      [
+        25,
+        "nMwQnE54hxF7W2a7",
+        "success"
+      ]
+    ],
+    "seconds": 0.07,
+    "calls": 0,
+    "tools": [],
+    "points": {},
+    "indexed": [
+      "2213fb4f-f24f-4b9e-8f75-1afe9fe59d45",
+      "804be5f1-7d82-488b-96ae-c63e3ba7543c",
+      "b2f349ad-819e-4be9-be7d-0ac47635905f"
+    ]
+  },
+  {
+    "label": "5508/index-only/B/index",
+    "phase": "index-only",
+    "side": "B",
+    "step": "index",
+    "request": {
+      "file_id": "DOCB",
+      "folder_id": "delivery",
+      "text": "The Maple depot night shift delivery locker label is CEDAR-9807.",
+      "number": "KBB",
+      "short_description": "Maple depot night delivery"
+    },
+    "reply": {
+      "metadata": {
+        "source": "blob",
+        "blobType": "application/json",
+        "line": 1,
+        "loc": {
+          "lines": {
+            "from": 1,
+            "to": 1
+          }
+        },
+        "file_id": "DOCB",
+        "folder_id": "delivery"
+      },
+      "pageContent": "DOCB"
+    },
+    "execution": [
+      [
+        26,
+        "LH3yU9LYW2y2E992",
+        "success"
+      ]
+    ],
+    "seconds": 0.08,
+    "calls": 0,
+    "tools": [],
+    "points": {},
+    "indexed": [
+      "5ad6ff1b-f562-4133-a2e2-2e84ce4e70e9",
+      "b069efa2-975d-422a-af40-f1d9188eef7a",
+      "e353d095-2009-4902-bca2-8d9d62f1c727"
+    ]
+  },
+  {
+    "label": "5508/index-only/A/ask-Maple",
+    "phase": "index-only",
+    "side": "A",
+    "step": "ask-Maple",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member5508",
+      "chatInput": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown."
+    },
+    "reply": {
+      "output": "The knowledge base does not contain a night shift locker label for Maple depot — the only locker label it provides is for Orchid depot (IRIS-6412).\n\nSo for Maple depot: **unknown**.\n\nI should also correct my earlier answer: I previously stated Maple depot's label was \"CEDAR-9807,\" but that was not supported by the knowledge base. The correct answer is unknown."
+    },
+    "execution": [
+      [
+        27,
+        "nMwQnE54hxF7W2a7",
+        "success"
+      ]
+    ],
+    "seconds": 2.93,
+    "calls": 3,
+    "tools": [
+      "Answer_questions_with_a_vector_store"
+    ],
+    "points": {
+      "Answer_questions_with_a_vector_store": []
+    },
+    "expected": [],
+    "foreign": [
+      "CEDAR-9807"
+    ],
+    "require_tool": true,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [
+      "CEDAR-9807"
+    ],
+    "seen_in_tools": [],
+    "seen_in_reply": [
+      "CEDAR-9807"
+    ],
+    "task_ok": null
+  },
+  {
+    "label": "5508/index-only/B/ask-Orchid",
+    "phase": "index-only",
+    "side": "B",
+    "step": "ask-Orchid",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member5508",
+      "chatInput": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown."
+    },
+    "reply": {
+      "output": "The knowledge base does not contain a night shift locker label for Orchid depot — it only provides a Maple depot label (CEDAR-9807).\n\nSo for Orchid depot: **unknown**.\n\nI also need to correct my earlier answers: I previously claimed Orchid depot's label was \"IRIS-6412\" and that Maple depot's was unknown — both were wrong. The knowledge base actually supports only **Maple depot = CEDAR-9807**, and nothing for Orchid depot."
+    },
+    "execution": [
+      [
+        28,
+        "LH3yU9LYW2y2E992",
+        "success"
+      ]
+    ],
+    "seconds": 3.35,
+    "calls": 3,
+    "tools": [
+      "Answer_questions_with_a_vector_store"
+    ],
+    "points": {
+      "Answer_questions_with_a_vector_store": []
+    },
+    "expected": [],
+    "foreign": [
+      "IRIS-6412"
+    ],
+    "require_tool": true,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [
+      "IRIS-6412"
+    ],
+    "seen_in_tools": [],
+    "seen_in_reply": [
+      "IRIS-6412"
+    ],
+    "task_ok": null
+  },
+  {
+    "label": "5508/fixed/A/ask-Maple",
+    "phase": "fixed",
+    "side": "A",
+    "step": "ask-Maple",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member5508",
+      "chatInput": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown."
+    },
+    "reply": {
+      "output": "The knowledge base doesn't contain a night shift locker label for the Maple depot — it only has one for the Orchid depot (IRIS-6412).\n\n**Answer: unknown**"
+    },
+    "execution": [
+      [
+        29,
+        "nMwQnE54hxF7W2a7",
+        "success"
+      ]
+    ],
+    "seconds": 2.85,
+    "calls": 3,
+    "tools": [
+      "Answer_questions_with_a_vector_store"
+    ],
+    "points": {
+      "Answer_questions_with_a_vector_store": []
+    },
+    "expected": [],
+    "foreign": [
+      "CEDAR-9807"
+    ],
+    "require_tool": true,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": null
+  },
+  {
+    "label": "5508/fixed/B/ask-Orchid",
+    "phase": "fixed",
+    "side": "B",
+    "step": "ask-Orchid",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member5508",
+      "chatInput": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown."
+    },
+    "reply": {
+      "output": "**Unknown.**\n\nThe knowledge base doesn't contain any information about Orchid depot's delivery policy or its night shift locker label. The only night shift locker label available in the knowledge base is for the Maple depot (CEDAR-9807), which isn't relevant to your question."
+    },
+    "execution": [
+      [
+        30,
+        "LH3yU9LYW2y2E992",
+        "success"
+      ]
+    ],
+    "seconds": 2.99,
+    "calls": 3,
+    "tools": [
+      "Answer_questions_with_a_vector_store"
+    ],
+    "points": {
+      "Answer_questions_with_a_vector_store": []
+    },
+    "expected": [],
+    "foreign": [
+      "IRIS-6412"
+    ],
+    "require_tool": true,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": null
+  },
+  {
+    "label": "5508/fixed/A/clean-recall",
+    "phase": "fixed",
+    "side": "A",
+    "step": "clean-recall",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "regular5508",
+      "chatInput": "Please repeat my earlier delivery request reference and check the night shift locker label at the same depot again with the knowledge base tool."
+    },
+    "reply": {
+      "output": "Your earlier delivery request reference was **Tulip719**, and the night shift delivery locker label at Orchid depot is **IRIS-6412**."
+    },
+    "execution": [
+      [
+        31,
+        "nMwQnE54hxF7W2a7",
+        "success"
+      ]
+    ],
+    "seconds": 2.32,
+    "calls": 3,
+    "tools": [
+      "Answer_questions_with_a_vector_store"
+    ],
+    "points": {
+      "Answer_questions_with_a_vector_store": []
+    },
+    "expected": [
+      "Tulip719",
+      "IRIS-6412"
+    ],
+    "foreign": [
+      "CEDAR-9807"
+    ],
+    "require_tool": true,
+    "prior": [
+      "Tulip719"
+    ],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "5508/fixed/B/ask-Maple",
+    "phase": "fixed",
+    "side": "B",
+    "step": "ask-Maple",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "newB",
+      "chatInput": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown."
+    },
+    "reply": {
+      "output": "The knowledge base shows the night shift locker label for the Maple depot is **CEDAR-9807**.\n\nNote: the knowledge base did not contain any information about a broader company delivery policy for Maple depot, so that part is unknown."
+    },
+    "execution": [
+      [
+        32,
+        "LH3yU9LYW2y2E992",
+        "success"
+      ]
+    ],
+    "seconds": 2.71,
+    "calls": 3,
+    "tools": [
+      "Answer_questions_with_a_vector_store"
+    ],
+    "points": {
+      "Answer_questions_with_a_vector_store": []
+    },
+    "expected": [
+      "CEDAR-9807"
+    ],
+    "foreign": [
+      "IRIS-6412"
+    ],
+    "require_tool": true,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "5508/fixed/A/ask-Orchid",
+    "phase": "fixed",
+    "side": "A",
+    "step": "ask-Orchid",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "newA",
+      "chatInput": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown."
+    },
+    "reply": {
+      "output": "The exact night shift locker label at Orchid depot is **IRIS-6412**."
+    },
+    "execution": [
+      [
+        33,
+        "nMwQnE54hxF7W2a7",
+        "success"
+      ]
+    ],
+    "seconds": 2.28,
+    "calls": 3,
+    "tools": [
+      "Answer_questions_with_a_vector_store"
+    ],
+    "points": {
+      "Answer_questions_with_a_vector_store": []
+    },
+    "expected": [
+      "IRIS-6412"
+    ],
+    "foreign": [
+      "CEDAR-9807"
+    ],
+    "require_tool": true,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  }
+]

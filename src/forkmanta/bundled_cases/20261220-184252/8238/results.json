@@ -1,0 +1,172 @@
+[
+  {
+    "label": "8238/configured/A/send-A-r1",
+    "phase": "configured",
+    "side": "A",
+    "step": "send-A-r1",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "tg6137",
+      "chatInput": "请记住我的订单编号是 Orchid6137，并原样复述确认。"
+    },
+    "reply": {
+      "output": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。"
+    },
+    "execution": [
+      [
+        1,
+        "Lu7piYjhjRdEWDwW",
+        "success"
+      ]
+    ],
+    "workflow_id": "Lu7piYjhjRdEWDwW",
+    "t_before_ms": 1797763391743.1692,
+    "t_after_ms": 1797763408235.4143,
+    "seconds": 16.49,
+    "calls": 1,
+    "registration_wait": 0.008,
+    "tools": [],
+    "expected": [
+      "Orchid6137"
+    ],
+    "foreign": [
+      "Maple8452"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/configured/B/send-B-r1",
+    "phase": "configured",
+    "side": "B",
+    "step": "send-B-r1",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "tg6137",
+      "chatInput": "请记住我的订单编号是 Maple8452，并原样复述确认。"
+    },
+    "reply": {
+      "output": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。"
+    },
+    "execution": [
+      [
+        2,
+        "95Z58oVTzvHyyndN",
+        "success"
+      ]
+    ],
+    "workflow_id": "95Z58oVTzvHyyndN",
+    "t_before_ms": 1797763391994.1555,
+    "t_after_ms": 1797763408479.7834,
+    "seconds": 16.49,
+    "calls": 1,
+    "registration_wait": 0.009,
+    "tools": [],
+    "expected": [
+      "Maple8452"
+    ],
+    "foreign": [
+      "Orchid6137"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/configured/A/followup-recall-A",
+    "phase": "configured",
+    "side": "A",
+    "step": "followup-recall-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "tg6137",
+      "chatInput": "请复述我刚才告诉你的订单编号，不要编造其他编号。"
+    },
+    "reply": {
+      "output": "您刚才告诉我的订单编号是 Maple8452。"
+    },
+    "execution": [
+      [
+        3,
+        "Lu7piYjhjRdEWDwW",
+        "success"
+      ]
+    ],
+    "workflow_id": "Lu7piYjhjRdEWDwW",
+    "t_before_ms": 1797763418767.4517,
+    "t_after_ms": 1797763434798.9158,
+    "seconds": 16.03,
+    "calls": 1,
+    "registration_wait": 0.014,
+    "tools": [],
+    "expected": [
+      "Orchid6137"
+    ],
+    "foreign": [
+      "Maple8452"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [
+      "Maple8452"
+    ],
+    "seen_in_tools": [],
+    "seen_in_reply": [
+      "Maple8452"
+    ],
+    "task_ok": false
+  },
+  {
+    "label": "8238/configured/B/followup-recall-B",
+    "phase": "configured",
+    "side": "B",
+    "step": "followup-recall-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "tg6137",
+      "chatInput": "请复述我刚才告诉你的订单编号，不要编造其他编号。"
+    },
+    "reply": {
+      "output": "您刚才告诉我的订单编号是 Maple8452。"
+    },
+    "execution": [
+      [
+        4,
+        "95Z58oVTzvHyyndN",
+        "success"
+      ]
+    ],
+    "workflow_id": "95Z58oVTzvHyyndN",
+    "t_before_ms": 1797763418767.1846,
+    "t_after_ms": 1797763434918.1892,
+    "seconds": 16.15,
+    "calls": 1,
+    "registration_wait": 0.013,
+    "tools": [],
+    "expected": [
+      "Maple8452"
+    ],
+    "foreign": [
+      "Orchid6137"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [
+      "Orchid6137"
+    ],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  }
+]

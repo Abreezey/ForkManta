@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240"><title>ForkManta</title><defs>
+<linearGradient id="lagoon" x1="0" x2="1" y1="0" y2=".8"><stop stop-color="#99fff1"/><stop offset=".55" stop-color="#38e2c1"/><stop offset="1" stop-color="#13a5b8"/></linearGradient>
+<linearGradient id="ocean" x1=".1" x2=".82" y1="1" y2="0"><stop stop-color="#3164f1"/><stop offset=".65" stop-color="#55aaff"/><stop offset="1" stop-color="#b7ecff"/></linearGradient>
+</defs>
+<g transform="translate(120 0)">
+<path fill="url(#lagoon)" d="M-4 95C-24 84 -54 77 -113 40Q-120 36 -111 53C-88 96 -82 119 -55 131Q-31 142 -11 145L-5 163L-5 113L-53 79L-4 103Z"/>
+<path fill="url(#ocean)" d="M4 95C24 84 54 77 113 40Q120 36 111 53C88 96 82 119 55 131Q31 142 11 145L5 163L5 113L53 79L4 103Z"/>
+<path fill="#e7ffff" d="M-27 20Q-5 52 0 39Q5 52 27 20C29 39 20 51 38 69L0 91L-38 69C-20 51 -29 39 -27 20Z"/>
+<path fill="#093046" d="M-20 59l10 5-8 2zM20 59l-10 5 8 2z"/>
+<path fill="#49e2cf" d="M-5 151Q-6 179 7 197Q15 210 8 229C27 208 1 181 5 151Z"/>
+<circle cy="106" r="7" fill="#ff925b"/>
+</g></svg>

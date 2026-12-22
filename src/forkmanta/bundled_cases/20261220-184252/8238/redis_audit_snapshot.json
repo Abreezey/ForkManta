@@ -1,0 +1,518 @@
+[
+  {
+    "ts_ms": 1797763391833.942,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "tg_8238cfg_a_chat_tg6137",
+    "args": [
+      "tg_8238cfg_a_chat_tg6137",
+      "请记住我的订单编号是 Orchid6137，并原样复述确认。"
+    ],
+    "seq": 1
+  },
+  {
+    "ts_ms": 1797763391840.495,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "INCR",
+    "key": "tg_8238cfg_a_counter_tg6137",
+    "args": [
+      "tg_8238cfg_a_counter_tg6137"
+    ],
+    "seq": 2
+  },
+  {
+    "ts_ms": 1797763391840.944,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "tg_8238cfg_a_counter_tg6137",
+    "args": [
+      "tg_8238cfg_a_counter_tg6137",
+      "25"
+    ],
+    "seq": 3
+  },
+  {
+    "ts_ms": 1797763391855.216,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "tg_8238cfg_a_timestamp_tg6137",
+    "args": [
+      "tg_8238cfg_a_timestamp_tg6137",
+      "1797763391.853"
+    ],
+    "seq": 4
+  },
+  {
+    "ts_ms": 1797763391855.557,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "tg_8238cfg_a_timestamp_tg6137",
+    "args": [
+      "tg_8238cfg_a_timestamp_tg6137",
+      "25"
+    ],
+    "seq": 5
+  },
+  {
+    "ts_ms": 1797763392064.086,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "tg_8238cfg_b_chat_tg6137",
+    "args": [
+      "tg_8238cfg_b_chat_tg6137",
+      "请记住我的订单编号是 Maple8452，并原样复述确认。"
+    ],
+    "seq": 6
+  },
+  {
+    "ts_ms": 1797763392080.3462,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "INCR",
+    "key": "tg_8238cfg_b_counter_tg6137",
+    "args": [
+      "tg_8238cfg_b_counter_tg6137"
+    ],
+    "seq": 7
+  },
+  {
+    "ts_ms": 1797763392080.666,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "tg_8238cfg_b_counter_tg6137",
+    "args": [
+      "tg_8238cfg_b_counter_tg6137",
+      "25"
+    ],
+    "seq": 8
+  },
+  {
+    "ts_ms": 1797763392088.572,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "tg_8238cfg_b_timestamp_tg6137",
+    "args": [
+      "tg_8238cfg_b_timestamp_tg6137",
+      "1797763392.087"
+    ],
+    "seq": 9
+  },
+  {
+    "ts_ms": 1797763392088.8938,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "tg_8238cfg_b_timestamp_tg6137",
+    "args": [
+      "tg_8238cfg_b_timestamp_tg6137",
+      "25"
+    ],
+    "seq": 10
+  },
+  {
+    "ts_ms": 1797763396872.7761,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "tg_8238cfg_a_timestamp_tg6137",
+    "args": [
+      "tg_8238cfg_a_timestamp_tg6137"
+    ],
+    "seq": 11
+  },
+  {
+    "ts_ms": 1797763397119.437,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "tg_8238cfg_b_timestamp_tg6137",
+    "args": [
+      "tg_8238cfg_b_timestamp_tg6137"
+    ],
+    "seq": 12
+  },
+  {
+    "ts_ms": 1797763401889.688,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "tg_8238cfg_a_timestamp_tg6137",
+    "args": [
+      "tg_8238cfg_a_timestamp_tg6137"
+    ],
+    "seq": 13
+  },
+  {
+    "ts_ms": 1797763402138.846,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "tg_8238cfg_b_timestamp_tg6137",
+    "args": [
+      "tg_8238cfg_b_timestamp_tg6137"
+    ],
+    "seq": 14
+  },
+  {
+    "ts_ms": 1797763406918.973,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "tg_8238cfg_a_timestamp_tg6137",
+    "args": [
+      "tg_8238cfg_a_timestamp_tg6137"
+    ],
+    "seq": 15
+  },
+  {
+    "ts_ms": 1797763406924.4558,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "tg_8238cfg_a_chat_tg6137",
+    "args": [
+      "tg_8238cfg_a_chat_tg6137"
+    ],
+    "seq": 16
+  },
+  {
+    "ts_ms": 1797763406950.294,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "tg_8238cfg_a_message_tg6137",
+    "args": [
+      "tg_8238cfg_a_message_tg6137"
+    ],
+    "seq": 17
+  },
+  {
+    "ts_ms": 1797763406981.174,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "tg_8238cfg_a_message_tg6137",
+    "args": [
+      "tg_8238cfg_a_message_tg6137",
+      "请记住我的订单编号是 Orchid6137，并原样复述确认。\n"
+    ],
+    "seq": 18
+  },
+  {
+    "ts_ms": 1797763406981.616,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "tg_8238cfg_a_message_tg6137",
+    "args": [
+      "tg_8238cfg_a_message_tg6137",
+      "5"
+    ],
+    "seq": 19
+  },
+  {
+    "ts_ms": 1797763407011.7769,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "tg_8238cfg_a_chat_tg6137",
+    "args": [
+      "tg_8238cfg_a_chat_tg6137"
+    ],
+    "seq": 20
+  },
+  {
+    "ts_ms": 1797763407026.711,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "tg_8238cfg_a_message_tg6137",
+    "args": [
+      "tg_8238cfg_a_message_tg6137"
+    ],
+    "seq": 21
+  },
+  {
+    "ts_ms": 1797763407030.534,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "tg_8238cfg_a_message_tg6137",
+    "args": [
+      "tg_8238cfg_a_message_tg6137",
+      "请记住我的订单编号是 Orchid6137，并原样复述确认。\n\n"
+    ],
+    "seq": 22
+  },
+  {
+    "ts_ms": 1797763407030.965,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "tg_8238cfg_a_message_tg6137",
+    "args": [
+      "tg_8238cfg_a_message_tg6137",
+      "5"
+    ],
+    "seq": 23
+  },
+  {
+    "ts_ms": 1797763407071.834,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "0",
+      "-1"
+    ],
+    "seq": 24
+  },
+  {
+    "ts_ms": 1797763407501.42,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "tg_8238cfg_b_timestamp_tg6137",
+    "args": [
+      "tg_8238cfg_b_timestamp_tg6137"
+    ],
+    "seq": 25
+  },
+  {
+    "ts_ms": 1797763407507.3892,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "tg_8238cfg_b_chat_tg6137",
+    "args": [
+      "tg_8238cfg_b_chat_tg6137"
+    ],
+    "seq": 26
+  },
+  {
+    "ts_ms": 1797763407537.914,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "tg_8238cfg_b_message_tg6137",
+    "args": [
+      "tg_8238cfg_b_message_tg6137"
+    ],
+    "seq": 27
+  },
+  {
+    "ts_ms": 1797763407542.342,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "tg_8238cfg_b_message_tg6137",
+    "args": [
+      "tg_8238cfg_b_message_tg6137",
+      "请记住我的订单编号是 Maple8452，并原样复述确认。\n"
+    ],
+    "seq": 28
+  },
+  {
+    "ts_ms": 1797763407542.9922,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "tg_8238cfg_b_message_tg6137",
+    "args": [
+      "tg_8238cfg_b_message_tg6137",
+      "5"
+    ],
+    "seq": 29
+  },
+  {
+    "ts_ms": 1797763407548.373,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "RPOP",
+    "key": "tg_8238cfg_b_chat_tg6137",
+    "args": [
+      "tg_8238cfg_b_chat_tg6137"
+    ],
+    "seq": 30
+  },
+  {
+    "ts_ms": 1797763407568.408,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "GET",
+    "key": "tg_8238cfg_b_message_tg6137",
+    "args": [
+      "tg_8238cfg_b_message_tg6137"
+    ],
+    "seq": 31
+  },
+  {
+    "ts_ms": 1797763407598.8938,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "SET",
+    "key": "tg_8238cfg_b_message_tg6137",
+    "args": [
+      "tg_8238cfg_b_message_tg6137",
+      "请记住我的订单编号是 Maple8452，并原样复述确认。\n\n"
+    ],
+    "seq": 32
+  },
+  {
+    "ts_ms": 1797763407599.281,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "tg_8238cfg_b_message_tg6137",
+    "args": [
+      "tg_8238cfg_b_message_tg6137",
+      "5"
+    ],
+    "seq": 33
+  },
+  {
+    "ts_ms": 1797763407628.905,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "0",
+      "-1"
+    ],
+    "seq": 34
+  },
+  {
+    "ts_ms": 1797763408193.817,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "{\"type\":\"human\",\"data\":{\"content\":\"请记住我的订单编号是 Orchid6137，并原样复述确认。\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 35
+  },
+  {
+    "ts_ms": 1797763408194.581,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "7200"
+    ],
+    "seq": 36
+  },
+  {
+    "ts_ms": 1797763408195.297,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "{\"type\":\"ai\",\"data\":{\"content\":\"好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 37
+  },
+  {
+    "ts_ms": 1797763408195.772,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "7200"
+    ],
+    "seq": 38
+  },
+  {
+    "ts_ms": 1797763408196.0671,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "0",
+      "-1"
+    ],
+    "seq": 39
+  },
+  {
+    "ts_ms": 1797763408444.1172,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "{\"type\":\"human\",\"data\":{\"content\":\"请记住我的订单编号是 Maple8452，并原样复述确认。\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 40
+  },
+  {
+    "ts_ms": 1797763408451.864,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "7200"
+    ],
+    "seq": 41
+  },
+  {
+    "ts_ms": 1797763408452.362,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LPUSH",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "{\"type\":\"ai\",\"data\":{\"content\":\"好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+    ],
+    "seq": 42
+  },
+  {
+    "ts_ms": 1797763408452.788,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "EXPIRE",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "7200"
+    ],
+    "seq": 43
+  },
+  {
+    "ts_ms": 1797763408453.127,
+    "db": 0,
+    "client": "redacted",
+    "cmd": "LRANGE",
+    "key": "memory_tg6137",
+    "args": [
+      "memory_tg6137",
+      "0",
+      "-1"
+    ],
+    "seq": 44
+  }
+]

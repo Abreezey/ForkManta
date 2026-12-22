@@ -1,0 +1,3808 @@
+{
+  "A": {
+    "name": "22827_A",
+    "nodes": [
+      {
+        "id": "9da00ed6-4bba-456d-9192-06691a828c96",
+        "name": "On Telegram Message",
+        "type": "n8n-nodes-base.telegramTrigger",
+        "position": [
+          0,
+          672
+        ],
+        "webhookId": "37715b44-702a-4104-8c76-0354da9cd448",
+        "parameters": {
+          "updates": [
+            "message"
+          ],
+          "additionalFields": {}
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.5
+      },
+      {
+        "id": "8564ed0b-2a98-4f10-b5e6-376b3d768b75",
+        "name": "Bot Config",
+        "type": "n8n-nodes-base.set",
+        "position": [
+          224,
+          672
+        ],
+        "parameters": {
+          "options": {},
+          "assignments": {
+            "assignments": [
+              {
+                "id": "cfg1",
+                "name": "admin_ids",
+                "type": "string",
+                "value": ""
+              },
+              {
+                "id": "cfg2",
+                "name": "studio_name",
+                "type": "string",
+                "value": "Our Studio"
+              }
+            ]
+          },
+          "includeOtherFields": true
+        },
+        "typeVersion": 3.4
+      },
+      {
+        "id": "b0b7a27e-0b25-45e6-accf-4a428aca7e21",
+        "name": "Parse Command",
+        "type": "n8n-nodes-base.set",
+        "position": [
+          448,
+          672
+        ],
+        "parameters": {
+          "options": {},
+          "assignments": {
+            "assignments": [
+              {
+                "id": "p1",
+                "name": "chat_id",
+                "type": "string",
+                "value": "={{ ($json.message.chat.id + \"\") }}"
+              },
+              {
+                "id": "p2",
+                "name": "user_name",
+                "type": "string",
+                "value": "={{ $json.message.from.first_name || \"there\" }}"
+              },
+              {
+                "id": "p3",
+                "name": "command",
+                "type": "string",
+                "value": "={{ ($json.message.text || \"\").trim().split(\" \")[0].toLowerCase() }}"
+              },
+              {
+                "id": "p4",
+                "name": "arg",
+                "type": "string",
+                "value": "={{ ($json.message.text || \"\").trim().split(\" \").slice(1).join(\" \").trim() }}"
+              },
+              {
+                "id": "p5",
+                "name": "admin_ids",
+                "type": "string",
+                "value": "={{ $json.admin_ids || \"\" }}"
+              },
+              {
+                "id": "p6",
+                "name": "studio_name",
+                "type": "string",
+                "value": "={{ $json.studio_name || \"Our Studio\" }}"
+              }
+            ]
+          }
+        },
+        "typeVersion": 3.4
+      },
+      {
+        "id": "ed91c036-8924-4247-a41e-ed0f8559b418",
+        "name": "Route Command",
+        "type": "n8n-nodes-base.switch",
+        "position": [
+          672,
+          608
+        ],
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "version": 1,
+                    "leftValue": "",
+                    "caseSensitive": true,
+                    "typeValidation": "loose"
+                  },
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "leftValue": "={{ $json.command }}",
+                      "rightValue": "/classes"
+                    }
+                  ]
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "version": 1,
+                    "leftValue": "",
+                    "caseSensitive": true,
+                    "typeValidation": "loose"
+                  },
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "leftValue": "={{ $json.command }}",
+                      "rightValue": "/book"
+                    }
+                  ]
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "version": 1,
+                    "leftValue": "",
+                    "caseSensitive": true,
+                    "typeValidation": "loose"
+                  },
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "leftValue": "={{ $json.command }}",
+                      "rightValue": "/cancel"
+                    }
+                  ]
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "version": 1,
+                    "leftValue": "",
+                    "caseSensitive": true,
+                    "typeValidation": "loose"
+                  },
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "leftValue": "={{ $json.command }}",
+                      "rightValue": "/mybookings"
+                    }
+                  ]
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "version": 1,
+                    "leftValue": "",
+                    "caseSensitive": true,
+                    "typeValidation": "loose"
+                  },
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "leftValue": "={{ $json.command }}",
+                      "rightValue": "/addclass"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "options": {
+            "fallbackOutput": "extra",
+            "renameFallbackOutput": "help"
+          }
+        },
+        "typeVersion": 3.2
+      },
+      {
+        "id": "7828bb11-2aff-4ec5-86a9-fb0655b71fb2",
+        "name": "Get Classes",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          896,
+          0
+        ],
+        "parameters": {
+          "operation": "get",
+          "returnAll": true,
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1,
+        "alwaysOutputData": true
+      },
+      {
+        "id": "d4b7e437-17f5-4824-a439-17cda85fd9dd",
+        "name": "Format Classes",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1120,
+          0
+        ],
+        "parameters": {
+          "jsCode": "const rows = $input.all(); const p = $('Parse Command').first().json; const list = []; for (let i = 0; i < rows.length; i++) { const c = rows[i].json; if (!c.code || c.active === false) { continue; } const spots = Math.max(0, (Number(c.capacity) || 0) - (Number(c.booked_count) || 0)); list.push('\\u2022 *' + c.code + '* \\u2014 ' + c.title + ' (' + c.room + ', ' + c.day + ' ' + c.start_time + ') \\u2014 ' + spots + ' spots left'); } const text = list.length ? ('\\ud83d\\udcc5 *Classes*\\n' + list.join('\\n') + '\\n\\nBook with: /book CODE') : 'No classes are scheduled yet. Check back soon!'; return [{ json: { chat_id: p.chat_id, text: text } }];"
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "8487abf6-0c80-4508-9c33-16efde35042b",
+        "name": "Send Classes",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1344,
+          0
+        ],
+        "webhookId": "f031c3f5-cb66-48c3-802f-6722f43d43f8",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "92e70528-b6cc-45a9-9627-159698e008b1",
+        "name": "Get Class To Book",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          896,
+          192
+        ],
+        "parameters": {
+          "limit": 1,
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $json.arg }}"
+              }
+            ]
+          },
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1,
+        "alwaysOutputData": true
+      },
+      {
+        "id": "12085af1-e5bc-461d-a500-bdfdd17a2734",
+        "name": "Decide Booking",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1120,
+          192
+        ],
+        "parameters": {
+          "jsCode": "const items = $input.all(); const cls = items.length ? items[0].json : {}; const p = $('Parse Command').first().json; const has = !!(cls && cls.code); const cap = Number(cls.capacity) || 0; const bc = Number(cls.booked_count) || 0; let decision, text; if (!has) { decision = 'noclass'; text = '\\u26a0\\ufe0f No class with code *' + (p.arg || '') + '*. Send /classes to see codes.'; } else if (bc >= cap) { decision = 'full'; text = '\\ud83d\\ude14 *' + cls.title + '* is full (' + bc + '/' + cap + '). Try /classes for another slot.'; } else { decision = 'ok'; text = '\\u2705 Booked *' + cls.title + '* \\u2014 ' + cls.room + ', ' + cls.day + ' ' + cls.start_time + '. See you there!'; } return [{ json: { decision: decision, text: text, chat_id: p.chat_id, user_name: p.user_name, code: (cls.code || p.arg), new_count: bc + 1 } }];"
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "ea8f7922-45bf-4e27-9f56-eebf74fe5b47",
+        "name": "Booking OK?",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          1344,
+          192
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "leftValue": "={{ $json.decision }}",
+                "rightValue": "ok"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.2
+      },
+      {
+        "id": "b98ac212-9b98-43e2-b022-d1a26709d6a0",
+        "name": "Insert Booking",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          1568,
+          96
+        ],
+        "parameters": {
+          "columns": {
+            "value": {
+              "code": "={{ $json.code }}",
+              "status": "booked",
+              "user_id": "={{ $json.chat_id }}",
+              "user_name": "={{ $json.user_name }}",
+              "created_at": "={{ $now.toISO() }}"
+            },
+            "schema": [
+              {
+                "id": "code",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "code",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "user_id",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "user_id",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "user_name",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "user_name",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "status",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "status",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "created_at",
+                "type": "date",
+                "display": true,
+                "required": false,
+                "displayName": "created_at",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "mappingMode": "defineBelow"
+          },
+          "options": {},
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "KLDvm4aKyMg91i12",
+            "cachedResultName": "studio_bookings_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "9f517fbb-95b8-46a8-a7e7-97208f1ba6ca",
+        "name": "Increment Class Count",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          1792,
+          96
+        ],
+        "parameters": {
+          "columns": {
+            "value": {
+              "booked_count": "={{ $('Decide Booking').item.json.new_count }}"
+            },
+            "schema": [
+              {
+                "id": "booked_count",
+                "type": "number",
+                "display": true,
+                "required": false,
+                "displayName": "booked_count",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "code",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "code",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "mappingMode": "defineBelow",
+            "matchingColumns": [
+              "code"
+            ]
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $('Decide Booking').item.json.code }}"
+              }
+            ]
+          },
+          "options": {},
+          "operation": "update",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "7ae5672a-2137-427d-abe4-415cdf9b18ca",
+        "name": "Send Booking Confirmed",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          2016,
+          96
+        ],
+        "webhookId": "35abeee9-d50b-46e8-994c-b00748eb206f",
+        "parameters": {
+          "text": "={{ $('Decide Booking').item.json.text }}",
+          "chatId": "={{ $('Decide Booking').item.json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "abb25a24-e4b1-4530-8b99-5cb40856f51a",
+        "name": "Send Booking Problem",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1568,
+          288
+        ],
+        "webhookId": "75e4d6e5-ac05-44dd-a1c1-fd38ed0e6833",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "6c435110-5d96-4357-bfef-24cfbc0ec4c4",
+        "name": "Get My Booking",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          896,
+          576
+        ],
+        "parameters": {
+          "limit": 1,
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $json.arg }}"
+              },
+              {
+                "keyName": "user_id",
+                "keyValue": "={{ $json.chat_id }}"
+              },
+              {
+                "keyName": "status",
+                "keyValue": "booked"
+              }
+            ]
+          },
+          "matchType": "allConditions",
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "KLDvm4aKyMg91i12",
+            "cachedResultName": "studio_bookings_A"
+          }
+        },
+        "typeVersion": 1.1,
+        "alwaysOutputData": true
+      },
+      {
+        "id": "794671ca-3036-4e64-ba74-d83b7f48fb95",
+        "name": "Decide Cancel",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1120,
+          576
+        ],
+        "parameters": {
+          "jsCode": "const items = $input.all(); const b = items.length ? items[0].json : {}; const p = $('Parse Command').first().json; const has = !!(b && b.code); let decision, text; if (!has) { decision = 'none'; text = '\\u2139\\ufe0f No active booking found for *' + (p.arg || '') + '*.'; } else { decision = 'ok'; text = '\\u2705 Cancelled your booking for *' + (p.arg || '') + '*.'; } return [{ json: { decision: decision, text: text, chat_id: p.chat_id, code: (b.code || p.arg) } }];"
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "fdac5678-3ffd-44d9-bea8-a17fae01d872",
+        "name": "Cancel OK?",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          1344,
+          576
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "leftValue": "={{ $json.decision }}",
+                "rightValue": "ok"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.2
+      },
+      {
+        "id": "f564487a-555f-43d2-96b9-ea0e7907bc80",
+        "name": "Mark Booking Cancelled",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          1568,
+          480
+        ],
+        "parameters": {
+          "columns": {
+            "value": {
+              "status": "cancelled"
+            },
+            "schema": [
+              {
+                "id": "status",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "status",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "code",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "code",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "user_id",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "user_id",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "mappingMode": "defineBelow",
+            "matchingColumns": [
+              "code",
+              "user_id"
+            ]
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $json.code }}"
+              },
+              {
+                "keyName": "user_id",
+                "keyValue": "={{ $json.chat_id }}"
+              },
+              {
+                "keyName": "status",
+                "keyValue": "booked"
+              }
+            ]
+          },
+          "options": {},
+          "matchType": "allConditions",
+          "operation": "update",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "KLDvm4aKyMg91i12",
+            "cachedResultName": "studio_bookings_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "5d3ad5a5-df49-4a02-ade8-22bf2a3c979d",
+        "name": "Get Class To Decrement",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          1792,
+          480
+        ],
+        "parameters": {
+          "limit": 1,
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $('Decide Cancel').item.json.code }}"
+              }
+            ]
+          },
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1,
+        "alwaysOutputData": true
+      },
+      {
+        "id": "8c080410-cd74-4f64-b97f-34866c34044b",
+        "name": "Decrement Class Count",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          2016,
+          480
+        ],
+        "parameters": {
+          "columns": {
+            "value": {
+              "booked_count": "={{ Math.max(0, (Number($json.booked_count) || 0) - 1) }}"
+            },
+            "schema": [
+              {
+                "id": "booked_count",
+                "type": "number",
+                "display": true,
+                "required": false,
+                "displayName": "booked_count",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "code",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "code",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "mappingMode": "defineBelow",
+            "matchingColumns": [
+              "code"
+            ]
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $('Decide Cancel').item.json.code }}"
+              }
+            ]
+          },
+          "options": {},
+          "operation": "update",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "9a65a5a0-dc5d-4ac5-82a4-a5b3cf23d1ce",
+        "name": "Send Cancel Confirmed",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          2240,
+          480
+        ],
+        "webhookId": "27d86d3a-b52f-4338-9fee-70d0de96af25",
+        "parameters": {
+          "text": "={{ $('Decide Cancel').item.json.text }}",
+          "chatId": "={{ $('Decide Cancel').item.json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "ef4f84b1-6159-41de-834c-1d87b237752d",
+        "name": "Send No Booking",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1568,
+          672
+        ],
+        "webhookId": "3b25fc71-f9e8-450c-911e-051e1d55d83b",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "8f4e2827-c3fb-48a2-8395-349c4e98db82",
+        "name": "Get My Bookings",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          896,
+          768
+        ],
+        "parameters": {
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "user_id",
+                "keyValue": "={{ $json.chat_id }}"
+              },
+              {
+                "keyName": "status",
+                "keyValue": "booked"
+              }
+            ]
+          },
+          "matchType": "allConditions",
+          "operation": "get",
+          "returnAll": true,
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "KLDvm4aKyMg91i12",
+            "cachedResultName": "studio_bookings_A"
+          }
+        },
+        "typeVersion": 1.1,
+        "alwaysOutputData": true
+      },
+      {
+        "id": "1922b5d3-94e9-409b-b84a-a8f789f9d597",
+        "name": "Format My Bookings",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1120,
+          768
+        ],
+        "parameters": {
+          "jsCode": "const rows = $input.all(); const p = $('Parse Command').first().json; const list = []; for (let i = 0; i < rows.length; i++) { const b = rows[i].json; if (!b.code) { continue; } list.push('\\u2022 ' + b.code); } const text = list.length ? ('\\ud83d\\udccb *Your bookings*\\n' + list.join('\\n') + '\\n\\nCancel with: /cancel CODE') : 'You have no active bookings. Send /classes to book one.'; return [{ json: { chat_id: p.chat_id, text: text } }];"
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "ea0fd56b-db60-4b40-8bb6-6231d0c94a22",
+        "name": "Send My Bookings",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1344,
+          768
+        ],
+        "webhookId": "1790002e-a626-49be-ac73-9711c30ab8c0",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "bf2255a0-76a3-40d6-b8bc-f6acc689677f",
+        "name": "Is Admin?",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          896,
+          1056
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                },
+                "leftValue": "={{ ($json.admin_ids || \"\").split(\",\").map(s => s.trim()).includes(($json.chat_id || \"\").toString()) }}"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.2
+      },
+      {
+        "id": "03d68a16-4020-456b-801a-94ba37abb78f",
+        "name": "Parse Add Class",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1120,
+          960
+        ],
+        "parameters": {
+          "jsCode": "const p = $('Parse Command').first().json; const parts = (p.arg || '').split('|'); const ok = parts.length >= 6; let text; let code = '', title = '', room = '', day = '', start_time = '', capacity = 0; if (!ok) { text = 'Usage: /addclass CODE|Title|Room|Day|HH:MM|capacity'; } else { code = (parts[0] || '').trim(); title = (parts[1] || '').trim(); room = (parts[2] || '').trim(); day = (parts[3] || '').trim(); start_time = (parts[4] || '').trim(); capacity = Number(parts[5]) || 0; text = '\\u2705 Added class *' + code + '* \\u2014 ' + title; } return [{ json: { ok: ok, text: text, chat_id: p.chat_id, code: code, title: title, room: room, day: day, start_time: start_time, capacity: capacity } }];"
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "048acf04-6f46-4d65-be8d-7aa333f438c9",
+        "name": "Add Valid?",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          1344,
+          960
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                },
+                "leftValue": "={{ $json.ok }}"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.2
+      },
+      {
+        "id": "ca32f5c8-e496-45fe-8e68-3700a7d0bc84",
+        "name": "Insert Class",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          1568,
+          864
+        ],
+        "parameters": {
+          "columns": {
+            "value": {
+              "day": "={{ $json.day }}",
+              "code": "={{ $json.code }}",
+              "room": "={{ $json.room }}",
+              "title": "={{ $json.title }}",
+              "active": true,
+              "capacity": "={{ $json.capacity }}",
+              "start_time": "={{ $json.start_time }}",
+              "booked_count": 0
+            },
+            "schema": [
+              {
+                "id": "code",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "code",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "title",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "title",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "room",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "room",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "day",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "day",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "start_time",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "start_time",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "capacity",
+                "type": "number",
+                "display": true,
+                "required": false,
+                "displayName": "capacity",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "booked_count",
+                "type": "number",
+                "display": true,
+                "required": false,
+                "displayName": "booked_count",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "active",
+                "type": "boolean",
+                "display": true,
+                "required": false,
+                "displayName": "active",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "mappingMode": "defineBelow"
+          },
+          "options": {},
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "f3f096b5-3cfb-4cfe-a526-798eaa282d41",
+        "name": "Send Class Added",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1792,
+          864
+        ],
+        "webhookId": "48e69c37-fcba-49fa-98e5-398e305c9912",
+        "parameters": {
+          "text": "={{ $('Parse Add Class').item.json.text }}",
+          "chatId": "={{ $('Parse Add Class').item.json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "83af7002-4c6d-4847-a42a-2db47694025f",
+        "name": "Send Add Usage",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1568,
+          1056
+        ],
+        "webhookId": "8be47575-1a1e-48c5-ae00-5724ce260ce0",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "38d2c8d6-0ea4-4bec-ad11-fae56f0d0faa",
+        "name": "Send Not Authorized",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1120,
+          1152
+        ],
+        "webhookId": "86f8083c-2577-4972-9a68-62dd61db5f2a",
+        "parameters": {
+          "text": "Only studio admins can add classes.",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "dcdaa8bb-b966-491f-92a6-db44dcf548c2",
+        "name": "Help Text",
+        "type": "n8n-nodes-base.set",
+        "position": [
+          896,
+          1344
+        ],
+        "parameters": {
+          "options": {},
+          "assignments": {
+            "assignments": [
+              {
+                "id": "hl1",
+                "name": "chat_id",
+                "type": "string",
+                "value": "={{ $json.chat_id }}"
+              },
+              {
+                "id": "hl2",
+                "name": "text",
+                "type": "string",
+                "value": "=Hi {{ $json.user_name }}! I am the {{ $json.studio_name }} booking bot.\n\n*Commands*\n/classes \u2014 see classes and open spots\n/book CODE \u2014 book a class\n/cancel CODE \u2014 cancel a booking\n/mybookings \u2014 your current bookings"
+              }
+            ]
+          }
+        },
+        "typeVersion": 3.4
+      },
+      {
+        "id": "ec0419ac-f556-4d2d-a5da-0571b3cd7073",
+        "name": "Send Help",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1120,
+          1344
+        ],
+        "webhookId": "cc664c13-6bc7-4bd5-ab38-f68f7f8d8aa7",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "e67981ae-c791-4d25-b28a-c54e2d414375",
+        "name": "Note \u2014 Overview & Setup",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -64,
+          400
+        ],
+        "parameters": {
+          "color": 4,
+          "width": 780,
+          "height": 340,
+          "content": "## Fitness Studio Booking Bot\n\n**Setup**\n1. In *Bot Config* set `studio_name` and `admin_ids` (comma-separated Telegram numeric IDs; blank disables /addclass).\n2. Add a Telegram credential to the trigger and every *Send* node.\n3. Point each *Data table* node at your `studio_classes` / `studio_bookings` tables.\n\n**Behaviour:** parses the message, then routes by command (/classes, /book, /cancel, /mybookings, /addclass, help).\n\n**Limitations (v1.0.0):** capacity is enforced across members; same-member duplicate booking and pre-class reminders are planned for v1.1."
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "69bc6d0c-bfe1-4283-9897-9bef293f6eb6",
+        "name": "Note \u2014 List classes",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          864,
+          -112
+        ],
+        "parameters": {
+          "color": 5,
+          "width": 640,
+          "height": 240,
+          "content": "### /classes\nReads active classes and shows each with spots left (capacity \u2212 booked_count)."
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "3195b00d-e051-4b5a-8d79-d337f1047171",
+        "name": "Note \u2014 Book",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          864,
+          80
+        ],
+        "parameters": {
+          "color": 3,
+          "width": 1420,
+          "height": 300,
+          "content": "### /book CODE\nChecks the class exists and has space, inserts a booking, and increments `booked_count`. A full class is refused \u2014 no overbooking."
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "1b624175-29c3-4a61-aa56-5cd458064d30",
+        "name": "Note \u2014 Cancel",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          864,
+          416
+        ],
+        "parameters": {
+          "color": 6,
+          "width": 1640,
+          "height": 300,
+          "content": "### /cancel CODE\nMarks the member's active booking as cancelled and decrements `booked_count`, freeing the spot."
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "e054c17c-1e99-46aa-920a-9ce891b399b3",
+        "name": "Note \u2014 Admin & Help",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          864,
+          896
+        ],
+        "parameters": {
+          "color": 7,
+          "width": 920,
+          "height": 520,
+          "content": "### /addclass (admins only) \u00b7 /mybookings \u00b7 Help\n*Is Admin?* checks the sender against `admin_ids` before allowing /addclass. Unknown commands fall through to the Help message."
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "627174bb-0e4e-4927-9e5f-0fbb92d40220",
+        "name": "Daily Reminder Trigger",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "position": [
+          0,
+          1728
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtHour": 8
+              }
+            ]
+          }
+        },
+        "typeVersion": 1.4,
+        "disabled": true
+      },
+      {
+        "id": "d034614c-8f20-4565-b35b-877ef9109496",
+        "name": "Get Booked Bookings",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          240,
+          1728
+        ],
+        "parameters": {
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "status",
+                "keyValue": "booked"
+              }
+            ]
+          },
+          "operation": "get",
+          "returnAll": true,
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "KLDvm4aKyMg91i12",
+            "cachedResultName": "studio_bookings_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "ed1de52f-9221-4102-9950-2ce1bf83aea4",
+        "name": "Only Real Bookings",
+        "type": "n8n-nodes-base.filter",
+        "position": [
+          480,
+          1728
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                },
+                "leftValue": "={{ $json.code }}"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.4
+      },
+      {
+        "id": "983e4cc7-45cd-4bfb-a8c3-24b71bfe7d5d",
+        "name": "Get Class For Reminder",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          720,
+          1728
+        ],
+        "parameters": {
+          "limit": 1,
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $json.code }}"
+              }
+            ]
+          },
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "da30c625-8732-4088-a841-98f0760a041d",
+        "name": "Is Class Today?",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          960,
+          1728
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                },
+                "leftValue": "={{ $json.active }}"
+              },
+              {
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "leftValue": "={{ $json.day }}",
+                "rightValue": "={{ $now.toFormat('cccc') }}"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.2
+      },
+      {
+        "id": "3c2c9177-cc86-4c01-8d7a-a5fc9cc6b3a1",
+        "name": "Build Reminder",
+        "type": "n8n-nodes-base.set",
+        "position": [
+          1200,
+          1648
+        ],
+        "parameters": {
+          "options": {},
+          "assignments": {
+            "assignments": [
+              {
+                "id": "rm1",
+                "name": "chat_id",
+                "type": "string",
+                "value": "={{ $('Get Booked Bookings').item.json.user_id }}"
+              },
+              {
+                "id": "rm2",
+                "name": "text",
+                "type": "string",
+                "value": "=\u23f0 Reminder: *{{ $json.title }}* today at {{ $json.start_time }} in {{ $json.room }}. See you there!"
+              }
+            ]
+          }
+        },
+        "typeVersion": 3.4
+      },
+      {
+        "id": "dc88c7af-b05a-4a09-b9b5-28f80f5acb2f",
+        "name": "Send Reminder",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1440,
+          1648
+        ],
+        "webhookId": "2f97fde7-264d-4e25-a082-47ef0ac8d6d1",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "qagOnYV9iwqyPQSI",
+            "name": "Production"
+          }
+        },
+        "typeVersion": 1.2
+      }
+    ],
+    "connections": {
+      "Help Text": {
+        "main": [
+          [
+            {
+              "node": "Send Help",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Is Admin?": {
+        "main": [
+          [
+            {
+              "node": "Parse Add Class",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Not Authorized",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Add Valid?": {
+        "main": [
+          [
+            {
+              "node": "Insert Class",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Add Usage",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Bot Config": {
+        "main": [
+          [
+            {
+              "node": "Parse Command",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Cancel OK?": {
+        "main": [
+          [
+            {
+              "node": "Mark Booking Cancelled",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send No Booking",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Booking OK?": {
+        "main": [
+          [
+            {
+              "node": "Insert Booking",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Booking Problem",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Classes": {
+        "main": [
+          [
+            {
+              "node": "Format Classes",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Insert Class": {
+        "main": [
+          [
+            {
+              "node": "Send Class Added",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Decide Cancel": {
+        "main": [
+          [
+            {
+              "node": "Cancel OK?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse Command": {
+        "main": [
+          [
+            {
+              "node": "Route Command",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Route Command": {
+        "main": [
+          [
+            {
+              "node": "Get Classes",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get Class To Book",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get My Booking",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get My Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Is Admin?",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Help Text",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Build Reminder": {
+        "main": [
+          [
+            {
+              "node": "Send Reminder",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Decide Booking": {
+        "main": [
+          [
+            {
+              "node": "Booking OK?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Format Classes": {
+        "main": [
+          [
+            {
+              "node": "Send Classes",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get My Booking": {
+        "main": [
+          [
+            {
+              "node": "Decide Cancel",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Insert Booking": {
+        "main": [
+          [
+            {
+              "node": "Increment Class Count",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get My Bookings": {
+        "main": [
+          [
+            {
+              "node": "Format My Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Is Class Today?": {
+        "main": [
+          [
+            {
+              "node": "Build Reminder",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse Add Class": {
+        "main": [
+          [
+            {
+              "node": "Add Valid?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Class To Book": {
+        "main": [
+          [
+            {
+              "node": "Decide Booking",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Format My Bookings": {
+        "main": [
+          [
+            {
+              "node": "Send My Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Only Real Bookings": {
+        "main": [
+          [
+            {
+              "node": "Get Class For Reminder",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Booked Bookings": {
+        "main": [
+          [
+            {
+              "node": "Only Real Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "On Telegram Message": {
+        "main": [
+          [
+            {
+              "node": "Bot Config",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Decrement Class Count": {
+        "main": [
+          [
+            {
+              "node": "Send Cancel Confirmed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Increment Class Count": {
+        "main": [
+          [
+            {
+              "node": "Send Booking Confirmed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Daily Reminder Trigger": {
+        "main": [
+          [
+            {
+              "node": "Get Booked Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Class For Reminder": {
+        "main": [
+          [
+            {
+              "node": "Is Class Today?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Class To Decrement": {
+        "main": [
+          [
+            {
+              "node": "Decrement Class Count",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Mark Booking Cancelled": {
+        "main": [
+          [
+            {
+              "node": "Get Class To Decrement",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "id": "RZKjfw3L7PMxnpNr",
+    "settings": {
+      "executionOrder": "v1"
+    }
+  },
+  "B": {
+    "name": "22827_B",
+    "nodes": [
+      {
+        "id": "406cab9e-35d1-4655-bcb2-1c56763f9502",
+        "name": "On Telegram Message",
+        "type": "n8n-nodes-base.telegramTrigger",
+        "position": [
+          0,
+          672
+        ],
+        "webhookId": "536bfe7c-c481-4b60-acb6-95951e6f8200",
+        "parameters": {
+          "updates": [
+            "message"
+          ],
+          "additionalFields": {}
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.5
+      },
+      {
+        "id": "53c6853a-a942-4371-ae26-8e389605e979",
+        "name": "Bot Config",
+        "type": "n8n-nodes-base.set",
+        "position": [
+          224,
+          672
+        ],
+        "parameters": {
+          "options": {},
+          "assignments": {
+            "assignments": [
+              {
+                "id": "cfg1",
+                "name": "admin_ids",
+                "type": "string",
+                "value": ""
+              },
+              {
+                "id": "cfg2",
+                "name": "studio_name",
+                "type": "string",
+                "value": "Our Studio"
+              }
+            ]
+          },
+          "includeOtherFields": true
+        },
+        "typeVersion": 3.4
+      },
+      {
+        "id": "cb158ec9-2cbd-4b4e-9ec5-594d5dcc8a62",
+        "name": "Parse Command",
+        "type": "n8n-nodes-base.set",
+        "position": [
+          448,
+          672
+        ],
+        "parameters": {
+          "options": {},
+          "assignments": {
+            "assignments": [
+              {
+                "id": "p1",
+                "name": "chat_id",
+                "type": "string",
+                "value": "={{ ($json.message.chat.id + \"\") }}"
+              },
+              {
+                "id": "p2",
+                "name": "user_name",
+                "type": "string",
+                "value": "={{ $json.message.from.first_name || \"there\" }}"
+              },
+              {
+                "id": "p3",
+                "name": "command",
+                "type": "string",
+                "value": "={{ ($json.message.text || \"\").trim().split(\" \")[0].toLowerCase() }}"
+              },
+              {
+                "id": "p4",
+                "name": "arg",
+                "type": "string",
+                "value": "={{ ($json.message.text || \"\").trim().split(\" \").slice(1).join(\" \").trim() }}"
+              },
+              {
+                "id": "p5",
+                "name": "admin_ids",
+                "type": "string",
+                "value": "={{ $json.admin_ids || \"\" }}"
+              },
+              {
+                "id": "p6",
+                "name": "studio_name",
+                "type": "string",
+                "value": "={{ $json.studio_name || \"Our Studio\" }}"
+              }
+            ]
+          }
+        },
+        "typeVersion": 3.4
+      },
+      {
+        "id": "19c214e5-31ff-48f7-aac7-5dd721d37e2d",
+        "name": "Route Command",
+        "type": "n8n-nodes-base.switch",
+        "position": [
+          672,
+          608
+        ],
+        "parameters": {
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "options": {
+                    "version": 1,
+                    "leftValue": "",
+                    "caseSensitive": true,
+                    "typeValidation": "loose"
+                  },
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "leftValue": "={{ $json.command }}",
+                      "rightValue": "/classes"
+                    }
+                  ]
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "version": 1,
+                    "leftValue": "",
+                    "caseSensitive": true,
+                    "typeValidation": "loose"
+                  },
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "leftValue": "={{ $json.command }}",
+                      "rightValue": "/book"
+                    }
+                  ]
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "version": 1,
+                    "leftValue": "",
+                    "caseSensitive": true,
+                    "typeValidation": "loose"
+                  },
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "leftValue": "={{ $json.command }}",
+                      "rightValue": "/cancel"
+                    }
+                  ]
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "version": 1,
+                    "leftValue": "",
+                    "caseSensitive": true,
+                    "typeValidation": "loose"
+                  },
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "leftValue": "={{ $json.command }}",
+                      "rightValue": "/mybookings"
+                    }
+                  ]
+                }
+              },
+              {
+                "conditions": {
+                  "options": {
+                    "version": 1,
+                    "leftValue": "",
+                    "caseSensitive": true,
+                    "typeValidation": "loose"
+                  },
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "operator": {
+                        "type": "string",
+                        "operation": "equals"
+                      },
+                      "leftValue": "={{ $json.command }}",
+                      "rightValue": "/addclass"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "options": {
+            "fallbackOutput": "extra",
+            "renameFallbackOutput": "help"
+          }
+        },
+        "typeVersion": 3.2
+      },
+      {
+        "id": "723611b9-73d8-4fbd-8fa3-90b5eba0c3c7",
+        "name": "Get Classes",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          896,
+          0
+        ],
+        "parameters": {
+          "operation": "get",
+          "returnAll": true,
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1,
+        "alwaysOutputData": true
+      },
+      {
+        "id": "100802a9-0365-4e92-9908-37148672a492",
+        "name": "Format Classes",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1120,
+          0
+        ],
+        "parameters": {
+          "jsCode": "const rows = $input.all(); const p = $('Parse Command').first().json; const list = []; for (let i = 0; i < rows.length; i++) { const c = rows[i].json; if (!c.code || c.active === false) { continue; } const spots = Math.max(0, (Number(c.capacity) || 0) - (Number(c.booked_count) || 0)); list.push('\\u2022 *' + c.code + '* \\u2014 ' + c.title + ' (' + c.room + ', ' + c.day + ' ' + c.start_time + ') \\u2014 ' + spots + ' spots left'); } const text = list.length ? ('\\ud83d\\udcc5 *Classes*\\n' + list.join('\\n') + '\\n\\nBook with: /book CODE') : 'No classes are scheduled yet. Check back soon!'; return [{ json: { chat_id: p.chat_id, text: text } }];"
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "7713e36f-e00d-40b5-a6c5-8e1730bba206",
+        "name": "Send Classes",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1344,
+          0
+        ],
+        "webhookId": "f031c3f5-cb66-48c3-802f-6722f43d43f8",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "ee5f185f-2e79-416c-9ba7-dfde563621fc",
+        "name": "Get Class To Book",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          896,
+          192
+        ],
+        "parameters": {
+          "limit": 1,
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $json.arg }}"
+              }
+            ]
+          },
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1,
+        "alwaysOutputData": true
+      },
+      {
+        "id": "aa4288df-1410-4d36-8c15-c8bfb2e5566c",
+        "name": "Decide Booking",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1120,
+          192
+        ],
+        "parameters": {
+          "jsCode": "const items = $input.all(); const cls = items.length ? items[0].json : {}; const p = $('Parse Command').first().json; const has = !!(cls && cls.code); const cap = Number(cls.capacity) || 0; const bc = Number(cls.booked_count) || 0; let decision, text; if (!has) { decision = 'noclass'; text = '\\u26a0\\ufe0f No class with code *' + (p.arg || '') + '*. Send /classes to see codes.'; } else if (bc >= cap) { decision = 'full'; text = '\\ud83d\\ude14 *' + cls.title + '* is full (' + bc + '/' + cap + '). Try /classes for another slot.'; } else { decision = 'ok'; text = '\\u2705 Booked *' + cls.title + '* \\u2014 ' + cls.room + ', ' + cls.day + ' ' + cls.start_time + '. See you there!'; } return [{ json: { decision: decision, text: text, chat_id: p.chat_id, user_name: p.user_name, code: (cls.code || p.arg), new_count: bc + 1 } }];"
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "5e2cbad0-b091-459c-b350-0ff4bcbf33c6",
+        "name": "Booking OK?",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          1344,
+          192
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "leftValue": "={{ $json.decision }}",
+                "rightValue": "ok"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.2
+      },
+      {
+        "id": "7f413579-88a2-4384-9aaf-3fe8c5489736",
+        "name": "Insert Booking",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          1568,
+          96
+        ],
+        "parameters": {
+          "columns": {
+            "value": {
+              "code": "={{ $json.code }}",
+              "status": "booked",
+              "user_id": "={{ $json.chat_id }}",
+              "user_name": "={{ $json.user_name }}",
+              "created_at": "={{ $now.toISO() }}"
+            },
+            "schema": [
+              {
+                "id": "code",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "code",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "user_id",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "user_id",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "user_name",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "user_name",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "status",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "status",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "created_at",
+                "type": "date",
+                "display": true,
+                "required": false,
+                "displayName": "created_at",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "mappingMode": "defineBelow"
+          },
+          "options": {},
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "KLDvm4aKyMg91i12",
+            "cachedResultName": "studio_bookings_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "14c13928-037e-4a8e-8b03-eed014de4381",
+        "name": "Increment Class Count",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          1792,
+          96
+        ],
+        "parameters": {
+          "columns": {
+            "value": {
+              "booked_count": "={{ $('Decide Booking').item.json.new_count }}"
+            },
+            "schema": [
+              {
+                "id": "booked_count",
+                "type": "number",
+                "display": true,
+                "required": false,
+                "displayName": "booked_count",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "code",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "code",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "mappingMode": "defineBelow",
+            "matchingColumns": [
+              "code"
+            ]
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $('Decide Booking').item.json.code }}"
+              }
+            ]
+          },
+          "options": {},
+          "operation": "update",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "daf1b228-261e-444c-ad73-4135035c8920",
+        "name": "Send Booking Confirmed",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          2016,
+          96
+        ],
+        "webhookId": "35abeee9-d50b-46e8-994c-b00748eb206f",
+        "parameters": {
+          "text": "={{ $('Decide Booking').item.json.text }}",
+          "chatId": "={{ $('Decide Booking').item.json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "1ae6966c-1885-49e3-b05c-d97369ba4391",
+        "name": "Send Booking Problem",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1568,
+          288
+        ],
+        "webhookId": "75e4d6e5-ac05-44dd-a1c1-fd38ed0e6833",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "fc70e62c-5fdb-4697-9bad-62aec550f709",
+        "name": "Get My Booking",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          896,
+          576
+        ],
+        "parameters": {
+          "limit": 1,
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $json.arg }}"
+              },
+              {
+                "keyName": "user_id",
+                "keyValue": "={{ $json.chat_id }}"
+              },
+              {
+                "keyName": "status",
+                "keyValue": "booked"
+              }
+            ]
+          },
+          "matchType": "allConditions",
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "KLDvm4aKyMg91i12",
+            "cachedResultName": "studio_bookings_A"
+          }
+        },
+        "typeVersion": 1.1,
+        "alwaysOutputData": true
+      },
+      {
+        "id": "096e253d-487a-4088-bac1-fa5b6650b99d",
+        "name": "Decide Cancel",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1120,
+          576
+        ],
+        "parameters": {
+          "jsCode": "const items = $input.all(); const b = items.length ? items[0].json : {}; const p = $('Parse Command').first().json; const has = !!(b && b.code); let decision, text; if (!has) { decision = 'none'; text = '\\u2139\\ufe0f No active booking found for *' + (p.arg || '') + '*.'; } else { decision = 'ok'; text = '\\u2705 Cancelled your booking for *' + (p.arg || '') + '*.'; } return [{ json: { decision: decision, text: text, chat_id: p.chat_id, code: (b.code || p.arg) } }];"
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "cf4c4b28-c146-4e79-b58f-f55fd35667fd",
+        "name": "Cancel OK?",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          1344,
+          576
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "leftValue": "={{ $json.decision }}",
+                "rightValue": "ok"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.2
+      },
+      {
+        "id": "e59977a5-135f-4d1e-a051-1abedf769ce1",
+        "name": "Mark Booking Cancelled",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          1568,
+          480
+        ],
+        "parameters": {
+          "columns": {
+            "value": {
+              "status": "cancelled"
+            },
+            "schema": [
+              {
+                "id": "status",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "status",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "code",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "code",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "user_id",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "user_id",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "mappingMode": "defineBelow",
+            "matchingColumns": [
+              "code",
+              "user_id"
+            ]
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $json.code }}"
+              },
+              {
+                "keyName": "user_id",
+                "keyValue": "={{ $json.chat_id }}"
+              },
+              {
+                "keyName": "status",
+                "keyValue": "booked"
+              }
+            ]
+          },
+          "options": {},
+          "matchType": "allConditions",
+          "operation": "update",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "KLDvm4aKyMg91i12",
+            "cachedResultName": "studio_bookings_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "3d587d18-1728-4832-8ec0-188cafaca958",
+        "name": "Get Class To Decrement",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          1792,
+          480
+        ],
+        "parameters": {
+          "limit": 1,
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $('Decide Cancel').item.json.code }}"
+              }
+            ]
+          },
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1,
+        "alwaysOutputData": true
+      },
+      {
+        "id": "530e97f6-61b2-44f7-9975-6f52d5498be5",
+        "name": "Decrement Class Count",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          2016,
+          480
+        ],
+        "parameters": {
+          "columns": {
+            "value": {
+              "booked_count": "={{ Math.max(0, (Number($json.booked_count) || 0) - 1) }}"
+            },
+            "schema": [
+              {
+                "id": "booked_count",
+                "type": "number",
+                "display": true,
+                "required": false,
+                "displayName": "booked_count",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "code",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "code",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "mappingMode": "defineBelow",
+            "matchingColumns": [
+              "code"
+            ]
+          },
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $('Decide Cancel').item.json.code }}"
+              }
+            ]
+          },
+          "options": {},
+          "operation": "update",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "c1e43f89-c066-491b-961f-2a96e09274d4",
+        "name": "Send Cancel Confirmed",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          2240,
+          480
+        ],
+        "webhookId": "27d86d3a-b52f-4338-9fee-70d0de96af25",
+        "parameters": {
+          "text": "={{ $('Decide Cancel').item.json.text }}",
+          "chatId": "={{ $('Decide Cancel').item.json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "62ca8baa-7b84-4c79-96c4-70bfd9f888eb",
+        "name": "Send No Booking",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1568,
+          672
+        ],
+        "webhookId": "3b25fc71-f9e8-450c-911e-051e1d55d83b",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "85ffec1d-7b2b-4374-a1b5-73d848f8bdc1",
+        "name": "Get My Bookings",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          896,
+          768
+        ],
+        "parameters": {
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "user_id",
+                "keyValue": "={{ $json.chat_id }}"
+              },
+              {
+                "keyName": "status",
+                "keyValue": "booked"
+              }
+            ]
+          },
+          "matchType": "allConditions",
+          "operation": "get",
+          "returnAll": true,
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "KLDvm4aKyMg91i12",
+            "cachedResultName": "studio_bookings_A"
+          }
+        },
+        "typeVersion": 1.1,
+        "alwaysOutputData": true
+      },
+      {
+        "id": "2456a8e3-7162-455e-a530-da3d8a2ad6a0",
+        "name": "Format My Bookings",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1120,
+          768
+        ],
+        "parameters": {
+          "jsCode": "const rows = $input.all(); const p = $('Parse Command').first().json; const list = []; for (let i = 0; i < rows.length; i++) { const b = rows[i].json; if (!b.code) { continue; } list.push('\\u2022 ' + b.code); } const text = list.length ? ('\\ud83d\\udccb *Your bookings*\\n' + list.join('\\n') + '\\n\\nCancel with: /cancel CODE') : 'You have no active bookings. Send /classes to book one.'; return [{ json: { chat_id: p.chat_id, text: text } }];"
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "8c866447-5d07-47c6-a224-562816e64551",
+        "name": "Send My Bookings",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1344,
+          768
+        ],
+        "webhookId": "1790002e-a626-49be-ac73-9711c30ab8c0",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "b44f20e8-f7cb-4eb2-a880-b9b7de4f4eff",
+        "name": "Is Admin?",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          896,
+          1056
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                },
+                "leftValue": "={{ ($json.admin_ids || \"\").split(\",\").map(s => s.trim()).includes(($json.chat_id || \"\").toString()) }}"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.2
+      },
+      {
+        "id": "8f630955-4f20-490a-a77c-869009349cb7",
+        "name": "Parse Add Class",
+        "type": "n8n-nodes-base.code",
+        "position": [
+          1120,
+          960
+        ],
+        "parameters": {
+          "jsCode": "const p = $('Parse Command').first().json; const parts = (p.arg || '').split('|'); const ok = parts.length >= 6; let text; let code = '', title = '', room = '', day = '', start_time = '', capacity = 0; if (!ok) { text = 'Usage: /addclass CODE|Title|Room|Day|HH:MM|capacity'; } else { code = (parts[0] || '').trim(); title = (parts[1] || '').trim(); room = (parts[2] || '').trim(); day = (parts[3] || '').trim(); start_time = (parts[4] || '').trim(); capacity = Number(parts[5]) || 0; text = '\\u2705 Added class *' + code + '* \\u2014 ' + title; } return [{ json: { ok: ok, text: text, chat_id: p.chat_id, code: code, title: title, room: room, day: day, start_time: start_time, capacity: capacity } }];"
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "ebf0292d-e0f8-4885-8902-9844f9a254ee",
+        "name": "Add Valid?",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          1344,
+          960
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                },
+                "leftValue": "={{ $json.ok }}"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.2
+      },
+      {
+        "id": "0eb9d484-e979-45a8-b379-db374480cfb3",
+        "name": "Insert Class",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          1568,
+          864
+        ],
+        "parameters": {
+          "columns": {
+            "value": {
+              "day": "={{ $json.day }}",
+              "code": "={{ $json.code }}",
+              "room": "={{ $json.room }}",
+              "title": "={{ $json.title }}",
+              "active": true,
+              "capacity": "={{ $json.capacity }}",
+              "start_time": "={{ $json.start_time }}",
+              "booked_count": 0
+            },
+            "schema": [
+              {
+                "id": "code",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "code",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "title",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "title",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "room",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "room",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "day",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "day",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "start_time",
+                "type": "string",
+                "display": true,
+                "required": false,
+                "displayName": "start_time",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "capacity",
+                "type": "number",
+                "display": true,
+                "required": false,
+                "displayName": "capacity",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "booked_count",
+                "type": "number",
+                "display": true,
+                "required": false,
+                "displayName": "booked_count",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "active",
+                "type": "boolean",
+                "display": true,
+                "required": false,
+                "displayName": "active",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "mappingMode": "defineBelow"
+          },
+          "options": {},
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "5297a169-db94-4419-9c82-9bfa63907257",
+        "name": "Send Class Added",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1792,
+          864
+        ],
+        "webhookId": "48e69c37-fcba-49fa-98e5-398e305c9912",
+        "parameters": {
+          "text": "={{ $('Parse Add Class').item.json.text }}",
+          "chatId": "={{ $('Parse Add Class').item.json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "9c06f70c-105d-4568-8bdc-679483edd618",
+        "name": "Send Add Usage",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1568,
+          1056
+        ],
+        "webhookId": "8be47575-1a1e-48c5-ae00-5724ce260ce0",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "83380b09-b246-417f-80b1-86dca98421d9",
+        "name": "Send Not Authorized",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1120,
+          1152
+        ],
+        "webhookId": "86f8083c-2577-4972-9a68-62dd61db5f2a",
+        "parameters": {
+          "text": "Only studio admins can add classes.",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "47a6b110-1ebf-4e14-ab67-67678753528f",
+        "name": "Help Text",
+        "type": "n8n-nodes-base.set",
+        "position": [
+          896,
+          1344
+        ],
+        "parameters": {
+          "options": {},
+          "assignments": {
+            "assignments": [
+              {
+                "id": "hl1",
+                "name": "chat_id",
+                "type": "string",
+                "value": "={{ $json.chat_id }}"
+              },
+              {
+                "id": "hl2",
+                "name": "text",
+                "type": "string",
+                "value": "=Hi {{ $json.user_name }}! I am the {{ $json.studio_name }} booking bot.\n\n*Commands*\n/classes \u2014 see classes and open spots\n/book CODE \u2014 book a class\n/cancel CODE \u2014 cancel a booking\n/mybookings \u2014 your current bookings"
+              }
+            ]
+          }
+        },
+        "typeVersion": 3.4
+      },
+      {
+        "id": "5af94180-328a-427c-b069-5aa1ff9dd5ce",
+        "name": "Send Help",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1120,
+          1344
+        ],
+        "webhookId": "cc664c13-6bc7-4bd5-ab38-f68f7f8d8aa7",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      },
+      {
+        "id": "3e3868ed-ea72-4a8b-ba1c-e191e7176f54",
+        "name": "Note \u2014 Overview & Setup",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          -64,
+          400
+        ],
+        "parameters": {
+          "color": 4,
+          "width": 780,
+          "height": 340,
+          "content": "## Fitness Studio Booking Bot\n\n**Setup**\n1. In *Bot Config* set `studio_name` and `admin_ids` (comma-separated Telegram numeric IDs; blank disables /addclass).\n2. Add a Telegram credential to the trigger and every *Send* node.\n3. Point each *Data table* node at your `studio_classes` / `studio_bookings` tables.\n\n**Behaviour:** parses the message, then routes by command (/classes, /book, /cancel, /mybookings, /addclass, help).\n\n**Limitations (v1.0.0):** capacity is enforced across members; same-member duplicate booking and pre-class reminders are planned for v1.1."
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "306ed706-72b8-45c7-93c3-03f1aad552eb",
+        "name": "Note \u2014 List classes",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          864,
+          -112
+        ],
+        "parameters": {
+          "color": 5,
+          "width": 640,
+          "height": 240,
+          "content": "### /classes\nReads active classes and shows each with spots left (capacity \u2212 booked_count)."
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "e681d4bc-1731-4a89-af45-cc342b8ef880",
+        "name": "Note \u2014 Book",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          864,
+          80
+        ],
+        "parameters": {
+          "color": 3,
+          "width": 1420,
+          "height": 300,
+          "content": "### /book CODE\nChecks the class exists and has space, inserts a booking, and increments `booked_count`. A full class is refused \u2014 no overbooking."
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "e63ffb35-8d8e-4732-b108-4e2b81616c61",
+        "name": "Note \u2014 Cancel",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          864,
+          416
+        ],
+        "parameters": {
+          "color": 6,
+          "width": 1640,
+          "height": 300,
+          "content": "### /cancel CODE\nMarks the member's active booking as cancelled and decrements `booked_count`, freeing the spot."
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "0cd0d8bb-ee2c-4fe6-aca1-4c0a54805f18",
+        "name": "Note \u2014 Admin & Help",
+        "type": "n8n-nodes-base.stickyNote",
+        "position": [
+          864,
+          896
+        ],
+        "parameters": {
+          "color": 7,
+          "width": 920,
+          "height": 520,
+          "content": "### /addclass (admins only) \u00b7 /mybookings \u00b7 Help\n*Is Admin?* checks the sender against `admin_ids` before allowing /addclass. Unknown commands fall through to the Help message."
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "e80fe34a-c6a4-43d9-8bce-41a5126efbbe",
+        "name": "Daily Reminder Trigger",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "position": [
+          0,
+          1728
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtHour": 8
+              }
+            ]
+          }
+        },
+        "typeVersion": 1.4,
+        "disabled": true
+      },
+      {
+        "id": "6bc00779-ee98-4850-bf24-a6f4c382ea93",
+        "name": "Get Booked Bookings",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          240,
+          1728
+        ],
+        "parameters": {
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "status",
+                "keyValue": "booked"
+              }
+            ]
+          },
+          "operation": "get",
+          "returnAll": true,
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "KLDvm4aKyMg91i12",
+            "cachedResultName": "studio_bookings_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "2e3041e2-4d9f-46d3-9868-d12a7ab12fb4",
+        "name": "Only Real Bookings",
+        "type": "n8n-nodes-base.filter",
+        "position": [
+          480,
+          1728
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                },
+                "leftValue": "={{ $json.code }}"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.4
+      },
+      {
+        "id": "1a9ee0b2-5526-4f76-bbe1-0312afa32a0f",
+        "name": "Get Class For Reminder",
+        "type": "n8n-nodes-base.dataTable",
+        "position": [
+          720,
+          1728
+        ],
+        "parameters": {
+          "limit": 1,
+          "filters": {
+            "conditions": [
+              {
+                "keyName": "code",
+                "keyValue": "={{ $json.code }}"
+              }
+            ]
+          },
+          "operation": "get",
+          "dataTableId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "UHYp0dARdgRIqD2z",
+            "cachedResultName": "studio_classes_A"
+          }
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "cf2053ae-2ff7-49ac-83bf-8b061f11191b",
+        "name": "Is Class Today?",
+        "type": "n8n-nodes-base.if",
+        "position": [
+          960,
+          1728
+        ],
+        "parameters": {
+          "options": {},
+          "conditions": {
+            "options": {
+              "version": 1,
+              "leftValue": "",
+              "caseSensitive": true,
+              "typeValidation": "loose"
+            },
+            "combinator": "and",
+            "conditions": [
+              {
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                },
+                "leftValue": "={{ $json.active }}"
+              },
+              {
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                },
+                "leftValue": "={{ $json.day }}",
+                "rightValue": "={{ $now.toFormat('cccc') }}"
+              }
+            ]
+          }
+        },
+        "typeVersion": 2.2
+      },
+      {
+        "id": "681ca652-b22f-452e-a586-4de86156df98",
+        "name": "Build Reminder",
+        "type": "n8n-nodes-base.set",
+        "position": [
+          1200,
+          1648
+        ],
+        "parameters": {
+          "options": {},
+          "assignments": {
+            "assignments": [
+              {
+                "id": "rm1",
+                "name": "chat_id",
+                "type": "string",
+                "value": "={{ $('Get Booked Bookings').item.json.user_id }}"
+              },
+              {
+                "id": "rm2",
+                "name": "text",
+                "type": "string",
+                "value": "=\u23f0 Reminder: *{{ $json.title }}* today at {{ $json.start_time }} in {{ $json.room }}. See you there!"
+              }
+            ]
+          }
+        },
+        "typeVersion": 3.4
+      },
+      {
+        "id": "cd6183c1-0e42-4b84-8b5c-212eaf566833",
+        "name": "Send Reminder",
+        "type": "n8n-nodes-base.telegram",
+        "onError": "continueRegularOutput",
+        "position": [
+          1440,
+          1648
+        ],
+        "webhookId": "2f97fde7-264d-4e25-a082-47ef0ac8d6d1",
+        "parameters": {
+          "text": "={{ $json.text }}",
+          "chatId": "={{ $json.chat_id }}",
+          "additionalFields": {
+            "parse_mode": "Markdown",
+            "appendAttribution": false
+          }
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "2lZi6eQIxV5WF5xi",
+            "name": "Demo"
+          }
+        },
+        "typeVersion": 1.2
+      }
+    ],
+    "connections": {
+      "Help Text": {
+        "main": [
+          [
+            {
+              "node": "Send Help",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Is Admin?": {
+        "main": [
+          [
+            {
+              "node": "Parse Add Class",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Not Authorized",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Add Valid?": {
+        "main": [
+          [
+            {
+              "node": "Insert Class",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Add Usage",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Bot Config": {
+        "main": [
+          [
+            {
+              "node": "Parse Command",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Cancel OK?": {
+        "main": [
+          [
+            {
+              "node": "Mark Booking Cancelled",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send No Booking",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Booking OK?": {
+        "main": [
+          [
+            {
+              "node": "Insert Booking",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Send Booking Problem",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Classes": {
+        "main": [
+          [
+            {
+              "node": "Format Classes",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Insert Class": {
+        "main": [
+          [
+            {
+              "node": "Send Class Added",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Decide Cancel": {
+        "main": [
+          [
+            {
+              "node": "Cancel OK?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse Command": {
+        "main": [
+          [
+            {
+              "node": "Route Command",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Route Command": {
+        "main": [
+          [
+            {
+              "node": "Get Classes",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get Class To Book",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get My Booking",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Get My Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Is Admin?",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Help Text",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Build Reminder": {
+        "main": [
+          [
+            {
+              "node": "Send Reminder",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Decide Booking": {
+        "main": [
+          [
+            {
+              "node": "Booking OK?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Format Classes": {
+        "main": [
+          [
+            {
+              "node": "Send Classes",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get My Booking": {
+        "main": [
+          [
+            {
+              "node": "Decide Cancel",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Insert Booking": {
+        "main": [
+          [
+            {
+              "node": "Increment Class Count",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get My Bookings": {
+        "main": [
+          [
+            {
+              "node": "Format My Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Is Class Today?": {
+        "main": [
+          [
+            {
+              "node": "Build Reminder",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse Add Class": {
+        "main": [
+          [
+            {
+              "node": "Add Valid?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Class To Book": {
+        "main": [
+          [
+            {
+              "node": "Decide Booking",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Format My Bookings": {
+        "main": [
+          [
+            {
+              "node": "Send My Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Only Real Bookings": {
+        "main": [
+          [
+            {
+              "node": "Get Class For Reminder",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Booked Bookings": {
+        "main": [
+          [
+            {
+              "node": "Only Real Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "On Telegram Message": {
+        "main": [
+          [
+            {
+              "node": "Bot Config",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Decrement Class Count": {
+        "main": [
+          [
+            {
+              "node": "Send Cancel Confirmed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Increment Class Count": {
+        "main": [
+          [
+            {
+              "node": "Send Booking Confirmed",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Daily Reminder Trigger": {
+        "main": [
+          [
+            {
+              "node": "Get Booked Bookings",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Class For Reminder": {
+        "main": [
+          [
+            {
+              "node": "Is Class Today?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get Class To Decrement": {
+        "main": [
+          [
+            {
+              "node": "Decrement Class Count",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Mark Booking Cancelled": {
+        "main": [
+          [
+            {
+              "node": "Get Class To Decrement",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "id": "r5hsP6LOeqYmyEDd",
+    "settings": {
+      "executionOrder": "v1"
+    }
+  }
+}

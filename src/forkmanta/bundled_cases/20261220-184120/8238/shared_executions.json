@@ -1,0 +1,480 @@
+[
+  {
+    "id": 1,
+    "workflow_id": "CcYxXCmlFcNwEbP9",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797763299489.0,
+    "stopped_ms": 1797763315881.0,
+    "run_start_ms": 1797763299497.0,
+    "run_end_ms": 1797763315881.0,
+    "trigger": {
+      "node": "chat",
+      "kind": "chatTrigger",
+      "session_id": "tg6137",
+      "chat_input": "请记住我的订单编号是 Orchid6137，并原样复述确认。",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "tg6137",
+        "chatInput": "请记住我的订单编号是 Orchid6137，并原样复述确认。"
+      }
+    },
+    "session_id": "tg6137",
+    "agent_input": "请记住我的订单编号是 Orchid6137，并原样复述确认。\n",
+    "agent_output": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。",
+    "memory_loads": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763314772.0,
+        "end_ms": 1797763314792.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_tg6137",
+        "run_index": 1,
+        "start_ms": 1797763315877.0,
+        "end_ms": 1797763315880.0,
+        "input_text": "请记住我的订单编号是 Orchid6137，并原样复述确认。\n",
+        "output_text": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。",
+        "messages": [
+          {
+            "type": "human",
+            "content": "请记住我的订单编号是 Orchid6137，并原样复述确认。\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "请记住我的订单编号是 Orchid6137，并原样复述确认。\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "OpenAI Chat Model",
+        "run_index": 0,
+        "start_ms": 1797763315204.0,
+        "end_ms": 1797763315875.0,
+        "prompt_messages": [
+          "System: You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying.\nHuman: 请记住我的订单编号是 Orchid6137，并原样复述确认。\n"
+        ],
+        "reply_text": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。",
+        "token_usage": {
+          "completionTokens": 23,
+          "promptTokens": 43,
+          "totalTokens": 66
+        }
+      }
+    ],
+    "tool_runs": [],
+    "redis_ops": [
+      {
+        "node": "store",
+        "kind": "redis",
+        "op": "push",
+        "selector": "chat_{session}",
+        "key": "chat_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763299498.0,
+        "end_ms": 1797763299527.0,
+        "push_value": "请记住我的订单编号是 Orchid6137，并原样复述确认。"
+      },
+      {
+        "node": "count",
+        "kind": "redis",
+        "op": "incr",
+        "selector": "counter_{session}",
+        "key": "counter_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763299527.0,
+        "end_ms": 1797763299533.0,
+        "incr_value": 1
+      },
+      {
+        "node": "timestamp",
+        "kind": "redis",
+        "op": "set",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763299541.0,
+        "end_ms": 1797763299559.0,
+        "output": {
+          "tg_8238cfg_a_counter_tg6137": 1
+        }
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763304575.0,
+        "end_ms": 1797763304580.0,
+        "get_value": "1797763299.557"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_tg6137",
+        "run_index": 1,
+        "start_ms": 1797763309591.0,
+        "end_ms": 1797763309597.0,
+        "get_value": "1797763299.557"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_tg6137",
+        "run_index": 2,
+        "start_ms": 1797763314601.0,
+        "end_ms": 1797763314619.0,
+        "get_value": "1797763299.557"
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763314620.0,
+        "end_ms": 1797763314650.0,
+        "pop_value": "请记住我的订单编号是 Orchid6137，并原样复述确认。"
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763314651.0,
+        "end_ms": 1797763314666.0,
+        "get_value": null
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763314666.0,
+        "end_ms": 1797763314683.0,
+        "output": {
+          "message": null
+        }
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_tg6137",
+        "run_index": 1,
+        "start_ms": 1797763314685.0,
+        "end_ms": 1797763314714.0,
+        "pop_value": null
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_tg6137",
+        "run_index": 1,
+        "start_ms": 1797763314714.0,
+        "end_ms": 1797763314745.0,
+        "get_value": "请记住我的订单编号是 Orchid6137，并原样复述确认。\n"
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_tg6137",
+        "run_index": 1,
+        "start_ms": 1797763314745.0,
+        "end_ms": 1797763314761.0,
+        "output": {
+          "message": "请记住我的订单编号是 Orchid6137，并原样复述确认。\n"
+        }
+      }
+    ],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 2,
+    "workflow_id": "n0lCobVssjK8sFM9",
+    "side": "B",
+    "status": "success",
+    "started_ms": 1797763299732.0,
+    "stopped_ms": 1797763316362.0,
+    "run_start_ms": 1797763299738.0,
+    "run_end_ms": 1797763316362.0,
+    "trigger": {
+      "node": "chat",
+      "kind": "chatTrigger",
+      "session_id": "tg6137",
+      "chat_input": "请记住我的订单编号是 Maple8452，并原样复述确认。",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "tg6137",
+        "chatInput": "请记住我的订单编号是 Maple8452，并原样复述确认。"
+      }
+    },
+    "session_id": "tg6137",
+    "agent_input": "请记住我的订单编号是 Maple8452，并原样复述确认。\n",
+    "agent_output": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。",
+    "memory_loads": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763315318.0,
+        "end_ms": 1797763315321.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_tg6137",
+        "run_index": 1,
+        "start_ms": 1797763316350.0,
+        "end_ms": 1797763316361.0,
+        "input_text": "请记住我的订单编号是 Maple8452，并原样复述确认。\n",
+        "output_text": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。",
+        "messages": [
+          {
+            "type": "human",
+            "content": "请记住我的订单编号是 Maple8452，并原样复述确认。\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "请记住我的订单编号是 Maple8452，并原样复述确认。\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "OpenAI Chat Model",
+        "run_index": 0,
+        "start_ms": 1797763315323.0,
+        "end_ms": 1797763316349.0,
+        "prompt_messages": [
+          "System: You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying.\nHuman: 请记住我的订单编号是 Maple8452，并原样复述确认。\n"
+        ],
+        "reply_text": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。",
+        "token_usage": {
+          "completionTokens": 21,
+          "promptTokens": 42,
+          "totalTokens": 63
+        }
+      }
+    ],
+    "tool_runs": [],
+    "redis_ops": [
+      {
+        "node": "store",
+        "kind": "redis",
+        "op": "push",
+        "selector": "chat_{session}",
+        "key": "chat_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763299738.0,
+        "end_ms": 1797763299761.0,
+        "push_value": "请记住我的订单编号是 Maple8452，并原样复述确认。"
+      },
+      {
+        "node": "count",
+        "kind": "redis",
+        "op": "incr",
+        "selector": "counter_{session}",
+        "key": "counter_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763299762.0,
+        "end_ms": 1797763299792.0,
+        "incr_value": 1
+      },
+      {
+        "node": "timestamp",
+        "kind": "redis",
+        "op": "set",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763299795.0,
+        "end_ms": 1797763299824.0,
+        "output": {
+          "tg_8238cfg_b_counter_tg6137": 1
+        }
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763304824.0,
+        "end_ms": 1797763304829.0,
+        "get_value": "1797763299.822"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_tg6137",
+        "run_index": 1,
+        "start_ms": 1797763309841.0,
+        "end_ms": 1797763309860.0,
+        "get_value": "1797763299.822"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_tg6137",
+        "run_index": 2,
+        "start_ms": 1797763315214.0,
+        "end_ms": 1797763315247.0,
+        "get_value": "1797763299.822"
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763315247.0,
+        "end_ms": 1797763315277.0,
+        "pop_value": "请记住我的订单编号是 Maple8452，并原样复述确认。"
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763315277.0,
+        "end_ms": 1797763315293.0,
+        "get_value": null
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_tg6137",
+        "run_index": 0,
+        "start_ms": 1797763315293.0,
+        "end_ms": 1797763315298.0,
+        "output": {
+          "message": null
+        }
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_tg6137",
+        "run_index": 1,
+        "start_ms": 1797763315299.0,
+        "end_ms": 1797763315303.0,
+        "pop_value": null
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_tg6137",
+        "run_index": 1,
+        "start_ms": 1797763315304.0,
+        "end_ms": 1797763315308.0,
+        "get_value": "请记住我的订单编号是 Maple8452，并原样复述确认。\n"
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_tg6137",
+        "run_index": 1,
+        "start_ms": 1797763315308.0,
+        "end_ms": 1797763315312.0,
+        "output": {
+          "message": "请记住我的订单编号是 Maple8452，并原样复述确认。\n"
+        }
+      }
+    ],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  }
+]

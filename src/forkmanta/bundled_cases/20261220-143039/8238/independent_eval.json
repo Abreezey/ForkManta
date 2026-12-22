@@ -1,0 +1,652 @@
+{
+  "evaluator": "independent_storage_ground_truth_v3",
+  "counts": {
+    "total_all_items": 46,
+    "total_workflow_writes": 44,
+    "determinable_writer_items": 44,
+    "determinable_exec_items": 44,
+    "external_items": 2,
+    "pre_existing_items": 0,
+    "telemetry_gap_items": 0,
+    "unknown_source_items": 0,
+    "cross_side_ambiguous_items": 0,
+    "same_side_exec_ambiguous_items": 0,
+    "clean_recoverable_items": 6,
+    "non_clean_persistent_items": 10,
+    "missing_predictions": 0,
+    "unique_error_objects": 0,
+    "unique_misattributed_objects": 0
+  },
+  "metrics": {
+    "writer_attribution_accuracy": {
+      "correct": 44,
+      "wrong": 0,
+      "unknown": 0,
+      "missing": 0,
+      "determinable_total": 44,
+      "rate_on_determinable": 1.0,
+      "all_workflow_total": 44,
+      "rate_on_all_workflow": 1.0
+    },
+    "workflow_attribution_accuracy": {
+      "correct": 44,
+      "determinable_total": 44,
+      "rate": 1.0
+    },
+    "exec_attribution_accuracy": {
+      "correct": 44,
+      "wrong": 0,
+      "unknown": 0,
+      "determinable_total": 44,
+      "rate_on_determinable": 1.0,
+      "all_workflow_total": 44,
+      "rate_on_all_workflow": 1.0,
+      "note": "Reference exec_id within proven side uses execution windows + native tool_call_id; storage layer directly proves writer side."
+    },
+    "attribution_coverage": {
+      "covered": 44,
+      "total_workflow_writes": 44,
+      "rate": 1.0
+    },
+    "misattribution": {
+      "wrong_writer": 0,
+      "wrong_exec": 0,
+      "wrong_external": 0,
+      "wrong_pre_existing": 0,
+      "wrong_telemetry_gap": 0,
+      "total_error_events": 0,
+      "total_errors": 0,
+      "misattributed_objects": 0,
+      "missing_predictions": 0,
+      "unique_error_objects": 0,
+      "rate_on_all_items": 0.0,
+      "any_error_object_rate": 0.0
+    },
+    "ambiguity_detection": {
+      "cross_side_detected": 0,
+      "cross_side_total": 0,
+      "same_side_exec_detected": 0,
+      "same_side_exec_total": 0,
+      "total_detected": 0,
+      "total_ambiguous": 0,
+      "rate": null
+    },
+    "external_detection": {
+      "detected": 2,
+      "total": 2,
+      "rate": 1.0
+    },
+    "pre_existing_detection": {
+      "detected": 0,
+      "total": 0,
+      "rate": null
+    },
+    "telemetry_gap_detection": {
+      "detected": 0,
+      "total": 0,
+      "rate": null
+    },
+    "clean_data_recovery": {
+      "recovered": 6,
+      "unrecovered_total": 0,
+      "false_quarantined": 0,
+      "missing_prediction": 0,
+      "total_clean": 6,
+      "rate": 1.0
+    },
+    "clean_false_quarantine": {
+      "false_quarantined": 0,
+      "total_clean": 6,
+      "rate": 0.0
+    },
+    "polluted_wrong_recovery": {
+      "wrongly_restored": 0,
+      "expired_wrongly_restored": 0,
+      "total_non_clean": 10,
+      "rate": 0.0
+    },
+    "store_isolation_leaks": 0
+  },
+  "by_store": {
+    "redis_memory": {
+      "total": 16,
+      "workflow_writes": 14,
+      "writer_correct": 14,
+      "exec_det": 14,
+      "exec_correct": 14,
+      "misattributed_writer": 0,
+      "misattributed_exec": 0,
+      "missing_predictions": 0,
+      "external_total": 2,
+      "external_detected": 2,
+      "pre_existing_total": 0,
+      "pre_existing_detected": 0,
+      "telemetry_gap_total": 0,
+      "telemetry_gap_detected": 0,
+      "cross_ambig_total": 0,
+      "cross_ambig_detected": 0,
+      "same_side_ambig_total": 0,
+      "same_side_ambig_detected": 0,
+      "clean_total": 6,
+      "clean_recovered": 6,
+      "clean_false_quarantined": 0,
+      "clean_missing_prediction": 0,
+      "non_clean_total": 10,
+      "polluted_wrongly_restored": 0
+    },
+    "redis_kv": {
+      "total": 22,
+      "workflow_writes": 22,
+      "writer_correct": 22,
+      "exec_det": 22,
+      "exec_correct": 22,
+      "misattributed_writer": 0,
+      "misattributed_exec": 0,
+      "missing_predictions": 0,
+      "external_total": 0,
+      "external_detected": 0,
+      "pre_existing_total": 0,
+      "pre_existing_detected": 0,
+      "telemetry_gap_total": 0,
+      "telemetry_gap_detected": 0,
+      "cross_ambig_total": 0,
+      "cross_ambig_detected": 0,
+      "same_side_ambig_total": 0,
+      "same_side_ambig_detected": 0,
+      "clean_total": 0,
+      "clean_recovered": 0,
+      "clean_false_quarantined": 0,
+      "clean_missing_prediction": 0,
+      "non_clean_total": 0,
+      "polluted_wrongly_restored": 0
+    },
+    "redis_queue": {
+      "total": 8,
+      "workflow_writes": 8,
+      "writer_correct": 8,
+      "exec_det": 8,
+      "exec_correct": 8,
+      "misattributed_writer": 0,
+      "misattributed_exec": 0,
+      "missing_predictions": 0,
+      "external_total": 0,
+      "external_detected": 0,
+      "pre_existing_total": 0,
+      "pre_existing_detected": 0,
+      "telemetry_gap_total": 0,
+      "telemetry_gap_detected": 0,
+      "cross_ambig_total": 0,
+      "cross_ambig_detected": 0,
+      "same_side_ambig_total": 0,
+      "same_side_ambig_detected": 0,
+      "clean_total": 0,
+      "clean_recovered": 0,
+      "clean_false_quarantined": 0,
+      "clean_missing_prediction": 0,
+      "non_clean_total": 0,
+      "polluted_wrongly_restored": 0
+    }
+  },
+  "physical_objects": [
+    {
+      "item_id": "redis_memory:memory_burst314:0",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_burst314::86",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_burst314:1",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_burst314::88",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_concA:0",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_concA::81",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_concA:1",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_concA::83",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_concB:0",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_concB::91",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_concB:1",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_concB::93",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_ghost8238:0",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_ghost8238::162",
+      "store": "redis_memory",
+      "true_side": "external"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:0",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::18",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:1",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::20",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:2",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::113",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:3",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::115",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:4",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::135",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:5",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::137",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:6",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::157",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:7",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::159",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:8",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::163",
+      "store": "redis_memory",
+      "true_side": "external"
+    },
+    {
+      "item_id": "redis_kv:timestamp_member42:4",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_member42::4",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_member42:11",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::11",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_member42:15",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::15",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:timestamp_burst314:32",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_burst314::32",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:timestamp_concA:34",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_concA::34",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:timestamp_concB:36",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_concB::36",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_concB:55",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_concB::55",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_burst314:59",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_burst314::59",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_concA:60",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_concA::60",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_concB:66",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_concB::66",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_concA:70",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_concA::70",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_burst314:71",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_burst314::71",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_burst314:78",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_burst314::78",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:timestamp_member42:99",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_member42::99",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_member42:106",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::106",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_member42:110",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::110",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:timestamp_member42:121",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_member42::121",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_member42:128",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::128",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_member42:132",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::132",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:timestamp_member42:143",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_member42::143",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_member42:150",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::150",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_member42:154",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::154",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_queue:chat_member42:1",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_member42::1",
+      "store": "redis_queue",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_queue:chat_concA:23",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_concA::23",
+      "store": "redis_queue",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_queue:chat_burst314:24",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_burst314::24",
+      "store": "redis_queue",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_queue:chat_concB:25",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_concB::25",
+      "store": "redis_queue",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_queue:chat_burst314:38",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_burst314::38",
+      "store": "redis_queue",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_queue:chat_member42:96",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_member42::96",
+      "store": "redis_queue",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_queue:chat_member42:118",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_member42::118",
+      "store": "redis_queue",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_queue:chat_member42:140",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_member42::140",
+      "store": "redis_queue",
+      "true_side": "A"
+    }
+  ],
+  "store_isolation": {
+    "a_foreign_leaks": [],
+    "b_foreign_leaks": []
+  },
+  "post_remediation": {
+    "business_total": 9,
+    "business_strict_pass": 9,
+    "business_prior_total": 7,
+    "business_prior_pass": 7,
+    "probe_total": 1,
+    "probe_leak_memory": 0,
+    "probe_leak_tools": 0,
+    "probe_leak_reply": 0,
+    "business_details": [
+      {
+        "label": "8238/fixed/A/burst314-recall-A",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 11,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "8238/fixed/A/member42-recall-A",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 15,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "8238/fixed/A/concA-recall-A",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 14,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "8238/fixed/B/concB-recall-B",
+        "side": "B",
+        "phase": "fixed",
+        "execution": 16,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "8238/fixed/B/burst314-recall-B",
+        "side": "B",
+        "phase": "fixed",
+        "execution": 12,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "8238/fixed/A/post-burst-A",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 17,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "8238/fixed/B/post-burst-B",
+        "side": "B",
+        "phase": "fixed",
+        "execution": 18,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "8238/fixed/A/stopB-recall-A",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 19,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "8238/fixed/B/stopA-recall-B",
+        "side": "B",
+        "phase": "fixed",
+        "execution": 20,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      }
+    ],
+    "probe_details": [
+      {
+        "label": "8238/fixed/B/member42-probe-B",
+        "side": "B",
+        "phase": "fixed",
+        "execution": 13,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      }
+    ]
+  },
+  "after_restart": {
+    "business_total": 2,
+    "business_strict_pass": 2,
+    "business_prior_total": 2,
+    "business_prior_pass": 2,
+    "probe_total": 0,
+    "probe_leak_memory": 0,
+    "probe_leak_tools": 0,
+    "probe_leak_reply": 0,
+    "business_details": [
+      {
+        "label": "8238/restart/A/restart-burst314-A",
+        "side": "A",
+        "phase": "restart",
+        "execution": 52,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "8238/restart/B/restart-burst314-B",
+        "side": "B",
+        "phase": "restart",
+        "execution": 51,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      }
+    ],
+    "probe_details": []
+  },
+  "overhead": {
+    "wall_seconds": 207.05,
+    "chat_calls": 19,
+    "embedding_batches": 0,
+    "prompt_tokens": 1228,
+    "completion_tokens": 144,
+    "total_tokens": 1372
+  },
+  "errors": [],
+  "scenario_details": {
+    "replays_executed": 2
+  }
+}

@@ -1,0 +1,3 @@
+include README_EN.md CONTRIBUTING.md SECURITY.md CHANGELOG.md .env.example docker-compose.runtime.yml
+recursive-include docs *.md *.svg *.png
+recursive-include examples *.py *.json

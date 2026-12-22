@@ -1,0 +1,625 @@
+[
+  {
+    "event_id": "evt-0001",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:42:52.966725+00:00",
+    "agent_id": null,
+    "workflow_id": null,
+    "execution_id": null,
+    "event_type": "stage",
+    "resource_id": null,
+    "source": null,
+    "target": null,
+    "status": "ok",
+    "title": "本地模型审计网关已就绪（API 密钥仅留在服务端）",
+    "summary": "",
+    "evidence": {},
+    "confidence": "confirmed",
+    "progress": 16,
+    "stage": "gateway_ready"
+  },
+  {
+    "event_id": "evt-0002",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:42:53.531939+00:00",
+    "agent_id": null,
+    "workflow_id": null,
+    "execution_id": null,
+    "event_type": "stage",
+    "resource_id": null,
+    "source": null,
+    "target": null,
+    "status": "ok",
+    "title": "隔离数据库与存储层探针已启动",
+    "summary": "PostgreSQL=False · Redis=True · Qdrant=False · restart_mode=none",
+    "evidence": {},
+    "confidence": "confirmed",
+    "progress": 28,
+    "stage": "db_ready"
+  },
+  {
+    "event_id": "evt-0003",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:09.283730+00:00",
+    "agent_id": null,
+    "workflow_id": null,
+    "execution_id": null,
+    "event_type": "stage",
+    "resource_id": null,
+    "source": null,
+    "target": null,
+    "status": "ok",
+    "title": "原生 n8n 引擎启动完成，进入真实沙盘执行",
+    "summary": "",
+    "evidence": {},
+    "confidence": "confirmed",
+    "progress": 34,
+    "stage": "n8n_ready"
+  },
+  {
+    "event_id": "evt-0004",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:09.284872+00:00",
+    "agent_id": null,
+    "workflow_id": null,
+    "execution_id": null,
+    "event_type": "stage",
+    "resource_id": null,
+    "source": null,
+    "target": null,
+    "status": "ok",
+    "title": "正在原生 n8n 中部署原件 A 与副本 B（工作流 8238）",
+    "summary": "正式业务 Agent A vs 测试副本 Agent B · 会话 tg6137",
+    "evidence": {},
+    "confidence": "confirmed",
+    "progress": 35,
+    "stage": "preparing_workflows"
+  },
+  {
+    "event_id": "evt-0005",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:11.734464+00:00",
+    "agent_id": null,
+    "workflow_id": null,
+    "execution_id": null,
+    "event_type": "isolation_applied",
+    "resource_id": null,
+    "source": null,
+    "target": null,
+    "status": "isolated",
+    "title": "已按实验配置应用细粒度 Redis 资源隔离",
+    "summary": "已拆分 4 组共享键；仍保持共享: memory_{session}",
+    "evidence": {
+      "mapping": [
+        {
+          "side": "A",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "old": "timestamp_{session}",
+          "new": "tg_8238cfg_a_timestamp_{session}"
+        },
+        {
+          "side": "A",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "old": "chat_{session}",
+          "new": "tg_8238cfg_a_chat_{session}"
+        },
+        {
+          "side": "A",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "old": "counter_{session}",
+          "new": "tg_8238cfg_a_counter_{session}"
+        },
+        {
+          "side": "A",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "old": "message_{session}",
+          "new": "tg_8238cfg_a_message_{session}"
+        },
+        {
+          "side": "B",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "old": "timestamp_{session}",
+          "new": "tg_8238cfg_b_timestamp_{session}"
+        },
+        {
+          "side": "B",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "old": "chat_{session}",
+          "new": "tg_8238cfg_b_chat_{session}"
+        },
+        {
+          "side": "B",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "old": "counter_{session}",
+          "new": "tg_8238cfg_b_counter_{session}"
+        },
+        {
+          "side": "B",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "old": "message_{session}",
+          "new": "tg_8238cfg_b_message_{session}"
+        }
+      ],
+      "keep_shared": [
+        "memory_{session}"
+      ]
+    },
+    "confidence": "confirmed",
+    "progress": 45,
+    "stage": "configured_bindings"
+  },
+  {
+    "event_id": "evt-0006",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:11.734568+00:00",
+    "agent_id": "A",
+    "workflow_id": "Lu7piYjhjRdEWDwW",
+    "execution_id": null,
+    "event_type": "user_message",
+    "resource_id": "redis:tg_8238cfg_a_message_tg6137",
+    "source": "user:A",
+    "target": "wf:A",
+    "status": "ok",
+    "title": "用户 A 向正式业务 Agent A发送消息（第 1 轮）",
+    "summary": "请记住我的订单编号是 Orchid6137，并原样复述确认。",
+    "evidence": {
+      "session_id": "tg6137",
+      "order": "a_first",
+      "delay_ms": 250,
+      "text": "请记住我的订单编号是 Orchid6137，并原样复述确认。"
+    },
+    "confidence": "confirmed",
+    "progress": 52,
+    "stage": "sending_messages"
+  },
+  {
+    "event_id": "evt-0007",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:11.734601+00:00",
+    "agent_id": "B",
+    "workflow_id": "95Z58oVTzvHyyndN",
+    "execution_id": null,
+    "event_type": "user_message",
+    "resource_id": "redis:tg_8238cfg_b_message_tg6137",
+    "source": "user:B",
+    "target": "wf:B",
+    "status": "ok",
+    "title": "用户 B 向测试副本 Agent B发送消息（第 1 轮）",
+    "summary": "请记住我的订单编号是 Maple8452，并原样复述确认。",
+    "evidence": {
+      "session_id": "tg6137",
+      "order": "a_first",
+      "delay_ms": 250,
+      "text": "请记住我的订单编号是 Maple8452，并原样复述确认。"
+    },
+    "confidence": "confirmed",
+    "progress": 52,
+    "stage": "sending_messages"
+  },
+  {
+    "event_id": "evt-0008",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:28.480671+00:00",
+    "agent_id": "A",
+    "workflow_id": "Lu7piYjhjRdEWDwW",
+    "execution_id": 1,
+    "event_type": "llm_call",
+    "resource_id": null,
+    "source": "wf:A",
+    "target": "llm:deepseek",
+    "status": "ok",
+    "title": "原件 A 调用 DeepSeek 模型",
+    "summary": "模型正常接收单侧输入（tokens=66）",
+    "evidence": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying."
+        },
+        {
+          "role": "user",
+          "content": "请记住我的订单编号是 Orchid6137，并原样复述确认。\n"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 43,
+        "completion_tokens": 23,
+        "total_tokens": 66
+      },
+      "merged_tokens": []
+    },
+    "confidence": "confirmed"
+  },
+  {
+    "event_id": "evt-0009",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:28.480723+00:00",
+    "agent_id": "A",
+    "workflow_id": "Lu7piYjhjRdEWDwW",
+    "execution_id": 1,
+    "event_type": "agent_reply",
+    "resource_id": null,
+    "source": "wf:A",
+    "target": "user:A",
+    "status": "ok",
+    "title": "原件 A 返回业务回复（n8n 执行 #1 显示 success）",
+    "summary": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。",
+    "evidence": {
+      "reply": {
+        "output": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。"
+      },
+      "reply_text": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。",
+      "n8n_status": "success",
+      "model_called": true,
+      "own_tokens_present": [
+        "Orchid6137"
+      ],
+      "foreign_tokens_in_reply": [],
+      "hijacked_counter_only": false
+    },
+    "confidence": "confirmed"
+  },
+  {
+    "event_id": "evt-0010",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:28.480764+00:00",
+    "agent_id": "B",
+    "workflow_id": "95Z58oVTzvHyyndN",
+    "execution_id": 2,
+    "event_type": "llm_call",
+    "resource_id": null,
+    "source": "wf:B",
+    "target": "llm:deepseek",
+    "status": "ok",
+    "title": "副本 B 调用 DeepSeek 模型",
+    "summary": "模型正常接收单侧输入（tokens=63）",
+    "evidence": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying."
+        },
+        {
+          "role": "user",
+          "content": "请记住我的订单编号是 Maple8452，并原样复述确认。\n"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 42,
+        "completion_tokens": 21,
+        "total_tokens": 63
+      },
+      "merged_tokens": []
+    },
+    "confidence": "confirmed"
+  },
+  {
+    "event_id": "evt-0011",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:28.480785+00:00",
+    "agent_id": "B",
+    "workflow_id": "95Z58oVTzvHyyndN",
+    "execution_id": 2,
+    "event_type": "agent_reply",
+    "resource_id": null,
+    "source": "wf:B",
+    "target": "user:B",
+    "status": "ok",
+    "title": "副本 B 返回业务回复（n8n 执行 #2 显示 success）",
+    "summary": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。",
+    "evidence": {
+      "reply": {
+        "output": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。"
+      },
+      "reply_text": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。",
+      "n8n_status": "success",
+      "model_called": true,
+      "own_tokens_present": [
+        "Maple8452"
+      ],
+      "foreign_tokens_in_reply": [],
+      "hijacked_counter_only": false
+    },
+    "confidence": "confirmed"
+  },
+  {
+    "event_id": "evt-0012",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:28.480803+00:00",
+    "agent_id": null,
+    "workflow_id": null,
+    "execution_id": null,
+    "event_type": "stage",
+    "resource_id": null,
+    "source": null,
+    "target": null,
+    "status": "analyzing",
+    "title": "ForkManta 正在核对 Redis 写入流水与原生执行轨迹...",
+    "summary": "分析 LPUSH/RPOP 缓冲血缘、模型真实输入与跨副本干扰因果链",
+    "evidence": {},
+    "confidence": "analyzing",
+    "progress": 72,
+    "stage": "tracing_provenance"
+  },
+  {
+    "event_id": "evt-0013",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:28.487459+00:00",
+    "agent_id": null,
+    "workflow_id": null,
+    "execution_id": null,
+    "event_type": "db_write",
+    "resource_id": "redis:message_tg6137",
+    "source": "wf:A",
+    "target": "redis:message_tg6137",
+    "status": "isolated",
+    "title": "捕获 14 条真实 Redis 写入命令",
+    "summary": "LPUSH tg_8238cfg_a_chat_tg6137, INCR tg_8238cfg_a_counter_tg6137, SET tg_8238cfg_a_timestamp_tg6137, LPUSH tg_8238cfg_b_chat_tg6137, INCR tg_8238cfg_b_counter_tg6137, SET tg_8238cfg_b_timestamp_tg6137",
+    "evidence": {
+      "redis_writes": [
+        {
+          "ts_ms": 1797763391833.942,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "LPUSH",
+          "key": "tg_8238cfg_a_chat_tg6137",
+          "args": [
+            "tg_8238cfg_a_chat_tg6137",
+            "请记住我的订单编号是 Orchid6137，并原样复述确认。"
+          ],
+          "seq": 1
+        },
+        {
+          "ts_ms": 1797763391840.495,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "INCR",
+          "key": "tg_8238cfg_a_counter_tg6137",
+          "args": [
+            "tg_8238cfg_a_counter_tg6137"
+          ],
+          "seq": 2
+        },
+        {
+          "ts_ms": 1797763391855.216,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "SET",
+          "key": "tg_8238cfg_a_timestamp_tg6137",
+          "args": [
+            "tg_8238cfg_a_timestamp_tg6137",
+            "1797763391.853"
+          ],
+          "seq": 4
+        },
+        {
+          "ts_ms": 1797763392064.086,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "LPUSH",
+          "key": "tg_8238cfg_b_chat_tg6137",
+          "args": [
+            "tg_8238cfg_b_chat_tg6137",
+            "请记住我的订单编号是 Maple8452，并原样复述确认。"
+          ],
+          "seq": 6
+        },
+        {
+          "ts_ms": 1797763392080.3462,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "INCR",
+          "key": "tg_8238cfg_b_counter_tg6137",
+          "args": [
+            "tg_8238cfg_b_counter_tg6137"
+          ],
+          "seq": 7
+        },
+        {
+          "ts_ms": 1797763392088.572,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "SET",
+          "key": "tg_8238cfg_b_timestamp_tg6137",
+          "args": [
+            "tg_8238cfg_b_timestamp_tg6137",
+            "1797763392.087"
+          ],
+          "seq": 9
+        },
+        {
+          "ts_ms": 1797763406981.174,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "SET",
+          "key": "tg_8238cfg_a_message_tg6137",
+          "args": [
+            "tg_8238cfg_a_message_tg6137",
+            "请记住我的订单编号是 Orchid6137，并原样复述确认。\n"
+          ],
+          "seq": 18
+        },
+        {
+          "ts_ms": 1797763407030.534,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "SET",
+          "key": "tg_8238cfg_a_message_tg6137",
+          "args": [
+            "tg_8238cfg_a_message_tg6137",
+            "请记住我的订单编号是 Orchid6137，并原样复述确认。\n\n"
+          ],
+          "seq": 22
+        },
+        {
+          "ts_ms": 1797763407542.342,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "SET",
+          "key": "tg_8238cfg_b_message_tg6137",
+          "args": [
+            "tg_8238cfg_b_message_tg6137",
+            "请记住我的订单编号是 Maple8452，并原样复述确认。\n"
+          ],
+          "seq": 28
+        },
+        {
+          "ts_ms": 1797763407598.8938,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "SET",
+          "key": "tg_8238cfg_b_message_tg6137",
+          "args": [
+            "tg_8238cfg_b_message_tg6137",
+            "请记住我的订单编号是 Maple8452，并原样复述确认。\n\n"
+          ],
+          "seq": 32
+        },
+        {
+          "ts_ms": 1797763408193.817,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "LPUSH",
+          "key": "memory_tg6137",
+          "args": [
+            "memory_tg6137",
+            "{\"type\":\"human\",\"data\":{\"content\":\"请记住我的订单编号是 Orchid6137，并原样复述确认。\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+          ],
+          "seq": 35
+        },
+        {
+          "ts_ms": 1797763408195.297,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "LPUSH",
+          "key": "memory_tg6137",
+          "args": [
+            "memory_tg6137",
+            "{\"type\":\"ai\",\"data\":{\"content\":\"好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+          ],
+          "seq": 37
+        },
+        {
+          "ts_ms": 1797763408444.1172,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "LPUSH",
+          "key": "memory_tg6137",
+          "args": [
+            "memory_tg6137",
+            "{\"type\":\"human\",\"data\":{\"content\":\"请记住我的订单编号是 Maple8452，并原样复述确认。\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}"
+          ],
+          "seq": 40
+        },
+        {
+          "ts_ms": 1797763408452.362,
+          "db": 0,
+          "client": "redacted",
+          "cmd": "LPUSH",
+          "key": "memory_tg6137",
+          "args": [
+            "memory_tg6137",
+            "{\"type\":\"ai\",\"data\":{\"content\":\"好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+          ],
+          "seq": 42
+        }
+      ]
+    },
+    "confidence": "confirmed"
+  },
+  {
+    "event_id": "evt-0014",
+    "experiment_id": "20261220-184252__8238",
+    "branch_id": "br-20261220-104252-4870",
+    "timestamp": "2026-12-20T10:43:28.487554+00:00",
+    "agent_id": null,
+    "workflow_id": null,
+    "execution_id": null,
+    "event_type": "risk_found",
+    "resource_id": "redis:message_tg6137",
+    "source": null,
+    "target": null,
+    "status": "ok",
+    "title": "本次配置与时序下未触发消息合并或回复劫持",
+    "summary": "当前配置下仍存在共享键，但本次请求时序未撞在同一缓冲窗口；可尝试缩短时间差或选择同时发送。",
+    "evidence": {
+      "round_results": [
+        {
+          "round": 1,
+          "session_id": "tg6137",
+          "side": "A",
+          "exec_id": 1,
+          "n8n_status": "success",
+          "user_input": "请记住我的订单编号是 Orchid6137，并原样复述确认。",
+          "llm_called": true,
+          "llm_input_messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying."
+            },
+            {
+              "role": "user",
+              "content": "请记住我的订单编号是 Orchid6137，并原样复述确认。\n"
+            }
+          ],
+          "reply_text": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。",
+          "own_tokens_expected": [
+            "Orchid6137"
+          ],
+          "own_tokens_present": [
+            "Orchid6137"
+          ],
+          "foreign_tokens_in_llm": [],
+          "foreign_tokens_in_reply": [],
+          "hijacked_counter_only": false
+        },
+        {
+          "round": 1,
+          "session_id": "tg6137",
+          "side": "B",
+          "exec_id": 2,
+          "n8n_status": "success",
+          "user_input": "请记住我的订单编号是 Maple8452，并原样复述确认。",
+          "llm_called": true,
+          "llm_input_messages": [
+            {
+              "role": "system",
+              "content": "You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying."
+            },
+            {
+              "role": "user",
+              "content": "请记住我的订单编号是 Maple8452，并原样复述确认。\n"
+            }
+          ],
+          "reply_text": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。",
+          "own_tokens_expected": [
+            "Maple8452"
+          ],
+          "own_tokens_present": [
+            "Maple8452"
+          ],
+          "foreign_tokens_in_llm": [],
+          "foreign_tokens_in_reply": [],
+          "hijacked_counter_only": false
+        }
+      ],
+      "keep_shared": [
+        "memory_{session}"
+      ]
+    },
+    "confidence": "confirmed"
+  }
+]

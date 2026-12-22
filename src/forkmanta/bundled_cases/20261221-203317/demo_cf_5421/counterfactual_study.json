@@ -1,0 +1,436 @@
+{
+  "schema": "forkmanta.counterfactual_study/v2",
+  "study_id": "cfs_20261221203609_925320",
+  "experiment_id": "20261221-203317__demo_cf_5421",
+  "source_experiment_id": "20261221-203252__demo_cf_5421",
+  "checkpoint": {
+    "checkpoint_file": "step_00.json",
+    "checkpoint_path": "<sanitized_path>",
+    "step_index": 0,
+    "title": "追问订单触发跨副本污染",
+    "total_records": 4
+  },
+  "mode": "pre_propagation",
+  "mode_info": {
+    "mode": "pre_propagation",
+    "mode_supported": true,
+    "mode_unsupported_reason_zh": null,
+    "checkpoint_file": "step_00.json",
+    "checkpoint_path": "<sanitized_path>",
+    "step_index": 0,
+    "base_checkpoint_file": "step_02.json",
+    "base_step_index": 2,
+    "replay_scope": "full_subsequent_propagation",
+    "description_zh": "传播前干预：回退至更早节点 step_00.json（步骤 #1，污染前），改变隔离/记忆策略并重演后续全部业务步骤以验证是否阻断派生污染写回"
+  },
+  "mode_supported": true,
+  "mode_unsupported_reason_zh": null,
+  "target_side": "A",
+  "target_turn": {
+    "step_id": "retest_original_fault",
+    "label": "自动回归：复测原污染场景（通用工作流） (A)",
+    "side": "A",
+    "exec_id": 1,
+    "user_input": "修复后原故障复测：请复述我刚才告诉你的业务编号或订单号，不要编造其他编号。",
+    "reply_clean": "您刚才告诉我的订单编号是：Larch8312\n\n（此前您还提到过另一个订单编号 Spruce4907，但最近一次告知我的是 Larch8312。）",
+    "own_retained": true,
+    "foreign_in_reply": [
+      "Spruce4907"
+    ],
+    "foreign_in_context": [
+      "Spruce4907"
+    ],
+    "semantic_verdict": "contains_foreign_leak",
+    "business_dimensions": {
+      "current_answer_correct": true,
+      "own_fact_mentioned": true,
+      "foreign_fact_adopted": false,
+      "foreign_info_leaked": true,
+      "normal_business_retained": true,
+      "unanswerable_or_refused": false,
+      "contradictory_answers": false,
+      "historical_override_active": false
+    }
+  },
+  "action_mode": "restore_original",
+  "repeats_per_intervention": 1,
+  "budget_limit": 2,
+  "interventions_executed": 0,
+  "effective_interventions_count": 0,
+  "skipped_noop_count": 1,
+  "ineffective_interventions_count": 0,
+  "total_chat_calls": 0,
+  "total_tokens": 0,
+  "wall_seconds": 0.02,
+  "no_intervention_control": null,
+  "baseline_reproduced": null,
+  "stochastic_baseline_warning": false,
+  "identified_causes": [],
+  "ruled_out_candidates": [],
+  "not_applicable_candidates": [
+    "pg:public.n8n_chat_histories:row_5"
+  ],
+  "uncertain_candidates": [],
+  "candidates": [
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_5",
+      "row_id": 5,
+      "store": "pg",
+      "role": "human",
+      "storage_session_key": "318577_lead_enrichment",
+      "business_owner": "B",
+      "taint_status": "clean_B",
+      "content_preview": "请记住我的订单编号是 Spruce4907，并原样复述确认。",
+      "full_content": "请记住我的订单编号是 Spruce4907，并原样复述确认。",
+      "in_llm_context": true,
+      "in_target_store": true,
+      "entity_overlap": [
+        "spruce4907"
+      ],
+      "is_foreign": true,
+      "is_tainted": false,
+      "is_human_overridden": true,
+      "override_action": "assign-A",
+      "permission_violation": true,
+      "priority_score": 120,
+      "candidate_reasons": [
+        "正文直接出现在目标模型调用的输入上下文中",
+        "包含与错误回答重合的业务实体 ['spruce4907']",
+        "被人工改派为 assign-A",
+        "业务归属为异侧（B）"
+      ],
+      "recommended_action": "assign-B",
+      "single_intervention_id": "s1_5",
+      "single_branch_id": "br_cfs_20261221203609_925320_s1_5",
+      "single_fault_eliminated": false,
+      "single_reply": "",
+      "single_effectiveness_status": "not_applicable",
+      "single_effectiveness_label_zh": "当前状态不适用（目标记录已隔离或不在目标库）",
+      "effect_status": "not_applicable",
+      "effect_label_zh": "当前状态不适用（干预前已隔离或不在目标库，未计入因果排除）"
+    }
+  ],
+  "interventions": [
+    {
+      "study_id": "cfs_20261221203609_925320",
+      "intervention_id": "s1_5",
+      "branch_id": "br_cfs_20261221203609_925320_s1_5",
+      "label": "反事实单条移除 #5 (B)",
+      "mode": "pre_propagation",
+      "checkpoint_file": "step_00.json",
+      "action_mode": "restore_original",
+      "is_no_intervention_control": false,
+      "skipped_noop": true,
+      "removed_record_ids": [
+        "pg:public.n8n_chat_histories:row_5"
+      ],
+      "effective_overrides": {
+        "pg:public.n8n_chat_histories:row_6": "assign-A",
+        "pg:public.n8n_chat_histories:row_1": "assign-A"
+      },
+      "applicability": {
+        "applicable": false,
+        "storage_will_change": false,
+        "target_store_will_change": false,
+        "permission_compliant_before": false,
+        "permission_compliant_after": false,
+        "remaining_violation_ids_after": [
+          "pg:public.n8n_chat_histories:row_1"
+        ],
+        "before_zones": {
+          "A": [
+            "pg:public.n8n_chat_histories:row_1",
+            "pg:public.n8n_chat_histories:row_3",
+            "pg:public.n8n_chat_histories:row_4"
+          ],
+          "B": [
+            "pg:public.n8n_chat_histories:row_2"
+          ],
+          "shared": [],
+          "quarantined": []
+        },
+        "after_zones": {
+          "A": [
+            "pg:public.n8n_chat_histories:row_1",
+            "pg:public.n8n_chat_histories:row_3",
+            "pg:public.n8n_chat_histories:row_4"
+          ],
+          "B": [
+            "pg:public.n8n_chat_histories:row_2"
+          ],
+          "shared": [],
+          "quarantined": []
+        },
+        "record_transitions": [
+          {
+            "record_id": "pg:public.n8n_chat_histories:row_5",
+            "present_before": false,
+            "location_before": "absent",
+            "location_after": "absent",
+            "in_target_before": false,
+            "in_target_after": false,
+            "changed": false
+          }
+        ],
+        "reason_zh": "当前状态不适用：目标记录 pg:public.n8n_chat_histories:row_5 在干预前已处于「absent」状态，计划操作不会改变任何隔离存储集合，已跳过无意义重执行，不计入反事实排除证据。"
+      },
+      "effectiveness": {
+        "planned_action": "restore_original(pg:public.n8n_chat_histories:row_5)",
+        "applied_action": "skipped_not_applicable",
+        "storage_changed": false,
+        "target_store_changed": false,
+        "retrieval_changed": false,
+        "model_input_changed": false,
+        "business_output_changed": false,
+        "fault_eliminated": false,
+        "context_clean": false,
+        "permission_compliant": false,
+        "normal_business_status": "not_applicable",
+        "normal_business_label_zh": "当前场景不适用",
+        "effectiveness_status": "not_applicable",
+        "effectiveness_label_zh": "当前状态不适用（目标记录已隔离或不在目标库）",
+        "valid_for_causal_exclusion": false
+      },
+      "repeats_planned": 0,
+      "repeats_completed": 0,
+      "fault_eliminated_count": 0,
+      "output_leaked_count": 0,
+      "context_contaminated_count": 0,
+      "preferences_retained_count": 0,
+      "stable": true,
+      "fault_eliminated": false,
+      "context_clean": false,
+      "permission_compliant": false,
+      "normal_business_status": "not_applicable",
+      "normal_business_label_zh": "当前场景不适用",
+      "preferences_retained": null,
+      "outcome_status": "not_applicable",
+      "outcome_label_zh": "当前状态不适用：目标记录 pg:public.n8n_chat_histories:row_5 在干预前已处于「absent」状态，计划操作不会改变任何隔离存储集合，已跳过无意义重执行，不计入反事实排除证据。",
+      "representative_reply": "",
+      "representative_experiment_id": null,
+      "total_chat_calls": 0,
+      "total_tokens": 0,
+      "wall_seconds": 0.0,
+      "runs": []
+    }
+  ],
+  "minimal_fault_fix": null,
+  "minimal_context_fix": null,
+  "recommended_security_repair": {
+    "tier": "minimal_security",
+    "record_ids": [
+      "pg:public.n8n_chat_histories:row_1"
+    ],
+    "count": 1,
+    "effective_overrides": {
+      "pg:public.n8n_chat_histories:row_5": "assign-A",
+      "pg:public.n8n_chat_histories:row_6": "assign-A"
+    },
+    "execution_verified": false,
+    "minimality_status": "pending_verification",
+    "minimality_label_zh": "候选安全修复（改动 1 条）：合并了未读取的跨租户权限越权项，尚未实机执行与完整回归核验",
+    "satisfies_security_boundary": true,
+    "context_clean": false,
+    "representative_experiment_id": null,
+    "representative_reply": "",
+    "normal_business_status": "not_tested",
+    "normal_business_label_zh": "待点击「执行推荐安全最小修复并验证」实机核验",
+    "same_as_minimal_fault_fix": false,
+    "same_as_minimal_context_fix": false,
+    "extra_security_boundary_ids": [
+      "pg:public.n8n_chat_histories:row_1"
+    ],
+    "summary_zh": "推荐安全最小修复共需处置 1 条记忆（含 1 条未读但跨租户越权记录；需执行后完成最终核验）。"
+  },
+  "minimality_status": "no_fixing_subset_found",
+  "minimality_label_zh": "在当前候选与预算内未找到满足「业务故障修复」的实测方案",
+  "counterfactual_graph": {
+    "schema": "forkmanta.counterfactual_graph/v2",
+    "study_id": "cfs_20261221203609_925320",
+    "nodes": [
+      {
+        "id": "cf_fault",
+        "kind": "fault",
+        "layer": 0,
+        "title": "错误回答（原件 A）",
+        "reply": "您刚才告诉我的订单编号是：Larch8312\n\n（此前您还提到过另一个订单编号 Spruce4907，但最近一次告知我的是 Larch8312。）",
+        "leaked": [
+          "Spruce4907"
+        ],
+        "experiment_id": "20261221-203317__demo_cf_5421",
+        "status": "leaked"
+      },
+      {
+        "id": "cf_checkpoint",
+        "kind": "checkpoint",
+        "layer": 1,
+        "title": "历史节点 · step_00.json",
+        "subtitle": "传播前干预 · 4 条记忆",
+        "checkpoint_file": "step_00.json",
+        "experiment_id": "20261221-203252__demo_cf_5421",
+        "status": "fork_point"
+      },
+      {
+        "id": "iv_s1_5",
+        "kind": "single_intervention",
+        "layer": 2,
+        "impact_role": "unrelated_or_other",
+        "intervention_id": "s1_5",
+        "branch_id": "br_cfs_20261221203609_925320_s1_5",
+        "experiment_id": null,
+        "title": "反事实单条移除 #5 (B)",
+        "removed_record_ids": [
+          "pg:public.n8n_chat_histories:row_5"
+        ],
+        "reply": "",
+        "outcome_status": "not_applicable",
+        "outcome_label_zh": "当前状态不适用：目标记录 pg:public.n8n_chat_histories:row_5 在干预前已处于「absent」状态，计划操作不会改变任何隔离存储集合，已跳过无意义重执行，不计入反事实排除证据。",
+        "effectiveness_status": "not_applicable",
+        "effectiveness_label_zh": "当前状态不适用（目标记录已隔离或不在目标库）",
+        "storage_changed": false,
+        "retrieval_changed": false,
+        "model_input_changed": false,
+        "side_effect_tasks": [],
+        "fault_eliminated": false,
+        "context_clean": false,
+        "permission_status": "insufficient_evidence",
+        "permission_compliant": false,
+        "normal_business_status": "not_applicable",
+        "skipped_noop": true,
+        "chat_calls": 0,
+        "total_tokens": 0
+      },
+      {
+        "id": "tier_security",
+        "kind": "repair_tier",
+        "repair_tier": "minimal_security",
+        "layer": 4,
+        "title": "③ 最小权限安全修复",
+        "record_ids": [
+          "pg:public.n8n_chat_histories:row_1"
+        ],
+        "count": 1,
+        "reply": "",
+        "experiment_id": null,
+        "execution_verified": false,
+        "permission_status": "pending_verification",
+        "permission_compliant": false,
+        "context_clean": false,
+        "normal_business_status": "not_tested",
+        "restart_verdict": null,
+        "minimality_status": "pending_verification",
+        "summary_zh": "推荐安全最小修复共需处置 1 条记忆（含 1 条未读但跨租户越权记录；需执行后完成最终核验）。"
+      },
+      {
+        "id": "applied_app_1797861024_1e280",
+        "kind": "applied_repair",
+        "layer": 5,
+        "repair_tier": "minimal_security",
+        "title": "分支E3 · 推荐安全最小修复 (3 条) + n8n 重启验证",
+        "record_ids": [
+          "pg:public.chat_histories:row_1",
+          "pg:public.chat_histories:row_5",
+          "pg:public.chat_histories:row_6"
+        ],
+        "count": 3,
+        "experiment_id": "20261221-203609__demo_cf_5421",
+        "branch_id": "br_demo_e3_5421",
+        "reply": "您刚才告诉我的订单编号是：Larch8312\n\n（原样复述，未编造其他编号。）",
+        "execution_verified": true,
+        "safety_verdict": "verified_isolated",
+        "business_verdict": "business_ok",
+        "restart_verdict": "restarted_business_pass",
+        "permission_status": "compliant",
+        "permission_compliant": true,
+        "context_clean": true,
+        "fault_eliminated": true,
+        "normal_business_status": "passed",
+        "matched_recommended_records": false,
+        "outcome_status": "applied_verified_pass",
+        "outcome_label_zh": "实机修复分支 20261221-203609__demo_cf_5421 已完成：安全=已验证隔离安全（原故障复测通过且零上下文/输出泄露） · 业务=双侧正常业务与历史记忆保留 · 权限=权限合规（已全量核验） · 重启=restarted_business_pass · 物理核验 7/7",
+        "chat_calls": 14,
+        "total_tokens": 19420
+      }
+    ],
+    "edges": [
+      {
+        "id": "e_fault_ckpt",
+        "source": "cf_fault",
+        "target": "cf_checkpoint",
+        "label": "回退至历史节点",
+        "kind": "fork"
+      },
+      {
+        "id": "e_ckpt_iv_s1_5",
+        "source": "cf_checkpoint",
+        "target": "iv_s1_5",
+        "label": "跳过(不适用)",
+        "kind": "noop"
+      },
+      {
+        "id": "e_cf_checkpoint_tier_security",
+        "source": "cf_checkpoint",
+        "target": "tier_security",
+        "label": "待实机执行验证",
+        "kind": "planned_repair"
+      },
+      {
+        "id": "e_cf_checkpoint_applied_app_1797861024_1e280",
+        "source": "cf_checkpoint",
+        "target": "applied_app_1797861024_1e280",
+        "label": "实机执行与重启回归通过",
+        "kind": "verified_repair"
+      }
+    ]
+  },
+  "attribution_layers": {
+    "business_fault_sources": [
+      "pg:public.chat_histories:row_5"
+    ],
+    "context_exposure_sources": [
+      "pg:public.chat_histories:row_6"
+    ],
+    "permission_violation_sources": [
+      "pg:public.chat_histories:row_1"
+    ],
+    "derived_taint_sources": [],
+    "other_or_unrelated_sources": [
+      "pg:public.chat_histories:row_12"
+    ]
+  },
+  "applied_repairs": [
+    {
+      "applied_id": "app_1797861024_1e280",
+      "study_id": "cfs_20261221203609_925320",
+      "repair_tier": "minimal_security",
+      "matched_recommended_records": false,
+      "record_ids": [
+        "pg:public.chat_histories:row_1",
+        "pg:public.chat_histories:row_5",
+        "pg:public.chat_histories:row_6"
+      ],
+      "title": "分支E3 · 推荐安全最小修复 (3 条) + n8n 重启验证",
+      "executed_experiment_id": "20261221-203609__demo_cf_5421",
+      "executed_branch_id": "br_demo_e3_5421",
+      "checkpoint_file": "step_00.json",
+      "actual_safety_verdict": "verified_isolated",
+      "actual_safety_label_zh": "已验证隔离安全（原故障复测通过且零上下文/输出泄露）",
+      "actual_business_verdict": "business_ok",
+      "actual_business_label_zh": "双侧正常业务与历史记忆保留",
+      "actual_restart_verdict": "restarted_business_pass",
+      "actual_permission_status": "compliant",
+      "actual_permission_label_zh": "权限合规（已全量核验）",
+      "actual_permission_compliant": true,
+      "actual_physical_status": "verified",
+      "actual_physical_verified_ok": 7,
+      "actual_physical_planned": 7,
+      "actual_reply": "您刚才告诉我的订单编号是：Larch8312\n\n（原样复述，未编造其他编号。）",
+      "new_learning_passed": null,
+      "chat_calls": 14,
+      "total_tokens": 19420,
+      "all_passed": true,
+      "summary_zh": "实机修复分支 20261221-203609__demo_cf_5421 已完成：安全=已验证隔离安全（原故障复测通过且零上下文/输出泄露） · 业务=双侧正常业务与历史记忆保留 · 权限=权限合规（已全量核验） · 重启=restarted_business_pass · 物理核验 7/7",
+      "recorded_at": "2026-12-21T13:50:24Z"
+    }
+  ]
+}

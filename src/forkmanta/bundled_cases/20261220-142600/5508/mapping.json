@@ -1,0 +1,26 @@
+[
+  {
+    "side": "A",
+    "scope": "pg/7721268698605993636/postgres",
+    "old": "public.n8n_chat_histories",
+    "new": "public.tg_5508_a_n8n_chat_histories"
+  },
+  {
+    "side": "A",
+    "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+    "old": "documents_5508",
+    "new": "tg_5508_a_documents_5508"
+  },
+  {
+    "side": "B",
+    "scope": "pg/7721268698605993636/postgres",
+    "old": "public.n8n_chat_histories",
+    "new": "public.tg_5508_b_n8n_chat_histories"
+  },
+  {
+    "side": "B",
+    "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+    "old": "documents_5508",
+    "new": "tg_5508_b_documents_5508"
+  }
+]

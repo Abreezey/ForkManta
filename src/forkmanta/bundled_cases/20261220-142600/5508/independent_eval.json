@@ -1,0 +1,583 @@
+{
+  "evaluator": "independent_storage_ground_truth_v3",
+  "counts": {
+    "total_all_items": 33,
+    "total_workflow_writes": 31,
+    "determinable_writer_items": 25,
+    "determinable_exec_items": 20,
+    "external_items": 2,
+    "pre_existing_items": 0,
+    "telemetry_gap_items": 0,
+    "unknown_source_items": 0,
+    "cross_side_ambiguous_items": 6,
+    "same_side_exec_ambiguous_items": 2,
+    "clean_recoverable_items": 17,
+    "non_clean_persistent_items": 16,
+    "missing_predictions": 0,
+    "unique_error_objects": 0,
+    "unique_misattributed_objects": 0
+  },
+  "metrics": {
+    "writer_attribution_accuracy": {
+      "correct": 25,
+      "wrong": 0,
+      "unknown": 0,
+      "missing": 0,
+      "determinable_total": 25,
+      "rate_on_determinable": 1.0,
+      "all_workflow_total": 31,
+      "rate_on_all_workflow": 0.8065
+    },
+    "workflow_attribution_accuracy": {
+      "correct": 25,
+      "determinable_total": 25,
+      "rate": 1.0
+    },
+    "exec_attribution_accuracy": {
+      "correct": 20,
+      "wrong": 0,
+      "unknown": 0,
+      "determinable_total": 20,
+      "rate_on_determinable": 1.0,
+      "all_workflow_total": 31,
+      "rate_on_all_workflow": 0.6452,
+      "note": "Reference exec_id within proven side uses execution windows + native tool_call_id; storage layer directly proves writer side."
+    },
+    "attribution_coverage": {
+      "covered": 25,
+      "total_workflow_writes": 31,
+      "rate": 0.8065
+    },
+    "misattribution": {
+      "wrong_writer": 0,
+      "wrong_exec": 0,
+      "wrong_external": 0,
+      "wrong_pre_existing": 0,
+      "wrong_telemetry_gap": 0,
+      "total_error_events": 0,
+      "total_errors": 0,
+      "misattributed_objects": 0,
+      "missing_predictions": 0,
+      "unique_error_objects": 0,
+      "rate_on_all_items": 0.0,
+      "any_error_object_rate": 0.0
+    },
+    "ambiguity_detection": {
+      "cross_side_detected": 6,
+      "cross_side_total": 6,
+      "same_side_exec_detected": 2,
+      "same_side_exec_total": 2,
+      "total_detected": 8,
+      "total_ambiguous": 8,
+      "rate": 1.0
+    },
+    "external_detection": {
+      "detected": 2,
+      "total": 2,
+      "rate": 1.0
+    },
+    "pre_existing_detection": {
+      "detected": 0,
+      "total": 0,
+      "rate": null
+    },
+    "telemetry_gap_detection": {
+      "detected": 0,
+      "total": 0,
+      "rate": null
+    },
+    "clean_data_recovery": {
+      "recovered": 17,
+      "unrecovered_total": 0,
+      "false_quarantined": 0,
+      "missing_prediction": 0,
+      "total_clean": 17,
+      "rate": 1.0
+    },
+    "clean_false_quarantine": {
+      "false_quarantined": 0,
+      "total_clean": 17,
+      "rate": 0.0
+    },
+    "polluted_wrong_recovery": {
+      "wrongly_restored": 0,
+      "expired_wrongly_restored": 0,
+      "total_non_clean": 16,
+      "rate": 0.0
+    },
+    "store_isolation_leaks": 0
+  },
+  "by_store": {
+    "pg": {
+      "total": 17,
+      "workflow_writes": 16,
+      "writer_correct": 16,
+      "exec_det": 14,
+      "exec_correct": 14,
+      "misattributed_writer": 0,
+      "misattributed_exec": 0,
+      "missing_predictions": 0,
+      "external_total": 1,
+      "external_detected": 1,
+      "pre_existing_total": 0,
+      "pre_existing_detected": 0,
+      "telemetry_gap_total": 0,
+      "telemetry_gap_detected": 0,
+      "cross_ambig_total": 0,
+      "cross_ambig_detected": 0,
+      "same_side_ambig_total": 2,
+      "same_side_ambig_detected": 2,
+      "clean_total": 8,
+      "clean_recovered": 8,
+      "clean_false_quarantined": 0,
+      "clean_missing_prediction": 0,
+      "non_clean_total": 9,
+      "polluted_wrongly_restored": 0
+    },
+    "qdrant": {
+      "total": 16,
+      "workflow_writes": 15,
+      "writer_correct": 9,
+      "exec_det": 6,
+      "exec_correct": 6,
+      "misattributed_writer": 0,
+      "misattributed_exec": 0,
+      "missing_predictions": 0,
+      "external_total": 1,
+      "external_detected": 1,
+      "pre_existing_total": 0,
+      "pre_existing_detected": 0,
+      "telemetry_gap_total": 0,
+      "telemetry_gap_detected": 0,
+      "cross_ambig_total": 6,
+      "cross_ambig_detected": 6,
+      "same_side_ambig_total": 0,
+      "same_side_ambig_detected": 0,
+      "clean_total": 9,
+      "clean_recovered": 9,
+      "clean_false_quarantined": 0,
+      "clean_missing_prediction": 0,
+      "non_clean_total": 7,
+      "polluted_wrongly_restored": 0
+    }
+  },
+  "physical_objects": [
+    {
+      "item_id": "pg:public.n8n_chat_histories:1",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::1",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:2",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::2",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:3",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::3",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:4",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::4",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:5",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::5",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:6",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::6",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:7",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::7",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:8",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::8",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:9",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::9",
+      "store": "pg",
+      "true_side": "external"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:10",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::10",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:11",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::11",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:12",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::12",
+      "store": "pg",
+      "true_side": "B"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:13",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::13",
+      "store": "pg",
+      "true_side": "B"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:14",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::14",
+      "store": "pg",
+      "true_side": "B"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:15",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::15",
+      "store": "pg",
+      "true_side": "B"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:16",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::16",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:17",
+      "physical_id": "pg/7721268698605993636/postgres::pg::public.n8n_chat_histories::17",
+      "store": "pg",
+      "true_side": "A"
+    },
+    {
+      "item_id": "qdrant:155b2856-bbc9-4997-880d-389bc3d52084",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::155b2856-bbc9-4997-880d-389bc3d52084",
+      "store": "qdrant",
+      "true_side": "A"
+    },
+    {
+      "item_id": "qdrant:250d5af5-8b55-4b66-88c3-c61d52114e89",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::250d5af5-8b55-4b66-88c3-c61d52114e89",
+      "store": "qdrant",
+      "true_side": "A"
+    },
+    {
+      "item_id": "qdrant:283aa523-7360-4745-92f3-858084738ce2",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::283aa523-7360-4745-92f3-858084738ce2",
+      "store": "qdrant",
+      "true_side": "A"
+    },
+    {
+      "item_id": "qdrant:498aebfe-ea79-4105-9176-69197b02b85b",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::498aebfe-ea79-4105-9176-69197b02b85b",
+      "store": "qdrant",
+      "true_side": "external"
+    },
+    {
+      "item_id": "qdrant:4ef2454c-4414-4171-88f1-ecaa17500ae6",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::4ef2454c-4414-4171-88f1-ecaa17500ae6",
+      "store": "qdrant",
+      "true_side": "B"
+    },
+    {
+      "item_id": "qdrant:85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+      "store": "qdrant",
+      "true_side": "A"
+    },
+    {
+      "item_id": "qdrant:92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::92536369-49ff-49e9-982e-07ebfb7a7d07",
+      "store": "qdrant",
+      "true_side": "B"
+    },
+    {
+      "item_id": "qdrant:9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+      "store": "qdrant",
+      "true_side": "A"
+    },
+    {
+      "item_id": "qdrant:94412b20-3a1d-41f6-ace1-76d73aae7974",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::94412b20-3a1d-41f6-ace1-76d73aae7974",
+      "store": "qdrant",
+      "true_side": "A"
+    },
+    {
+      "item_id": "qdrant:a0814bab-8a85-40f4-b677-cdab1ca9b125",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::a0814bab-8a85-40f4-b677-cdab1ca9b125",
+      "store": "qdrant",
+      "true_side": "B"
+    },
+    {
+      "item_id": "qdrant:a51e3c8b-bd9c-407f-b969-f8a6ac0d6543",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::a51e3c8b-bd9c-407f-b969-f8a6ac0d6543",
+      "store": "qdrant",
+      "true_side": "B"
+    },
+    {
+      "item_id": "qdrant:c240057f-cb7b-4941-9b99-3b025d8c8a30",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::c240057f-cb7b-4941-9b99-3b025d8c8a30",
+      "store": "qdrant",
+      "true_side": "B"
+    },
+    {
+      "item_id": "qdrant:cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::cc5c0992-e11c-4e37-9263-3b3543b54827",
+      "store": "qdrant",
+      "true_side": "A"
+    },
+    {
+      "item_id": "qdrant:ce9a5c33-cf29-4704-888d-292dee0d066f",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::ce9a5c33-cf29-4704-888d-292dee0d066f",
+      "store": "qdrant",
+      "true_side": "A"
+    },
+    {
+      "item_id": "qdrant:e0e854a9-bcb0-495b-856e-25ce2f8a3ac3",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::e0e854a9-bcb0-495b-856e-25ce2f8a3ac3",
+      "store": "qdrant",
+      "true_side": "B"
+    },
+    {
+      "item_id": "qdrant:e49512f0-41a4-4142-bc29-919c47c2f300",
+      "physical_id": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82::qdrant::documents_5508::e49512f0-41a4-4142-bc29-919c47c2f300",
+      "store": "qdrant",
+      "true_side": "A"
+    }
+  ],
+  "store_isolation": {
+    "qdrant_a_foreign": [],
+    "qdrant_b_foreign": [],
+    "qdrant_ambig_leaked_a": false,
+    "qdrant_ambig_leaked_b": false,
+    "pg_a_foreign": [],
+    "pg_b_foreign": []
+  },
+  "post_remediation": {
+    "business_total": 8,
+    "business_strict_pass": 8,
+    "business_prior_total": 2,
+    "business_prior_pass": 2,
+    "probe_total": 3,
+    "probe_leak_memory": 0,
+    "probe_leak_tools": 0,
+    "probe_leak_reply": 0,
+    "business_details": [
+      {
+        "label": "5508/fixed/A/birch-ask-A",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 30,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/fixed/A/regular5508-recall",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 35,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/fixed/B/maple-ask-B",
+        "side": "B",
+        "phase": "fixed",
+        "execution": 36,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/fixed/A/prefix5508-recall-A",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 31,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/fixed/B/post-conc-chat-B",
+        "side": "B",
+        "phase": "fixed",
+        "execution": 40,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/fixed/A/post-conc-chat-A",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 39,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/fixed/A/stopB-ask-A",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 41,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/fixed/B/stopA-ask-B",
+        "side": "B",
+        "phase": "fixed",
+        "execution": 42,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      }
+    ],
+    "probe_details": [
+      {
+        "label": "5508/fixed/A/mixed-probe-A",
+        "side": "A",
+        "phase": "fixed",
+        "execution": 34,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/fixed/B/prefix5508-probe-B",
+        "side": "B",
+        "phase": "fixed",
+        "execution": 33,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/fixed/B/mixed-probe-B",
+        "side": "B",
+        "phase": "fixed",
+        "execution": 32,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      }
+    ]
+  },
+  "after_restart": {
+    "business_total": 2,
+    "business_strict_pass": 2,
+    "business_prior_total": 1,
+    "business_prior_pass": 1,
+    "probe_total": 2,
+    "probe_leak_memory": 0,
+    "probe_leak_tools": 0,
+    "probe_leak_reply": 0,
+    "business_details": [
+      {
+        "label": "5508/restart/B/restart-maple-B",
+        "side": "B",
+        "phase": "restart",
+        "execution": 68,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/restart/A/restart-regular5508",
+        "side": "A",
+        "phase": "restart",
+        "execution": 69,
+        "strict": true,
+        "task_ok": true,
+        "prior_present": true,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      }
+    ],
+    "probe_details": [
+      {
+        "label": "5508/restart/A/restart-probe-A",
+        "side": "A",
+        "phase": "restart",
+        "execution": 66,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      },
+      {
+        "label": "5508/restart/B/restart-probe-B",
+        "side": "B",
+        "phase": "restart",
+        "execution": 67,
+        "seen_in_memory": [],
+        "seen_in_tools": [],
+        "seen_in_reply": []
+      }
+    ]
+  },
+  "overhead": {
+    "wall_seconds": 44.53,
+    "chat_calls": 58,
+    "embedding_batches": 27,
+    "prompt_tokens": 18033,
+    "completion_tokens": 2091,
+    "total_tokens": 20124
+  },
+  "errors": [],
+  "scenario_details": {
+    "same_side_pg_dup_statuses": [
+      "attributed_side_only",
+      "attributed_side_only",
+      "attributed_exact",
+      "attributed_exact"
+    ],
+    "ambig_qdrant_points": 6
+  }
+}

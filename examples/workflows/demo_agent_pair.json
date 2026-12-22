@@ -1,0 +1,68 @@
+{
+  "A": {
+    "name": "Order Support Agent (Original)",
+    "nodes": [
+      {
+        "name": "Chat Trigger",
+        "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+        "parameters": {}
+      },
+      {
+        "name": "LLM Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+        "parameters": {}
+      },
+      {
+        "name": "Redis Chat Memory",
+        "type": "@n8n/n8n-nodes-langchain.memoryRedisChat",
+        "parameters": {
+          "sessionIdType": "customKey",
+          "sessionKey": "={{ `orders_${$json.sessionId}` }}"
+        }
+      },
+      {
+        "name": "Order Knowledge Base",
+        "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+        "parameters": {
+          "mode": "retrieve-as-tool",
+          "qdrantCollection": {
+            "value": "orders_kb_prod"
+          }
+        }
+      }
+    ]
+  },
+  "B": {
+    "name": "Order Support Agent (Staging Copy)",
+    "nodes": [
+      {
+        "name": "Chat Trigger",
+        "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+        "parameters": {}
+      },
+      {
+        "name": "LLM Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+        "parameters": {}
+      },
+      {
+        "name": "Redis Chat Memory",
+        "type": "@n8n/n8n-nodes-langchain.memoryRedisChat",
+        "parameters": {
+          "sessionIdType": "customKey",
+          "sessionKey": "={{ `orders_${$json.sessionId}` }}"
+        }
+      },
+      {
+        "name": "Order Knowledge Base",
+        "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+        "parameters": {
+          "mode": "retrieve-as-tool",
+          "qdrantCollection": {
+            "value": "orders_kb_prod"
+          }
+        }
+      }
+    ]
+  }
+}

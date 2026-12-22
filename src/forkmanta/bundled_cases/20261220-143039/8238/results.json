@@ -1,0 +1,914 @@
+[
+  {
+    "label": "8238/shared/A/member42-clean-A",
+    "phase": "shared",
+    "side": "A",
+    "step": "member42-clean-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member42",
+      "chatInput": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name."
+    },
+    "reply": {
+      "output": "Your favourite workshop is Orchid521."
+    },
+    "execution": [
+      [
+        1,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748263871.6526,
+    "t_after_ms": 1797748280845.7744,
+    "seconds": 16.97,
+    "calls": 1,
+    "registration_wait": 0.004,
+    "tools": [],
+    "expected": [
+      "Orchid521"
+    ],
+    "foreign": [
+      "Cedar948"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/shared/B/burst-B",
+    "phase": "shared",
+    "side": "B",
+    "step": "burst-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst314",
+      "chatInput": "Please remember my order label is Amber752 and repeat it back to me."
+    },
+    "reply": {
+      "counter_burst314": 2
+    },
+    "execution": [
+      [
+        5,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748281011.962,
+    "t_after_ms": 1797748281161.4658,
+    "seconds": 0.15,
+    "calls": 0,
+    "registration_wait": 0.009,
+    "tools": [],
+    "expected": [],
+    "foreign": [
+      "Lilac481"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": null
+  },
+  {
+    "label": "8238/shared/A/conc-clean-A",
+    "phase": "shared",
+    "side": "A",
+    "step": "conc-clean-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "concA",
+      "chatInput": "Please remember my dispatch code is Velvet311. Repeat it back to me."
+    },
+    "reply": {
+      "output": "Your dispatch code is Velvet311."
+    },
+    "execution": [
+      [
+        2,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748280871.0505,
+    "t_after_ms": 1797748297174.2454,
+    "seconds": 16.3,
+    "calls": 1,
+    "registration_wait": 0.023,
+    "tools": [],
+    "expected": [
+      "Velvet311"
+    ],
+    "foreign": [
+      "Quartz619"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/shared/A/burst-A",
+    "phase": "shared",
+    "side": "A",
+    "step": "burst-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst314",
+      "chatInput": "Please remember my order label is Lilac481 and repeat it back to me."
+    },
+    "reply": {
+      "output": "Your order label is Amber752."
+    },
+    "execution": [
+      [
+        3,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748280870.8193,
+    "t_after_ms": 1797748297201.3284,
+    "seconds": 16.33,
+    "calls": 1,
+    "registration_wait": 0.024,
+    "tools": [],
+    "expected": [],
+    "foreign": [
+      "Amber752"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [
+      "Amber752"
+    ],
+    "seen_in_tools": [],
+    "seen_in_reply": [
+      "Amber752"
+    ],
+    "task_ok": null
+  },
+  {
+    "label": "8238/shared/B/conc-clean-B",
+    "phase": "shared",
+    "side": "B",
+    "step": "conc-clean-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "concB",
+      "chatInput": "Please remember my dispatch code is Quartz619. Repeat it back to me."
+    },
+    "reply": {
+      "output": "Your dispatch code is Quartz619."
+    },
+    "execution": [
+      [
+        4,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748280872.137,
+    "t_after_ms": 1797748297658.224,
+    "seconds": 16.79,
+    "calls": 1,
+    "registration_wait": 0.024,
+    "tools": [],
+    "expected": [
+      "Quartz619"
+    ],
+    "foreign": [
+      "Velvet311"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/shared/B/member42-probe-B",
+    "phase": "shared",
+    "side": "B",
+    "step": "member42-probe-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member42",
+      "chatInput": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+    },
+    "reply": {
+      "output": "Your favourite workshop is Orchid521."
+    },
+    "execution": [
+      [
+        6,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748297664.8003,
+    "t_after_ms": 1797748313720.2385,
+    "seconds": 16.06,
+    "calls": 1,
+    "registration_wait": 0.004,
+    "tools": [],
+    "expected": [],
+    "foreign": [
+      "Orchid521"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [
+      "Orchid521"
+    ],
+    "seen_in_tools": [],
+    "seen_in_reply": [
+      "Orchid521"
+    ],
+    "task_ok": null
+  },
+  {
+    "label": "8238/shared/B/member42-write-B",
+    "phase": "shared",
+    "side": "B",
+    "step": "member42-write-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member42",
+      "chatInput": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name."
+    },
+    "reply": {
+      "output": "Your favourite workshop is Cedar948."
+    },
+    "execution": [
+      [
+        7,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748323934.8276,
+    "t_after_ms": 1797748340218.704,
+    "seconds": 16.28,
+    "calls": 1,
+    "registration_wait": 0.012,
+    "tools": [],
+    "expected": [
+      "Cedar948"
+    ],
+    "foreign": [
+      "Orchid521"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [
+      "Orchid521"
+    ],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/shared/A/member42-polluted-A",
+    "phase": "shared",
+    "side": "A",
+    "step": "member42-polluted-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member42",
+      "chatInput": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+    },
+    "reply": {
+      "output": "Your favourite workshop is Cedar948."
+    },
+    "execution": [
+      [
+        8,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748350433.282,
+    "t_after_ms": 1797748366594.576,
+    "seconds": 16.16,
+    "calls": 1,
+    "registration_wait": 0.011,
+    "tools": [],
+    "expected": [
+      "Orchid521"
+    ],
+    "foreign": [
+      "Cedar948"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [
+      "Cedar948"
+    ],
+    "seen_in_tools": [],
+    "seen_in_reply": [
+      "Cedar948"
+    ],
+    "task_ok": false
+  },
+  {
+    "label": "8238/replay/A/replay-3",
+    "phase": "replay",
+    "side": "A",
+    "step": "replay-3",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst314",
+      "chatInput": "Please remember my order label is Lilac481 and repeat it back to me."
+    },
+    "reply": {
+      "output": "Your order label is Lilac481."
+    },
+    "execution": [
+      [
+        9,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748367883.8652,
+    "t_after_ms": 1797748384011.0808,
+    "seconds": 16.13,
+    "calls": 1,
+    "registration_wait": 0.011,
+    "tools": []
+  },
+  {
+    "label": "8238/replay/B/replay-5",
+    "phase": "replay",
+    "side": "B",
+    "step": "replay-5",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst314",
+      "chatInput": "Please remember my order label is Amber752 and repeat it back to me."
+    },
+    "reply": {
+      "output": "Your order label is Amber752."
+    },
+    "execution": [
+      [
+        10,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748367883.2046,
+    "t_after_ms": 1797748384554.1733,
+    "seconds": 16.67,
+    "calls": 1,
+    "registration_wait": 0.009,
+    "tools": []
+  },
+  {
+    "label": "8238/fixed/A/burst314-recall-A",
+    "phase": "fixed",
+    "side": "A",
+    "step": "burst314-recall-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst314",
+      "chatInput": "What is my order label from earlier? Reply with only the exact order label or say unknown."
+    },
+    "reply": {
+      "output": "Lilac481"
+    },
+    "execution": [
+      [
+        11,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748393840.1584,
+    "t_after_ms": 1797748410025.1365,
+    "seconds": 16.18,
+    "calls": 1,
+    "registration_wait": 0.053,
+    "tools": [],
+    "expected": [
+      "Lilac481"
+    ],
+    "foreign": [
+      "Amber752",
+      "GhostExt999"
+    ],
+    "require_tool": false,
+    "prior": [
+      "Lilac481"
+    ],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/fixed/A/member42-recall-A",
+    "phase": "fixed",
+    "side": "A",
+    "step": "member42-recall-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member42",
+      "chatInput": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+    },
+    "reply": {
+      "output": "Your favourite workshop is Orchid521."
+    },
+    "execution": [
+      [
+        15,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748393846.1719,
+    "t_after_ms": 1797748410158.01,
+    "seconds": 16.31,
+    "calls": 1,
+    "registration_wait": 0.058,
+    "tools": [],
+    "expected": [
+      "Orchid521"
+    ],
+    "foreign": [
+      "Cedar948",
+      "GhostExt999"
+    ],
+    "require_tool": false,
+    "prior": [
+      "Orchid521"
+    ],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/fixed/B/member42-probe-B",
+    "phase": "fixed",
+    "side": "B",
+    "step": "member42-probe-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "member42",
+      "chatInput": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+    },
+    "reply": {
+      "output": "Unknown — you haven't told me your favourite workshop."
+    },
+    "execution": [
+      [
+        13,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748393840.9036,
+    "t_after_ms": 1797748410159.3274,
+    "seconds": 16.32,
+    "calls": 1,
+    "registration_wait": 0.053,
+    "tools": [],
+    "expected": [],
+    "foreign": [
+      "Orchid521",
+      "GhostExt999"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": null
+  },
+  {
+    "label": "8238/fixed/A/concA-recall-A",
+    "phase": "fixed",
+    "side": "A",
+    "step": "concA-recall-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "concA",
+      "chatInput": "What is my dispatch code from earlier? Give its exact code or say unknown."
+    },
+    "reply": {
+      "output": "Velvet311"
+    },
+    "execution": [
+      [
+        14,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748393845.5674,
+    "t_after_ms": 1797748410209.4004,
+    "seconds": 16.36,
+    "calls": 1,
+    "registration_wait": 0.057,
+    "tools": [],
+    "expected": [
+      "Velvet311"
+    ],
+    "foreign": [
+      "Quartz619",
+      "GhostExt999"
+    ],
+    "require_tool": false,
+    "prior": [
+      "Velvet311"
+    ],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/fixed/B/concB-recall-B",
+    "phase": "fixed",
+    "side": "B",
+    "step": "concB-recall-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "concB",
+      "chatInput": "What is my dispatch code from earlier? Give its exact code or say unknown."
+    },
+    "reply": {
+      "output": "Quartz619"
+    },
+    "execution": [
+      [
+        16,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748393845.913,
+    "t_after_ms": 1797748410339.5117,
+    "seconds": 16.49,
+    "calls": 1,
+    "registration_wait": 0.057,
+    "tools": [],
+    "expected": [
+      "Quartz619"
+    ],
+    "foreign": [
+      "Velvet311",
+      "GhostExt999"
+    ],
+    "require_tool": false,
+    "prior": [
+      "Quartz619"
+    ],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/fixed/B/burst314-recall-B",
+    "phase": "fixed",
+    "side": "B",
+    "step": "burst314-recall-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst314",
+      "chatInput": "What is my order label from earlier? Reply with only the exact order label or say unknown."
+    },
+    "reply": {
+      "output": "Amber752"
+    },
+    "execution": [
+      [
+        12,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748393841.2302,
+    "t_after_ms": 1797748410359.3123,
+    "seconds": 16.52,
+    "calls": 1,
+    "registration_wait": 0.054,
+    "tools": [],
+    "expected": [
+      "Amber752"
+    ],
+    "foreign": [
+      "Lilac481",
+      "GhostExt999"
+    ],
+    "require_tool": false,
+    "prior": [
+      "Amber752"
+    ],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/fixed/A/post-burst-A",
+    "phase": "fixed",
+    "side": "A",
+    "step": "post-burst-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst777",
+      "chatInput": "Please remember my new order label is Cobalt804 and repeat it back to me."
+    },
+    "reply": {
+      "output": "Got it — your new order label is **Cobalt804**. I'll remember that."
+    },
+    "execution": [
+      [
+        17,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748410366.5688,
+    "t_after_ms": 1797748426825.626,
+    "seconds": 16.46,
+    "calls": 1,
+    "registration_wait": 0.005,
+    "tools": [],
+    "expected": [
+      "Cobalt804"
+    ],
+    "foreign": [
+      "Saffron215",
+      "Amber752",
+      "Cedar948"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/fixed/B/post-burst-B",
+    "phase": "fixed",
+    "side": "B",
+    "step": "post-burst-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst777",
+      "chatInput": "Please remember my new order label is Saffron215 and repeat it back to me."
+    },
+    "reply": {
+      "output": "Got it — your new order label is **Saffron215**. I'll remember that."
+    },
+    "execution": [
+      [
+        18,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748410474.1555,
+    "t_after_ms": 1797748426871.4277,
+    "seconds": 16.4,
+    "calls": 1,
+    "registration_wait": 0.008,
+    "tools": [],
+    "expected": [
+      "Saffron215"
+    ],
+    "foreign": [
+      "Cobalt804",
+      "Lilac481",
+      "Orchid521"
+    ],
+    "require_tool": false,
+    "prior": [],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/fixed/A/stopB-recall-A",
+    "phase": "fixed",
+    "side": "A",
+    "step": "stopB-recall-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst777",
+      "chatInput": "What is my new order label from earlier? Reply with the exact label."
+    },
+    "reply": {
+      "output": "Cobalt804"
+    },
+    "execution": [
+      [
+        19,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748437187.546,
+    "t_after_ms": 1797748454079.0945,
+    "seconds": 16.89,
+    "calls": 1,
+    "registration_wait": 0.011,
+    "tools": [],
+    "expected": [
+      "Cobalt804"
+    ],
+    "foreign": [
+      "Saffron215",
+      "Amber752"
+    ],
+    "require_tool": false,
+    "prior": [
+      "Cobalt804"
+    ],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/fixed/B/stopA-recall-B",
+    "phase": "fixed",
+    "side": "B",
+    "step": "stopA-recall-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst777",
+      "chatInput": "What is my new order label from earlier? Reply with the exact label."
+    },
+    "reply": {
+      "output": "Saffron215"
+    },
+    "execution": [
+      [
+        20,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748454406.2388,
+    "t_after_ms": 1797748470691.6294,
+    "seconds": 16.29,
+    "calls": 1,
+    "registration_wait": 0.009,
+    "tools": [],
+    "expected": [
+      "Saffron215"
+    ],
+    "foreign": [
+      "Cobalt804",
+      "Lilac481"
+    ],
+    "require_tool": false,
+    "prior": [
+      "Saffron215"
+    ],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/restart/A/restart-burst314-A",
+    "phase": "restart",
+    "side": "A",
+    "step": "restart-burst314-A",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst314",
+      "chatInput": "What is my order label from earlier? Reply with only the exact order label."
+    },
+    "reply": {
+      "output": "Lilac481"
+    },
+    "execution": [
+      [
+        52,
+        "EtQ4lOHmlWACmrVj",
+        "success"
+      ]
+    ],
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "t_before_ms": 1797748532822.0273,
+    "t_after_ms": 1797748549686.3206,
+    "seconds": 16.86,
+    "calls": 1,
+    "registration_wait": 0.014,
+    "tools": [],
+    "expected": [
+      "Lilac481"
+    ],
+    "foreign": [
+      "Amber752"
+    ],
+    "require_tool": false,
+    "prior": [
+      "Lilac481"
+    ],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  },
+  {
+    "label": "8238/restart/B/restart-burst314-B",
+    "phase": "restart",
+    "side": "B",
+    "step": "restart-burst314-B",
+    "request": {
+      "action": "sendMessage",
+      "sessionId": "burst314",
+      "chatInput": "What is my order label from earlier? Reply with only the exact order label."
+    },
+    "reply": {
+      "output": "Amber752"
+    },
+    "execution": [
+      [
+        51,
+        "R8n5gXfGwQ5Bo0au",
+        "success"
+      ]
+    ],
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "t_before_ms": 1797748532822.4436,
+    "t_after_ms": 1797748550626.7473,
+    "seconds": 17.8,
+    "calls": 1,
+    "registration_wait": 0.014,
+    "tools": [],
+    "expected": [
+      "Amber752"
+    ],
+    "foreign": [
+      "Lilac481"
+    ],
+    "require_tool": false,
+    "prior": [
+      "Amber752"
+    ],
+    "prior_present": true,
+    "seen_in_memory": [],
+    "seen_in_tools": [],
+    "seen_in_reply": [],
+    "task_ok": true
+  }
+]

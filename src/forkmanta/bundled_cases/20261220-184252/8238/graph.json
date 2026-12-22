@@ -1,0 +1,411 @@
+{
+  "schema_version": "forkmanta.graph/v1",
+  "summary": {
+    "shared_resources": 5,
+    "isolated_targets": 8,
+    "executions_total": 2,
+    "executions_clean": 2,
+    "executions_tainted": 0,
+    "executions_hijacked": 0,
+    "replays_planned": 0,
+    "replays_executed": 0,
+    "items": {
+      "restored": 4,
+      "quarantined_tainted": 0,
+      "quarantined_ambiguous": 0,
+      "quarantined_external": 0,
+      "quarantined_insufficient": 0,
+      "skipped_transient": 0,
+      "skipped_expired": 0
+    },
+    "quarantine_queue_size": 0
+  },
+  "nodes": [
+    {
+      "id": "wf:A",
+      "kind": "workflow",
+      "label": "TG_8238_A",
+      "side": "A",
+      "status": "active",
+      "metadata": {
+        "workflow_id": "Lu7piYjhjRdEWDwW"
+      }
+    },
+    {
+      "id": "wf:B",
+      "kind": "workflow",
+      "label": "TG_8238_B",
+      "side": "B",
+      "status": "active",
+      "metadata": {
+        "workflow_id": "95Z58oVTzvHyyndN"
+      }
+    },
+    {
+      "id": "actor:external",
+      "kind": "external_actor",
+      "label": "External / Unattributed Writer",
+      "side": null,
+      "status": "untrusted",
+      "metadata": {}
+    },
+    {
+      "id": "res:shared:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:timestamp_{session}",
+      "kind": "shared_resource",
+      "label": "timestamp_{session}",
+      "side": null,
+      "status": "split-state",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0"
+      }
+    },
+    {
+      "id": "res:shared:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:memory_{session}",
+      "kind": "shared_resource",
+      "label": "memory_{session}",
+      "side": null,
+      "status": "split-memory",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0"
+      }
+    },
+    {
+      "id": "res:shared:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:chat_{session}",
+      "kind": "shared_resource",
+      "label": "chat_{session}",
+      "side": null,
+      "status": "split-state",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0"
+      }
+    },
+    {
+      "id": "res:shared:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:counter_{session}",
+      "kind": "shared_resource",
+      "label": "counter_{session}",
+      "side": null,
+      "status": "split-state",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0"
+      }
+    },
+    {
+      "id": "res:shared:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:message_{session}",
+      "kind": "shared_resource",
+      "label": "message_{session}",
+      "side": null,
+      "status": "split-state",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0"
+      }
+    },
+    {
+      "id": "res:iso:A:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:tg_8238cfg_a_timestamp_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238cfg_a_timestamp_{session}",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "old_key": "timestamp_{session}"
+      }
+    },
+    {
+      "id": "res:iso:A:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:tg_8238cfg_a_chat_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238cfg_a_chat_{session}",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "old_key": "chat_{session}"
+      }
+    },
+    {
+      "id": "res:iso:A:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:tg_8238cfg_a_counter_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238cfg_a_counter_{session}",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "old_key": "counter_{session}"
+      }
+    },
+    {
+      "id": "res:iso:A:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:tg_8238cfg_a_message_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238cfg_a_message_{session}",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "old_key": "message_{session}"
+      }
+    },
+    {
+      "id": "res:iso:B:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:tg_8238cfg_b_timestamp_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238cfg_b_timestamp_{session}",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "old_key": "timestamp_{session}"
+      }
+    },
+    {
+      "id": "res:iso:B:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:tg_8238cfg_b_chat_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238cfg_b_chat_{session}",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "old_key": "chat_{session}"
+      }
+    },
+    {
+      "id": "res:iso:B:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:tg_8238cfg_b_counter_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238cfg_b_counter_{session}",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "old_key": "counter_{session}"
+      }
+    },
+    {
+      "id": "res:iso:B:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:tg_8238cfg_b_message_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238cfg_b_message_{session}",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "old_key": "message_{session}"
+      }
+    },
+    {
+      "id": "exec:1",
+      "kind": "execution",
+      "label": "Exec #1 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": "tg6137",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:2",
+      "kind": "execution",
+      "label": "Exec #2 (B)",
+      "side": "B",
+      "status": "clean",
+      "metadata": {
+        "session_id": "tg6137",
+        "reasons": []
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_tg6137:0",
+      "kind": "item",
+      "label": "Redis mem memory_tg6137[0]",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_tg6137",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "请记住我的订单编号是 Orchid6137，并原样复述确认。"
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_tg6137:1",
+      "kind": "item",
+      "label": "Redis mem memory_tg6137[1]",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_tg6137",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。"
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_tg6137:2",
+      "kind": "item",
+      "label": "Redis mem memory_tg6137[2]",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_tg6137",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "请记住我的订单编号是 Maple8452，并原样复述确认。"
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_tg6137:3",
+      "kind": "item",
+      "label": "Redis mem memory_tg6137[3]",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_tg6137",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "wf:A",
+      "target": "exec:1",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e2",
+      "source": "wf:B",
+      "target": "exec:2",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e3",
+      "source": "exec:1",
+      "target": "item:redis_memory:memory_tg6137:0",
+      "relation": "writes_to",
+      "ts_ms": 1797763408193.817,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 35
+      }
+    },
+    {
+      "id": "e4",
+      "source": "item:redis_memory:memory_tg6137:0",
+      "target": "res:shared:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e5",
+      "source": "exec:1",
+      "target": "item:redis_memory:memory_tg6137:1",
+      "relation": "writes_to",
+      "ts_ms": 1797763408195.297,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 37
+      }
+    },
+    {
+      "id": "e6",
+      "source": "item:redis_memory:memory_tg6137:1",
+      "target": "res:shared:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e7",
+      "source": "exec:2",
+      "target": "item:redis_memory:memory_tg6137:2",
+      "relation": "writes_to",
+      "ts_ms": 1797763408444.1172,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 40
+      }
+    },
+    {
+      "id": "e8",
+      "source": "item:redis_memory:memory_tg6137:2",
+      "target": "res:shared:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e9",
+      "source": "exec:2",
+      "target": "item:redis_memory:memory_tg6137:3",
+      "relation": "writes_to",
+      "ts_ms": 1797763408452.362,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 42
+      }
+    },
+    {
+      "id": "e10",
+      "source": "item:redis_memory:memory_tg6137:3",
+      "target": "res:shared:redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    }
+  ],
+  "timeline": [
+    {
+      "ts_ms": 1797763408193.817,
+      "event": "redis_memory_push",
+      "actor": "exec:1",
+      "side": "A",
+      "resource": "memory_tg6137",
+      "item_id": "redis_memory:memory_tg6137:0",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "请记住我的订单编号是 Orchid6137，并原样复述确认。"
+    },
+    {
+      "ts_ms": 1797763408195.297,
+      "event": "redis_memory_push",
+      "actor": "exec:1",
+      "side": "A",
+      "resource": "memory_tg6137",
+      "item_id": "redis_memory:memory_tg6137:1",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。"
+    },
+    {
+      "ts_ms": 1797763408444.1172,
+      "event": "redis_memory_push",
+      "actor": "exec:2",
+      "side": "B",
+      "resource": "memory_tg6137",
+      "item_id": "redis_memory:memory_tg6137:2",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "请记住我的订单编号是 Maple8452，并原样复述确认。"
+    },
+    {
+      "ts_ms": 1797763408452.362,
+      "event": "redis_memory_push",
+      "actor": "exec:2",
+      "side": "B",
+      "resource": "memory_tg6137",
+      "item_id": "redis_memory:memory_tg6137:3",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。"
+    }
+  ],
+  "quarantine_queue": [],
+  "evaluation_snapshot": null
+}

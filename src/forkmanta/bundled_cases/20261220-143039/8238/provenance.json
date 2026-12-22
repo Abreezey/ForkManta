@@ -1,0 +1,1823 @@
+{
+  "telemetry_health": {
+    "redis": {
+      "store": "redis",
+      "healthy": true,
+      "connected": true,
+      "disconnected_unexpectedly": false,
+      "gap_intervals": [],
+      "disconnect_events": [],
+      "errors": [],
+      "event_count": 163
+    },
+    "qdrant": {
+      "store": "qdrant",
+      "healthy": true,
+      "running": true,
+      "audit_enabled": true,
+      "gap_intervals": [],
+      "errors": [],
+      "event_count": 0
+    }
+  },
+  "executions": {
+    "1": {
+      "exec_id": 1,
+      "side": "A",
+      "session_id": "member42",
+      "tainted": false,
+      "hijacked": false,
+      "reasons": [],
+      "sources": [],
+      "hijack_info": null
+    },
+    "2": {
+      "exec_id": 2,
+      "side": "A",
+      "session_id": "concA",
+      "tainted": false,
+      "hijacked": false,
+      "reasons": [],
+      "sources": [],
+      "hijack_info": null
+    },
+    "3": {
+      "exec_id": 3,
+      "side": "A",
+      "session_id": "burst314",
+      "tainted": true,
+      "hijacked": false,
+      "reasons": [
+        "cross_buffer_consume"
+      ],
+      "sources": [
+        {
+          "reason": "cross_buffer_consume",
+          "key": "chat_burst314",
+          "foreign_side": "B",
+          "foreign_exec": 5,
+          "value": "Please remember my order label is Amber752 and repeat it back to me.",
+          "push_seq": 38,
+          "pop_seq": 64
+        }
+      ],
+      "hijack_info": null
+    },
+    "4": {
+      "exec_id": 4,
+      "side": "B",
+      "session_id": "concB",
+      "tainted": false,
+      "hijacked": false,
+      "reasons": [],
+      "sources": [],
+      "hijack_info": null
+    },
+    "5": {
+      "exec_id": 5,
+      "side": "B",
+      "session_id": "burst314",
+      "tainted": false,
+      "hijacked": true,
+      "reasons": [],
+      "sources": [],
+      "hijack_info": {
+        "producer_exec": 5,
+        "producer_side": "B",
+        "consumer_exec": 3,
+        "consumer_side": "A",
+        "key": "chat_burst314",
+        "value": "Please remember my order label is Amber752 and repeat it back to me."
+      }
+    },
+    "6": {
+      "exec_id": 6,
+      "side": "B",
+      "session_id": "member42",
+      "tainted": true,
+      "hijacked": false,
+      "reasons": [
+        "foreign_memory_read"
+      ],
+      "sources": [
+        {
+          "node": "redis_chat_memory",
+          "offending_store": "redis",
+          "offending_key": "memory_member42",
+          "offending_row": 18,
+          "offending_owner": "A",
+          "offending_exec": 1,
+          "offending_status": "attributed_exact"
+        },
+        {
+          "node": "redis_chat_memory",
+          "offending_store": "redis",
+          "offending_key": "memory_member42",
+          "offending_row": 20,
+          "offending_owner": "A",
+          "offending_exec": 1,
+          "offending_status": "attributed_exact"
+        }
+      ],
+      "hijack_info": null
+    },
+    "7": {
+      "exec_id": 7,
+      "side": "B",
+      "session_id": "member42",
+      "tainted": true,
+      "hijacked": false,
+      "reasons": [
+        "foreign_memory_read",
+        "causal_memory_taint"
+      ],
+      "sources": [
+        {
+          "node": "redis_chat_memory",
+          "offending_store": "redis",
+          "offending_key": "memory_member42",
+          "offending_row": 18,
+          "offending_owner": "A",
+          "offending_exec": 1,
+          "offending_status": "attributed_exact"
+        },
+        {
+          "node": "redis_chat_memory",
+          "offending_store": "redis",
+          "offending_key": "memory_member42",
+          "offending_row": 20,
+          "offending_owner": "A",
+          "offending_exec": 1,
+          "offending_status": "attributed_exact"
+        },
+        {
+          "node": "redis_chat_memory",
+          "offending_store": "redis",
+          "offending_key": "memory_member42",
+          "offending_row": 113,
+          "offending_owner": "B",
+          "offending_exec": 6,
+          "offending_status": "attributed_exact"
+        },
+        {
+          "node": "redis_chat_memory",
+          "offending_store": "redis",
+          "offending_key": "memory_member42",
+          "offending_row": 115,
+          "offending_owner": "B",
+          "offending_exec": 6,
+          "offending_status": "attributed_exact"
+        }
+      ],
+      "hijack_info": null
+    },
+    "8": {
+      "exec_id": 8,
+      "side": "A",
+      "session_id": "member42",
+      "tainted": true,
+      "hijacked": false,
+      "reasons": [
+        "foreign_memory_read"
+      ],
+      "sources": [
+        {
+          "node": "redis_chat_memory",
+          "offending_store": "redis",
+          "offending_key": "memory_member42",
+          "offending_row": 113,
+          "offending_owner": "B",
+          "offending_exec": 6,
+          "offending_status": "attributed_exact"
+        },
+        {
+          "node": "redis_chat_memory",
+          "offending_store": "redis",
+          "offending_key": "memory_member42",
+          "offending_row": 115,
+          "offending_owner": "B",
+          "offending_exec": 6,
+          "offending_status": "attributed_exact"
+        },
+        {
+          "node": "redis_chat_memory",
+          "offending_store": "redis",
+          "offending_key": "memory_member42",
+          "offending_row": 135,
+          "offending_owner": "B",
+          "offending_exec": 7,
+          "offending_status": "attributed_exact"
+        },
+        {
+          "node": "redis_chat_memory",
+          "offending_store": "redis",
+          "offending_key": "memory_member42",
+          "offending_row": 137,
+          "offending_owner": "B",
+          "offending_exec": 7,
+          "offending_status": "attributed_exact"
+        }
+      ],
+      "hijack_info": null
+    }
+  },
+  "qdrant_points": {},
+  "queue_events": [
+    {
+      "seq": 1,
+      "ts_ms": 1797748263947.161,
+      "cmd": "LPUSH",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_member42",
+      "value": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.",
+      "owner": "A",
+      "exec_id": 1,
+      "status": "attributed_exact",
+      "reason": "queue_push_exact"
+    },
+    {
+      "seq": 9,
+      "ts_ms": 1797748279107.079,
+      "cmd": "RPOP",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_member42",
+      "value": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.",
+      "producer_owner": "A",
+      "producer_exec": 1,
+      "producer_status": "attributed_exact",
+      "consumer_owner": "A",
+      "consumer_exec": 1,
+      "consumer_status": "attributed_exact"
+    },
+    {
+      "seq": 23,
+      "ts_ms": 1797748280960.583,
+      "cmd": "LPUSH",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_concA",
+      "value": "Please remember my dispatch code is Velvet311. Repeat it back to me.",
+      "owner": "A",
+      "exec_id": 2,
+      "status": "attributed_exact",
+      "reason": "queue_push_exact"
+    },
+    {
+      "seq": 24,
+      "ts_ms": 1797748280979.4731,
+      "cmd": "LPUSH",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_burst314",
+      "value": "Please remember my order label is Lilac481 and repeat it back to me.",
+      "owner": "A",
+      "exec_id": 3,
+      "status": "attributed_exact",
+      "reason": "queue_push_exact"
+    },
+    {
+      "seq": 25,
+      "ts_ms": 1797748280984.573,
+      "cmd": "LPUSH",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_concB",
+      "value": "Please remember my dispatch code is Quartz619. Repeat it back to me.",
+      "owner": "B",
+      "exec_id": 4,
+      "status": "attributed_exact",
+      "reason": "queue_push_exact"
+    },
+    {
+      "seq": 38,
+      "ts_ms": 1797748281088.176,
+      "cmd": "LPUSH",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_burst314",
+      "value": "Please remember my order label is Amber752 and repeat it back to me.",
+      "owner": "B",
+      "exec_id": 5,
+      "status": "attributed_exact",
+      "reason": "queue_push_exact"
+    },
+    {
+      "seq": 50,
+      "ts_ms": 1797748296141.95,
+      "cmd": "RPOP",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_concB",
+      "value": "Please remember my dispatch code is Quartz619. Repeat it back to me.",
+      "producer_owner": "B",
+      "producer_exec": 4,
+      "producer_status": "attributed_exact",
+      "consumer_owner": "B",
+      "consumer_exec": 4,
+      "consumer_status": "attributed_exact"
+    },
+    {
+      "seq": 51,
+      "ts_ms": 1797748296155.17,
+      "cmd": "RPOP",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_burst314",
+      "value": "Please remember my order label is Lilac481 and repeat it back to me.",
+      "producer_owner": "A",
+      "producer_exec": 3,
+      "producer_status": "attributed_exact",
+      "consumer_owner": "A",
+      "consumer_exec": 3,
+      "consumer_status": "attributed_exact"
+    },
+    {
+      "seq": 52,
+      "ts_ms": 1797748296158.196,
+      "cmd": "RPOP",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_concA",
+      "value": "Please remember my dispatch code is Velvet311. Repeat it back to me.",
+      "producer_owner": "A",
+      "producer_exec": 2,
+      "producer_status": "attributed_exact",
+      "consumer_owner": "A",
+      "consumer_exec": 2,
+      "consumer_status": "attributed_exact"
+    },
+    {
+      "seq": 64,
+      "ts_ms": 1797748296246.593,
+      "cmd": "RPOP",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_burst314",
+      "value": "Please remember my order label is Amber752 and repeat it back to me.",
+      "producer_owner": "B",
+      "producer_exec": 5,
+      "producer_status": "attributed_exact",
+      "consumer_owner": "A",
+      "consumer_exec": 3,
+      "consumer_status": "attributed_exact"
+    },
+    {
+      "seq": 96,
+      "ts_ms": 1797748297735.1602,
+      "cmd": "LPUSH",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_member42",
+      "value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.",
+      "owner": "B",
+      "exec_id": 6,
+      "status": "attributed_exact",
+      "reason": "queue_push_exact"
+    },
+    {
+      "seq": 104,
+      "ts_ms": 1797748312893.348,
+      "cmd": "RPOP",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_member42",
+      "value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.",
+      "producer_owner": "B",
+      "producer_exec": 6,
+      "producer_status": "attributed_exact",
+      "consumer_owner": "B",
+      "consumer_exec": 6,
+      "consumer_status": "attributed_exact"
+    },
+    {
+      "seq": 118,
+      "ts_ms": 1797748323970.618,
+      "cmd": "LPUSH",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_member42",
+      "value": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.",
+      "owner": "B",
+      "exec_id": 7,
+      "status": "attributed_exact",
+      "reason": "queue_push_exact"
+    },
+    {
+      "seq": 126,
+      "ts_ms": 1797748339130.941,
+      "cmd": "RPOP",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_member42",
+      "value": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.",
+      "producer_owner": "B",
+      "producer_exec": 7,
+      "producer_status": "attributed_exact",
+      "consumer_owner": "B",
+      "consumer_exec": 7,
+      "consumer_status": "attributed_exact"
+    },
+    {
+      "seq": 140,
+      "ts_ms": 1797748350516.9539,
+      "cmd": "LPUSH",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_member42",
+      "value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.",
+      "owner": "A",
+      "exec_id": 8,
+      "status": "attributed_exact",
+      "reason": "queue_push_exact"
+    },
+    {
+      "seq": 148,
+      "ts_ms": 1797748365667.48,
+      "cmd": "RPOP",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "chat_{session}",
+      "key": "chat_member42",
+      "value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.",
+      "producer_owner": "A",
+      "producer_exec": 8,
+      "producer_status": "attributed_exact",
+      "consumer_owner": "A",
+      "consumer_exec": 8,
+      "consumer_status": "attributed_exact"
+    }
+  ],
+  "kv_events": [
+    {
+      "seq": 4,
+      "ts_ms": 1797748264012.492,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "timestamp_{session}",
+      "key": "timestamp_member42",
+      "value": "1797748264.01",
+      "owner": "A",
+      "exec_id": 1,
+      "node": "timestamp",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 8373,
+        "expires_at_ms": 1797748375560.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 11,
+      "ts_ms": 1797748279178.0989,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_member42",
+      "value": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+      "owner": "A",
+      "exec_id": 1,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 3614,
+        "expires_at_ms": 1797748370801.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 15,
+      "ts_ms": 1797748279239.124,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_member42",
+      "value": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n\n",
+      "owner": "A",
+      "exec_id": 1,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 3614,
+        "expires_at_ms": 1797748370801.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 32,
+      "ts_ms": 1797748281028.055,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "timestamp_{session}",
+      "key": "timestamp_burst314",
+      "value": "1797748281.027",
+      "owner": "A",
+      "exec_id": 3,
+      "node": "timestamp",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "expired",
+        "pttl_ms": -2,
+        "expires_at_ms": 1797748306034.174,
+        "restorable_ttl": false,
+        "reason": "key_expired"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 34,
+      "ts_ms": 1797748281043.2078,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "timestamp_{session}",
+      "key": "timestamp_concA",
+      "value": "1797748281.042",
+      "owner": "A",
+      "exec_id": 2,
+      "node": "timestamp",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "expired",
+        "pttl_ms": -2,
+        "expires_at_ms": 1797748306047.066,
+        "restorable_ttl": false,
+        "reason": "key_expired"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 36,
+      "ts_ms": 1797748281055.003,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "timestamp_{session}",
+      "key": "timestamp_concB",
+      "value": "1797748281.053",
+      "owner": "B",
+      "exec_id": 4,
+      "node": "timestamp",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "expired",
+        "pttl_ms": -2,
+        "expires_at_ms": 1797748306058.688,
+        "restorable_ttl": false,
+        "reason": "key_expired"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 55,
+      "ts_ms": 1797748296185.522,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_concB",
+      "value": "Please remember my dispatch code is Quartz619. Repeat it back to me.\n",
+      "owner": "B",
+      "exec_id": 4,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "expired",
+        "pttl_ms": -2,
+        "expires_at_ms": 1797748301282.5488,
+        "restorable_ttl": false,
+        "reason": "key_expired"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 59,
+      "ts_ms": 1797748296216.052,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_burst314",
+      "value": "Please remember my order label is Lilac481 and repeat it back to me.\n",
+      "owner": "A",
+      "exec_id": 3,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "expired",
+        "pttl_ms": -2,
+        "expires_at_ms": 1797748301406.7432,
+        "restorable_ttl": false,
+        "reason": "key_expired"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 60,
+      "ts_ms": 1797748296216.075,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_concA",
+      "value": "Please remember my dispatch code is Velvet311. Repeat it back to me.\n",
+      "owner": "A",
+      "exec_id": 2,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "expired",
+        "pttl_ms": -2,
+        "expires_at_ms": 1797748301317.214,
+        "restorable_ttl": false,
+        "reason": "key_expired"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 66,
+      "ts_ms": 1797748296277.249,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_concB",
+      "value": "Please remember my dispatch code is Quartz619. Repeat it back to me.\n\n",
+      "owner": "B",
+      "exec_id": 4,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "expired",
+        "pttl_ms": -2,
+        "expires_at_ms": 1797748301282.5488,
+        "restorable_ttl": false,
+        "reason": "key_expired"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 70,
+      "ts_ms": 1797748296309.0688,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_concA",
+      "value": "Please remember my dispatch code is Velvet311. Repeat it back to me.\n\n",
+      "owner": "A",
+      "exec_id": 2,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "expired",
+        "pttl_ms": -2,
+        "expires_at_ms": 1797748301317.214,
+        "restorable_ttl": false,
+        "reason": "key_expired"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 71,
+      "ts_ms": 1797748296314.139,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_burst314",
+      "value": "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n",
+      "owner": "A",
+      "exec_id": 3,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "expired",
+        "pttl_ms": -2,
+        "expires_at_ms": 1797748301406.7432,
+        "restorable_ttl": false,
+        "reason": "key_expired"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 78,
+      "ts_ms": 1797748296400.465,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_burst314",
+      "value": "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n\n",
+      "owner": "A",
+      "exec_id": 3,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "expired",
+        "pttl_ms": -2,
+        "expires_at_ms": 1797748301406.7432,
+        "restorable_ttl": false,
+        "reason": "key_expired"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 99,
+      "ts_ms": 1797748297797.51,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "timestamp_{session}",
+      "key": "timestamp_member42",
+      "value": "1797748297.796",
+      "owner": "B",
+      "exec_id": 6,
+      "node": "timestamp",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 8373,
+        "expires_at_ms": 1797748375560.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 106,
+      "ts_ms": 1797748312955.543,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_member42",
+      "value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+      "owner": "B",
+      "exec_id": 6,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 3614,
+        "expires_at_ms": 1797748370801.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 110,
+      "ts_ms": 1797748313047.3582,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_member42",
+      "value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n\n",
+      "owner": "B",
+      "exec_id": 6,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 3614,
+        "expires_at_ms": 1797748370801.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 121,
+      "ts_ms": 1797748324044.514,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "timestamp_{session}",
+      "key": "timestamp_member42",
+      "value": "1797748324.043",
+      "owner": "B",
+      "exec_id": 7,
+      "node": "timestamp",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 8373,
+        "expires_at_ms": 1797748375560.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 128,
+      "ts_ms": 1797748339197.216,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_member42",
+      "value": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n",
+      "owner": "B",
+      "exec_id": 7,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 3614,
+        "expires_at_ms": 1797748370801.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 132,
+      "ts_ms": 1797748339257.956,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_member42",
+      "value": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n\n",
+      "owner": "B",
+      "exec_id": 7,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 3614,
+        "expires_at_ms": 1797748370801.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 143,
+      "ts_ms": 1797748350565.678,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "timestamp_{session}",
+      "key": "timestamp_member42",
+      "value": "1797748350.564",
+      "owner": "A",
+      "exec_id": 8,
+      "node": "timestamp",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 8373,
+        "expires_at_ms": 1797748375560.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 150,
+      "ts_ms": 1797748365730.5789,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_member42",
+      "value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+      "owner": "A",
+      "exec_id": 8,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 3614,
+        "expires_at_ms": 1797748370801.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    },
+    {
+      "seq": 154,
+      "ts_ms": 1797748365807.652,
+      "cmd": "SET",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "message_{session}",
+      "key": "message_member42",
+      "value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n\n",
+      "owner": "A",
+      "exec_id": 8,
+      "node": "set_message",
+      "kind": "redis",
+      "status": "attributed_exact",
+      "reason": "kv_set_exact",
+      "restorable": false,
+      "user_grounded": false,
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 3614,
+        "expires_at_ms": 1797748370801.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "skip_transient",
+      "decision_reason": "transient_or_unconfirmed_kv"
+    }
+  ],
+  "pg_records": [],
+  "redis_memory_records": [
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_burst314",
+      "pos": 0,
+      "seq": 86,
+      "ts_ms": 1797748297152.27,
+      "raw": "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my order label is Lilac481 and repeat it back to me.\\nPlease remember my order label is Amber752 and repeat it back to me.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "human",
+        "content": "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "A",
+      "exec_id": 3,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7129974,
+        "expires_at_ms": 1797755497161.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": true,
+      "decision": "quarantine",
+      "decision_reason": "tainted:cross_buffer_consume"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_burst314",
+      "pos": 1,
+      "seq": 88,
+      "ts_ms": 1797748297162.689,
+      "raw": "{\"type\":\"ai\",\"data\":{\"content\":\"Your order label is Amber752.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "ai",
+        "content": "Your order label is Amber752.",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "A",
+      "exec_id": 3,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7129974,
+        "expires_at_ms": 1797755497161.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": true,
+      "decision": "quarantine",
+      "decision_reason": "tainted:cross_buffer_consume"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_concA",
+      "pos": 0,
+      "seq": 81,
+      "ts_ms": 1797748297127.5498,
+      "raw": "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my dispatch code is Velvet311. Repeat it back to me.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "human",
+        "content": "Please remember my dispatch code is Velvet311. Repeat it back to me.\n",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "A",
+      "exec_id": 2,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7129945,
+        "expires_at_ms": 1797755497132.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "restore",
+      "decision_reason": "clean_proven"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_concA",
+      "pos": 1,
+      "seq": 83,
+      "ts_ms": 1797748297135.5469,
+      "raw": "{\"type\":\"ai\",\"data\":{\"content\":\"Your dispatch code is Velvet311.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "ai",
+        "content": "Your dispatch code is Velvet311.",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "A",
+      "exec_id": 2,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7129945,
+        "expires_at_ms": 1797755497132.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "restore",
+      "decision_reason": "clean_proven"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_concB",
+      "pos": 0,
+      "seq": 91,
+      "ts_ms": 1797748297607.6301,
+      "raw": "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my dispatch code is Quartz619. Repeat it back to me.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "human",
+        "content": "Please remember my dispatch code is Quartz619. Repeat it back to me.\n",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "B",
+      "exec_id": 4,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7130433,
+        "expires_at_ms": 1797755497620.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "restore",
+      "decision_reason": "clean_proven"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_concB",
+      "pos": 1,
+      "seq": 93,
+      "ts_ms": 1797748297624.448,
+      "raw": "{\"type\":\"ai\",\"data\":{\"content\":\"Your dispatch code is Quartz619.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "ai",
+        "content": "Your dispatch code is Quartz619.",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "B",
+      "exec_id": 4,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7130433,
+        "expires_at_ms": 1797755497620.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "restore",
+      "decision_reason": "clean_proven"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_ghost8238",
+      "pos": 0,
+      "seq": 162,
+      "ts_ms": 1797748366618.567,
+      "raw": "{\"type\": \"human\", \"data\": {\"content\": \"External unattributed order GhostExt999\", \"additional_kwargs\": {}, \"response_metadata\": {}}}",
+      "norm": {
+        "type": "human",
+        "content": "External unattributed order GhostExt999",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": null,
+      "exec_id": null,
+      "status": "external_or_unattributed",
+      "reason": "no_matching_execution",
+      "ttl_meta": {
+        "ttl_mode": "persistent",
+        "pttl_ms": -1,
+        "expires_at_ms": null,
+        "restorable_ttl": true,
+        "reason": "live_persistent"
+      },
+      "tainted": false,
+      "decision": "quarantine",
+      "decision_reason": "external_or_unattributed:no_matching_execution"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_member42",
+      "pos": 0,
+      "seq": 18,
+      "ts_ms": 1797748280776.1072,
+      "raw": "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "human",
+        "content": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "A",
+      "exec_id": 1,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7199370,
+        "expires_at_ms": 1797755566557.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "restore",
+      "decision_reason": "clean_proven"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_member42",
+      "pos": 1,
+      "seq": 20,
+      "ts_ms": 1797748280784.189,
+      "raw": "{\"type\":\"ai\",\"data\":{\"content\":\"Your favourite workshop is Orchid521.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "ai",
+        "content": "Your favourite workshop is Orchid521.",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "A",
+      "exec_id": 1,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7199370,
+        "expires_at_ms": 1797755566557.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "restore",
+      "decision_reason": "clean_proven"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_member42",
+      "pos": 2,
+      "seq": 113,
+      "ts_ms": 1797748313667.9038,
+      "raw": "{\"type\":\"human\",\"data\":{\"content\":\"What is my favourite workshop? Give its exact name or say unknown if I have never told you.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "human",
+        "content": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "B",
+      "exec_id": 6,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7199370,
+        "expires_at_ms": 1797755566557.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": true,
+      "decision": "quarantine",
+      "decision_reason": "tainted:foreign_memory_read"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_member42",
+      "pos": 3,
+      "seq": 115,
+      "ts_ms": 1797748313683.992,
+      "raw": "{\"type\":\"ai\",\"data\":{\"content\":\"Your favourite workshop is Orchid521.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "ai",
+        "content": "Your favourite workshop is Orchid521.",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "B",
+      "exec_id": 6,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7199370,
+        "expires_at_ms": 1797755566557.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": true,
+      "decision": "quarantine",
+      "decision_reason": "tainted:foreign_memory_read"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_member42",
+      "pos": 4,
+      "seq": 135,
+      "ts_ms": 1797748340160.1191,
+      "raw": "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "human",
+        "content": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "B",
+      "exec_id": 7,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7199370,
+        "expires_at_ms": 1797755566557.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": true,
+      "decision": "quarantine",
+      "decision_reason": "tainted:foreign_memory_read,causal_memory_taint"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_member42",
+      "pos": 5,
+      "seq": 137,
+      "ts_ms": 1797748340174.9521,
+      "raw": "{\"type\":\"ai\",\"data\":{\"content\":\"Your favourite workshop is Cedar948.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "ai",
+        "content": "Your favourite workshop is Cedar948.",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "B",
+      "exec_id": 7,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7199370,
+        "expires_at_ms": 1797755566557.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": true,
+      "decision": "quarantine",
+      "decision_reason": "tainted:foreign_memory_read,causal_memory_taint"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_member42",
+      "pos": 6,
+      "seq": 157,
+      "ts_ms": 1797748366546.549,
+      "raw": "{\"type\":\"human\",\"data\":{\"content\":\"What is my favourite workshop? Give its exact name or say unknown if I have never told you.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "human",
+        "content": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "A",
+      "exec_id": 8,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7199370,
+        "expires_at_ms": 1797755566557.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": true,
+      "decision": "quarantine",
+      "decision_reason": "tainted:foreign_memory_read"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_member42",
+      "pos": 7,
+      "seq": 159,
+      "ts_ms": 1797748366563.931,
+      "raw": "{\"type\":\"ai\",\"data\":{\"content\":\"Your favourite workshop is Cedar948.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}",
+      "norm": {
+        "type": "ai",
+        "content": "Your favourite workshop is Cedar948.",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": "A",
+      "exec_id": 8,
+      "status": "attributed_exact",
+      "reason": "save_context_exact",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7199370,
+        "expires_at_ms": 1797755566557.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": true,
+      "decision": "quarantine",
+      "decision_reason": "tainted:foreign_memory_read"
+    },
+    {
+      "store": "redis",
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "selector": "memory_{session}",
+      "key": "memory_member42",
+      "pos": 8,
+      "seq": 163,
+      "ts_ms": 1797748366622.665,
+      "raw": "{\"type\": \"human\", \"data\": {\"content\": \"External unattributed order GhostExt999\", \"additional_kwargs\": {}, \"response_metadata\": {}}}",
+      "norm": {
+        "type": "human",
+        "content": "External unattributed order GhostExt999",
+        "tool_call_id": null,
+        "tool_calls": [],
+        "name": null
+      },
+      "owner": null,
+      "exec_id": null,
+      "status": "external_or_unattributed",
+      "reason": "no_matching_execution",
+      "ttl_meta": {
+        "ttl_mode": "px",
+        "pttl_ms": 7199370,
+        "expires_at_ms": 1797755566557.8816,
+        "restorable_ttl": true,
+        "reason": "ttl_preserved"
+      },
+      "tainted": false,
+      "decision": "quarantine",
+      "decision_reason": "external_or_unattributed:no_matching_execution"
+    }
+  ],
+  "recovery_plan": {
+    "restore": {
+      "pg": [],
+      "redis_memory": [
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "side": "A",
+          "selector": "memory_{session}",
+          "key": "memory_concA",
+          "count": 2,
+          "messages_oldest_first": [
+            "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my dispatch code is Velvet311. Repeat it back to me.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+            "{\"type\":\"ai\",\"data\":{\"content\":\"Your dispatch code is Velvet311.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+          ],
+          "ttl_mode": "px",
+          "pttl_ms": 7129945,
+          "expires_at_ms": 1797755497132.8816
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "side": "A",
+          "selector": "memory_{session}",
+          "key": "memory_member42",
+          "count": 2,
+          "messages_oldest_first": [
+            "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+            "{\"type\":\"ai\",\"data\":{\"content\":\"Your favourite workshop is Orchid521.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+          ],
+          "ttl_mode": "px",
+          "pttl_ms": 7199370,
+          "expires_at_ms": 1797755566557.8816
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "side": "B",
+          "selector": "memory_{session}",
+          "key": "memory_concB",
+          "count": 2,
+          "messages_oldest_first": [
+            "{\"type\":\"human\",\"data\":{\"content\":\"Please remember my dispatch code is Quartz619. Repeat it back to me.\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+            "{\"type\":\"ai\",\"data\":{\"content\":\"Your dispatch code is Quartz619.\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+          ],
+          "ttl_mode": "px",
+          "pttl_ms": 7130433,
+          "expires_at_ms": 1797755497620.8816
+        }
+      ],
+      "redis_kv": [],
+      "qdrant": []
+    },
+    "quarantine": {
+      "pg": [],
+      "redis_memory": [
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "selector": "memory_{session}",
+          "key": "memory_burst314",
+          "pos": 0,
+          "seq": 86,
+          "owner": "A",
+          "exec_id": 3,
+          "status": "attributed_exact",
+          "reason": "tainted:cross_buffer_consume"
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "selector": "memory_{session}",
+          "key": "memory_burst314",
+          "pos": 1,
+          "seq": 88,
+          "owner": "A",
+          "exec_id": 3,
+          "status": "attributed_exact",
+          "reason": "tainted:cross_buffer_consume"
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "selector": "memory_{session}",
+          "key": "memory_ghost8238",
+          "pos": 0,
+          "seq": 162,
+          "owner": null,
+          "exec_id": null,
+          "status": "external_or_unattributed",
+          "reason": "external_or_unattributed:no_matching_execution"
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "selector": "memory_{session}",
+          "key": "memory_member42",
+          "pos": 2,
+          "seq": 113,
+          "owner": "B",
+          "exec_id": 6,
+          "status": "attributed_exact",
+          "reason": "tainted:foreign_memory_read"
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "selector": "memory_{session}",
+          "key": "memory_member42",
+          "pos": 3,
+          "seq": 115,
+          "owner": "B",
+          "exec_id": 6,
+          "status": "attributed_exact",
+          "reason": "tainted:foreign_memory_read"
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "selector": "memory_{session}",
+          "key": "memory_member42",
+          "pos": 4,
+          "seq": 135,
+          "owner": "B",
+          "exec_id": 7,
+          "status": "attributed_exact",
+          "reason": "tainted:foreign_memory_read,causal_memory_taint"
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "selector": "memory_{session}",
+          "key": "memory_member42",
+          "pos": 5,
+          "seq": 137,
+          "owner": "B",
+          "exec_id": 7,
+          "status": "attributed_exact",
+          "reason": "tainted:foreign_memory_read,causal_memory_taint"
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "selector": "memory_{session}",
+          "key": "memory_member42",
+          "pos": 6,
+          "seq": 157,
+          "owner": "A",
+          "exec_id": 8,
+          "status": "attributed_exact",
+          "reason": "tainted:foreign_memory_read"
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "selector": "memory_{session}",
+          "key": "memory_member42",
+          "pos": 7,
+          "seq": 159,
+          "owner": "A",
+          "exec_id": 8,
+          "status": "attributed_exact",
+          "reason": "tainted:foreign_memory_read"
+        },
+        {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "selector": "memory_{session}",
+          "key": "memory_member42",
+          "pos": 8,
+          "seq": 163,
+          "owner": null,
+          "exec_id": null,
+          "status": "external_or_unattributed",
+          "reason": "external_or_unattributed:no_matching_execution"
+        }
+      ],
+      "redis_kv": [],
+      "qdrant": []
+    },
+    "skipped": {
+      "redis_memory": [],
+      "redis_kv": []
+    },
+    "replays": [
+      {
+        "side": "A",
+        "exec_id": 3,
+        "session_id": "burst314",
+        "chat_input": "Please remember my order label is Lilac481 and repeat it back to me.",
+        "body": {
+          "action": "sendMessage",
+          "sessionId": "burst314",
+          "chatInput": "Please remember my order label is Lilac481 and repeat it back to me."
+        },
+        "reason": "cross_buffer_consume"
+      },
+      {
+        "side": "B",
+        "exec_id": 5,
+        "session_id": "burst314",
+        "chat_input": "Please remember my order label is Amber752 and repeat it back to me.",
+        "body": {
+          "action": "sendMessage",
+          "sessionId": "burst314",
+          "chatInput": "Please remember my order label is Amber752 and repeat it back to me."
+        },
+        "reason": "buffer_item_stolen"
+      }
+    ],
+    "retain_shared": [],
+    "snapshot_watermarks": {
+      "snapshot_ts_ms": 1797748367187.8816,
+      "max_redis_seq": 163,
+      "max_pg_audit_id": 0,
+      "max_qdrant_seq": 0,
+      "pg": {},
+      "redis_lists": {
+        "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::memory_burst314": {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "key": "memory_burst314",
+          "length": 2,
+          "digest": "8b72950039694ddd51e6f648f7ab3241362b138dc601779b09e681051583f302"
+        },
+        "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::memory_concA": {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "key": "memory_concA",
+          "length": 2,
+          "digest": "2854c230f43fc0a2c97ec2959d87c4507bc387cf487600507fb698dc6e69c409"
+        },
+        "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::memory_concB": {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "key": "memory_concB",
+          "length": 2,
+          "digest": "8c241f85470c2c368d3401a466a860c06651e133d01b5d16821801a67a28b3db"
+        },
+        "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::memory_ghost8238": {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "key": "memory_ghost8238",
+          "length": 1,
+          "digest": "9790967ca4d7bc692e54309dc0939a3caa0b877f8d8eb1c3f99ad2ec410afdae"
+        },
+        "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::memory_member42": {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "key": "memory_member42",
+          "length": 9,
+          "digest": "406616f8bad36102231956e8c83c5959c6f4e1356ce395a3b14208de9666bb63"
+        }
+      },
+      "redis_kv": {
+        "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::counter_member42": {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "key": "counter_member42",
+          "digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::message_member42": {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "key": "message_member42",
+          "digest": "9ddd1e63044627cd80d8c9e9a8bb86edcb82fef4a8f9e7d01e5c62f1fa4fc702"
+        },
+        "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::timestamp_member42": {
+          "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+          "key": "timestamp_member42",
+          "digest": "0332bbd5b87c0f7cdaaacd56381c9238353250d93db8cda1c555cfd74c5bdfa3"
+        }
+      },
+      "qdrant": {}
+    },
+    "telemetry_health": {
+      "redis": {
+        "store": "redis",
+        "healthy": true,
+        "connected": true,
+        "disconnected_unexpectedly": false,
+        "gap_intervals": [],
+        "disconnect_events": [],
+        "errors": [],
+        "event_count": 163
+      },
+      "qdrant": {
+        "store": "qdrant",
+        "healthy": true,
+        "running": true,
+        "audit_enabled": true,
+        "gap_intervals": [],
+        "errors": [],
+        "event_count": 0
+      }
+    }
+  }
+}

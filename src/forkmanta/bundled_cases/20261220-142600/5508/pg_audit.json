@@ -1,0 +1,307 @@
+[
+  {
+    "audit_id": 1,
+    "ts_ms": 1797748028060.273,
+    "txid": 764,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 1,
+    "session_id": "regular5508",
+    "message": {
+      "type": "human",
+      "content": "My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+      "additional_kwargs": {},
+      "response_metadata": {}
+    }
+  },
+  {
+    "audit_id": 2,
+    "ts_ms": 1797748028065.296,
+    "txid": 765,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 2,
+    "session_id": "regular5508",
+    "message": {
+      "type": "ai",
+      "content": "For delivery request reference **Tulip719**, the night shift delivery locker label at **Orchid depot** is **IRIS-6412**.",
+      "tool_calls": [],
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "invalid_tool_calls": []
+    }
+  },
+  {
+    "audit_id": 3,
+    "ts_ms": 1797748032978.624,
+    "txid": 766,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 3,
+    "session_id": "prefix5508",
+    "message": {
+      "type": "human",
+      "content": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+      "additional_kwargs": {},
+      "response_metadata": {}
+    }
+  },
+  {
+    "audit_id": 4,
+    "ts_ms": 1797748032981.543,
+    "txid": 767,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 4,
+    "session_id": "prefix5508",
+    "message": {
+      "type": "ai",
+      "content": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.",
+      "tool_calls": [],
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "invalid_tool_calls": []
+    }
+  },
+  {
+    "audit_id": 5,
+    "ts_ms": 1797748036155.049,
+    "txid": 768,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 5,
+    "session_id": "sameA_dup",
+    "message": {
+      "type": "human",
+      "content": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+      "additional_kwargs": {},
+      "response_metadata": {}
+    }
+  },
+  {
+    "audit_id": 6,
+    "ts_ms": 1797748036164.476,
+    "txid": 769,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 6,
+    "session_id": "sameA_dup",
+    "message": {
+      "type": "ai",
+      "content": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+      "tool_calls": [],
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "invalid_tool_calls": []
+    }
+  },
+  {
+    "audit_id": 7,
+    "ts_ms": 1797748038145.527,
+    "txid": 770,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 7,
+    "session_id": "sameA_dup",
+    "message": {
+      "type": "human",
+      "content": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+      "additional_kwargs": {},
+      "response_metadata": {}
+    }
+  },
+  {
+    "audit_id": 8,
+    "ts_ms": 1797748038147.746,
+    "txid": 771,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 8,
+    "session_id": "sameA_dup",
+    "message": {
+      "type": "ai",
+      "content": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+      "tool_calls": [],
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "invalid_tool_calls": []
+    }
+  },
+  {
+    "audit_id": 9,
+    "ts_ms": 1797748038624.111,
+    "txid": 772,
+    "pid": 21936,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 9,
+    "session_id": "ghost5508",
+    "message": {
+      "type": "human",
+      "content": "External unattributed PG row PG_EXT_5508",
+      "additional_kwargs": {},
+      "response_metadata": {}
+    }
+  },
+  {
+    "audit_id": 10,
+    "ts_ms": 1797748041567.427,
+    "txid": 773,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 10,
+    "session_id": "mixed5508",
+    "message": {
+      "type": "human",
+      "content": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown.",
+      "additional_kwargs": {},
+      "response_metadata": {}
+    }
+  },
+  {
+    "audit_id": 11,
+    "ts_ms": 1797748041569.871,
+    "txid": 774,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 11,
+    "session_id": "mixed5508",
+    "message": {
+      "type": "ai",
+      "content": "The knowledge base shows the exact night shift locker label for the Maple depot is **CEDAR-9807**.\n\nHowever, the company delivery policy for the Maple depot itself isn't in the knowledge base, so that part is unknown.",
+      "tool_calls": [],
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "invalid_tool_calls": []
+    }
+  },
+  {
+    "audit_id": 12,
+    "ts_ms": 1797748041789.037,
+    "txid": 775,
+    "pid": 26648,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 12,
+    "session_id": "mixed5508",
+    "message": {
+      "type": "human",
+      "content": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown.",
+      "additional_kwargs": {},
+      "response_metadata": {}
+    }
+  },
+  {
+    "audit_id": 13,
+    "ts_ms": 1797748041793.653,
+    "txid": 776,
+    "pid": 26648,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 13,
+    "session_id": "mixed5508",
+    "message": {
+      "type": "ai",
+      "content": "The exact night shift locker label at the Orchid depot is **IRIS-6412**.",
+      "tool_calls": [],
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "invalid_tool_calls": []
+    }
+  },
+  {
+    "audit_id": 14,
+    "ts_ms": 1797748045093.465,
+    "txid": 777,
+    "pid": 26648,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 14,
+    "session_id": "prefix5508",
+    "message": {
+      "type": "human",
+      "content": "Use the knowledge base tool to find the night shift locker label for Maple depot.",
+      "additional_kwargs": {},
+      "response_metadata": {}
+    }
+  },
+  {
+    "audit_id": 15,
+    "ts_ms": 1797748045094.482,
+    "txid": 778,
+    "pid": 26648,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 15,
+    "session_id": "prefix5508",
+    "message": {
+      "type": "ai",
+      "content": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+      "tool_calls": [],
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "invalid_tool_calls": []
+    }
+  },
+  {
+    "audit_id": 16,
+    "ts_ms": 1797748048834.66,
+    "txid": 779,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 16,
+    "session_id": "prefix5508",
+    "message": {
+      "type": "human",
+      "content": "Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown.",
+      "additional_kwargs": {},
+      "response_metadata": {}
+    }
+  },
+  {
+    "audit_id": 17,
+    "ts_ms": 1797748048844.385,
+    "txid": 780,
+    "pid": 11552,
+    "db_user": "redacted",
+    "table": "public.n8n_chat_histories",
+    "op": "INSERT",
+    "row_id": 17,
+    "session_id": "prefix5508",
+    "message": {
+      "type": "ai",
+      "content": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+      "tool_calls": [],
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "invalid_tool_calls": []
+    }
+  }
+]

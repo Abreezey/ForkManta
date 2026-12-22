@@ -1,0 +1,10 @@
+{
+  "8UAlcG7Urh2vGeok": {
+    "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+    "source": "INFO + CLIENT INFO"
+  },
+  "DRPFBSCbOfno4Iyr": {
+    "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+    "source": "INFO + CLIENT INFO"
+  }
+}

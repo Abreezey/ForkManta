@@ -1,0 +1,55 @@
+{
+  "shared": [],
+  "unknown": [
+    {
+      "side": "A",
+      "node": "Format Classes",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "A",
+      "node": "Decide Booking",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "A",
+      "node": "Decide Cancel",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "A",
+      "node": "Format My Bookings",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "A",
+      "node": "Parse Add Class",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "B",
+      "node": "Format Classes",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "B",
+      "node": "Decide Booking",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "B",
+      "node": "Decide Cancel",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "B",
+      "node": "Format My Bookings",
+      "reason": "outside-adapters"
+    },
+    {
+      "side": "B",
+      "node": "Parse Add Class",
+      "reason": "outside-adapters"
+    }
+  ]
+}

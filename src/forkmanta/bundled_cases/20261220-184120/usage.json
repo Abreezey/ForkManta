@@ -1,0 +1,17 @@
+{
+  "suite": "8238_interactive",
+  "requested": [
+    8238
+  ],
+  "mode": "8238_interactive",
+  "restart_mode": "n8n",
+  "branch_id": "br-20261220-104120-1642",
+  "failed": [],
+  "model_calls": 4,
+  "embeddings": 0,
+  "usage": {
+    "prompt_tokens": 252,
+    "completion_tokens": 71,
+    "total_tokens": 323
+  }
+}

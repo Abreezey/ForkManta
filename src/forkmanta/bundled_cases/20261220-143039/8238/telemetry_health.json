@@ -1,0 +1,21 @@
+{
+  "redis": {
+    "store": "redis",
+    "healthy": true,
+    "connected": true,
+    "disconnected_unexpectedly": false,
+    "gap_intervals": [],
+    "disconnect_events": [],
+    "errors": [],
+    "event_count": 163
+  },
+  "qdrant": {
+    "store": "qdrant",
+    "healthy": true,
+    "running": true,
+    "audit_enabled": true,
+    "gap_intervals": [],
+    "errors": [],
+    "event_count": 0
+  }
+}

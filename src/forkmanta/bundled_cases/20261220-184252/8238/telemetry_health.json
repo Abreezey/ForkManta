@@ -1,0 +1,12 @@
+{
+  "redis": {
+    "store": "redis",
+    "healthy": true,
+    "connected": true,
+    "disconnected_unexpectedly": false,
+    "gap_intervals": [],
+    "disconnect_events": [],
+    "errors": [],
+    "event_count": 44
+  }
+}

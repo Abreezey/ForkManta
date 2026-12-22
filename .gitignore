@@ -1,0 +1,35 @@
+# Local Python environments and build products
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.tsbuildinfo
+node_modules/
+frontend/.vite/
+
+# Keep the Python package src/forkmanta/runtime/ in Git.
+.env
+.env.*
+!.env.example
+.forkmanta/
+.forkmanta_workspace/
+/runtime/
+/runs/
+/exports/
+/forkmanta-n8n-runtime/
+*.sqlite
+*.sqlite-*
+*.log
+calls.jsonl
+!src/forkmanta/bundled_cases/**/calls.jsonl
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

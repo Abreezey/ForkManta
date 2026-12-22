@@ -1,0 +1,318 @@
+{
+  "pg": [],
+  "redis": [
+    {
+      "seq": 1,
+      "cmd": "LPUSH",
+      "key": "tg_8238cfg_a_chat_tg6137",
+      "ts_ms": 1797763391833.942,
+      "true_side": "A"
+    },
+    {
+      "seq": 2,
+      "cmd": "INCR",
+      "key": "tg_8238cfg_a_counter_tg6137",
+      "ts_ms": 1797763391840.495,
+      "true_side": "A"
+    },
+    {
+      "seq": 3,
+      "cmd": "EXPIRE",
+      "key": "tg_8238cfg_a_counter_tg6137",
+      "ts_ms": 1797763391840.944,
+      "true_side": "A"
+    },
+    {
+      "seq": 4,
+      "cmd": "SET",
+      "key": "tg_8238cfg_a_timestamp_tg6137",
+      "ts_ms": 1797763391855.216,
+      "true_side": "A"
+    },
+    {
+      "seq": 5,
+      "cmd": "EXPIRE",
+      "key": "tg_8238cfg_a_timestamp_tg6137",
+      "ts_ms": 1797763391855.557,
+      "true_side": "A"
+    },
+    {
+      "seq": 6,
+      "cmd": "LPUSH",
+      "key": "tg_8238cfg_b_chat_tg6137",
+      "ts_ms": 1797763392064.086,
+      "true_side": "B"
+    },
+    {
+      "seq": 7,
+      "cmd": "INCR",
+      "key": "tg_8238cfg_b_counter_tg6137",
+      "ts_ms": 1797763392080.3462,
+      "true_side": "B"
+    },
+    {
+      "seq": 8,
+      "cmd": "EXPIRE",
+      "key": "tg_8238cfg_b_counter_tg6137",
+      "ts_ms": 1797763392080.666,
+      "true_side": "B"
+    },
+    {
+      "seq": 9,
+      "cmd": "SET",
+      "key": "tg_8238cfg_b_timestamp_tg6137",
+      "ts_ms": 1797763392088.572,
+      "true_side": "B"
+    },
+    {
+      "seq": 10,
+      "cmd": "EXPIRE",
+      "key": "tg_8238cfg_b_timestamp_tg6137",
+      "ts_ms": 1797763392088.8938,
+      "true_side": "B"
+    },
+    {
+      "seq": 11,
+      "cmd": "GET",
+      "key": "tg_8238cfg_a_timestamp_tg6137",
+      "ts_ms": 1797763396872.7761,
+      "true_side": "A"
+    },
+    {
+      "seq": 12,
+      "cmd": "GET",
+      "key": "tg_8238cfg_b_timestamp_tg6137",
+      "ts_ms": 1797763397119.437,
+      "true_side": "B"
+    },
+    {
+      "seq": 13,
+      "cmd": "GET",
+      "key": "tg_8238cfg_a_timestamp_tg6137",
+      "ts_ms": 1797763401889.688,
+      "true_side": "A"
+    },
+    {
+      "seq": 14,
+      "cmd": "GET",
+      "key": "tg_8238cfg_b_timestamp_tg6137",
+      "ts_ms": 1797763402138.846,
+      "true_side": "B"
+    },
+    {
+      "seq": 15,
+      "cmd": "GET",
+      "key": "tg_8238cfg_a_timestamp_tg6137",
+      "ts_ms": 1797763406918.973,
+      "true_side": "A"
+    },
+    {
+      "seq": 16,
+      "cmd": "RPOP",
+      "key": "tg_8238cfg_a_chat_tg6137",
+      "ts_ms": 1797763406924.4558,
+      "true_side": "A"
+    },
+    {
+      "seq": 17,
+      "cmd": "GET",
+      "key": "tg_8238cfg_a_message_tg6137",
+      "ts_ms": 1797763406950.294,
+      "true_side": "A"
+    },
+    {
+      "seq": 18,
+      "cmd": "SET",
+      "key": "tg_8238cfg_a_message_tg6137",
+      "ts_ms": 1797763406981.174,
+      "true_side": "A"
+    },
+    {
+      "seq": 19,
+      "cmd": "EXPIRE",
+      "key": "tg_8238cfg_a_message_tg6137",
+      "ts_ms": 1797763406981.616,
+      "true_side": "A"
+    },
+    {
+      "seq": 20,
+      "cmd": "RPOP",
+      "key": "tg_8238cfg_a_chat_tg6137",
+      "ts_ms": 1797763407011.7769,
+      "true_side": "A"
+    },
+    {
+      "seq": 21,
+      "cmd": "GET",
+      "key": "tg_8238cfg_a_message_tg6137",
+      "ts_ms": 1797763407026.711,
+      "true_side": "A"
+    },
+    {
+      "seq": 22,
+      "cmd": "SET",
+      "key": "tg_8238cfg_a_message_tg6137",
+      "ts_ms": 1797763407030.534,
+      "true_side": "A"
+    },
+    {
+      "seq": 23,
+      "cmd": "EXPIRE",
+      "key": "tg_8238cfg_a_message_tg6137",
+      "ts_ms": 1797763407030.965,
+      "true_side": "A"
+    },
+    {
+      "seq": 24,
+      "cmd": "LRANGE",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763407071.834,
+      "true_side": "A"
+    },
+    {
+      "seq": 25,
+      "cmd": "GET",
+      "key": "tg_8238cfg_b_timestamp_tg6137",
+      "ts_ms": 1797763407501.42,
+      "true_side": "B"
+    },
+    {
+      "seq": 26,
+      "cmd": "RPOP",
+      "key": "tg_8238cfg_b_chat_tg6137",
+      "ts_ms": 1797763407507.3892,
+      "true_side": "B"
+    },
+    {
+      "seq": 27,
+      "cmd": "GET",
+      "key": "tg_8238cfg_b_message_tg6137",
+      "ts_ms": 1797763407537.914,
+      "true_side": "B"
+    },
+    {
+      "seq": 28,
+      "cmd": "SET",
+      "key": "tg_8238cfg_b_message_tg6137",
+      "ts_ms": 1797763407542.342,
+      "true_side": "B"
+    },
+    {
+      "seq": 29,
+      "cmd": "EXPIRE",
+      "key": "tg_8238cfg_b_message_tg6137",
+      "ts_ms": 1797763407542.9922,
+      "true_side": "B"
+    },
+    {
+      "seq": 30,
+      "cmd": "RPOP",
+      "key": "tg_8238cfg_b_chat_tg6137",
+      "ts_ms": 1797763407548.373,
+      "true_side": "B"
+    },
+    {
+      "seq": 31,
+      "cmd": "GET",
+      "key": "tg_8238cfg_b_message_tg6137",
+      "ts_ms": 1797763407568.408,
+      "true_side": "B"
+    },
+    {
+      "seq": 32,
+      "cmd": "SET",
+      "key": "tg_8238cfg_b_message_tg6137",
+      "ts_ms": 1797763407598.8938,
+      "true_side": "B"
+    },
+    {
+      "seq": 33,
+      "cmd": "EXPIRE",
+      "key": "tg_8238cfg_b_message_tg6137",
+      "ts_ms": 1797763407599.281,
+      "true_side": "B"
+    },
+    {
+      "seq": 34,
+      "cmd": "LRANGE",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763407628.905,
+      "true_side": "B"
+    },
+    {
+      "seq": 35,
+      "cmd": "LPUSH",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763408193.817,
+      "true_side": "A"
+    },
+    {
+      "seq": 36,
+      "cmd": "EXPIRE",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763408194.581,
+      "true_side": "A"
+    },
+    {
+      "seq": 37,
+      "cmd": "LPUSH",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763408195.297,
+      "true_side": "A"
+    },
+    {
+      "seq": 38,
+      "cmd": "EXPIRE",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763408195.772,
+      "true_side": "A"
+    },
+    {
+      "seq": 39,
+      "cmd": "LRANGE",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763408196.0671,
+      "true_side": "A"
+    },
+    {
+      "seq": 40,
+      "cmd": "LPUSH",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763408444.1172,
+      "true_side": "B"
+    },
+    {
+      "seq": 41,
+      "cmd": "EXPIRE",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763408451.864,
+      "true_side": "B"
+    },
+    {
+      "seq": 42,
+      "cmd": "LPUSH",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763408452.362,
+      "true_side": "B"
+    },
+    {
+      "seq": 43,
+      "cmd": "EXPIRE",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763408452.788,
+      "true_side": "B"
+    },
+    {
+      "seq": 44,
+      "cmd": "LRANGE",
+      "key": "memory_tg6137",
+      "ts_ms": 1797763408453.127,
+      "true_side": "B"
+    }
+  ],
+  "qdrant": [],
+  "workflow_ids": {
+    "A": "Lu7piYjhjRdEWDwW",
+    "B": "95Z58oVTzvHyyndN"
+  }
+}

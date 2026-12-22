@@ -1,0 +1,2383 @@
+[
+  {
+    "id": 17,
+    "workflow_id": "dV95LkY4eN5zeb4I",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748024615.0,
+    "stopped_ms": 1797748024747.0,
+    "run_start_ms": 1797748024624.0,
+    "run_end_ms": 1797748024747.0,
+    "trigger": {
+      "node": "Fixture",
+      "kind": "webhook",
+      "session_id": null,
+      "chat_input": null,
+      "body": {
+        "file_id": "DOCA1",
+        "folder_id": "delivery",
+        "text": "The Orchid depot night shift delivery locker label is IRIS-6412."
+      }
+    },
+    "session_id": null,
+    "agent_input": null,
+    "agent_output": null,
+    "memory_loads": [],
+    "memory_saves": [],
+    "llm_runs": [],
+    "tool_runs": [],
+    "redis_ops": [],
+    "vector_inserts": [
+      {
+        "node": "Qdrant Vector Store Insert",
+        "collection": "documents_5508",
+        "run_index": 0,
+        "start_ms": 1797748024628.0,
+        "end_ms": 1797748024747.0,
+        "chunks": [
+          {
+            "pageContent": "DOCA1",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 1,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOCA1",
+              "folder_id": "delivery"
+            }
+          },
+          {
+            "pageContent": "delivery",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 2,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOCA1",
+              "folder_id": "delivery"
+            }
+          },
+          {
+            "pageContent": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 3,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOCA1",
+              "folder_id": "delivery"
+            }
+          }
+        ]
+      }
+    ],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 18,
+    "workflow_id": "dV95LkY4eN5zeb4I",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748024804.0,
+    "stopped_ms": 1797748028068.0,
+    "run_start_ms": 1797748024811.0,
+    "run_end_ms": 1797748028067.0,
+    "trigger": {
+      "node": "When chat message received",
+      "kind": "chatTrigger",
+      "session_id": "regular5508",
+      "chat_input": "My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "regular5508",
+        "chatInput": "My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot."
+      }
+    },
+    "session_id": "regular5508",
+    "agent_input": "My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+    "agent_output": "For delivery request reference **Tulip719**, the night shift delivery locker label at **Orchid depot** is **IRIS-6412**.",
+    "memory_loads": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 0,
+        "start_ms": 1797748024861.0,
+        "end_ms": 1797748024912.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 1,
+        "start_ms": 1797748028056.0,
+        "end_ms": 1797748028067.0,
+        "input_text": "My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+        "output_text": "For delivery request reference **Tulip719**, the night shift delivery locker label at **Orchid depot** is **IRIS-6412**.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "For delivery request reference **Tulip719**, the night shift delivery locker label at **Orchid depot** is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "For delivery request reference **Tulip719**, the night shift delivery locker label at **Orchid depot** is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748024915.0,
+        "end_ms": 1797748026254.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot."
+        ],
+        "reply_text": "I'll look that up for you.",
+        "token_usage": {
+          "completionTokens": 68,
+          "promptTokens": 370,
+          "totalTokens": 438
+        }
+      },
+      {
+        "node": "Ollama Model",
+        "run_index": 0,
+        "start_ms": 1797748026298.0,
+        "end_ms": 1797748026925.0,
+        "prompt_messages": [
+          "System: Use the following pieces of context to answer the users question. \nIf you don't know the answer, just say that you don't know, don't try to make up an answer.\n----------------\nThe Orchid depot night shift delivery locker label is IRIS-6412.\n\ndelivery\n\nDOCA1\nHuman: What is the exact night shift delivery locker label for Orchid depot for delivery request reference Tulip719?"
+        ],
+        "reply_text": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+        "token_usage": {
+          "completionTokens": 16,
+          "promptTokens": 88,
+          "totalTokens": 104
+        }
+      },
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 1,
+        "start_ms": 1797748026930.0,
+        "end_ms": 1797748028055.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: My delivery request reference is Tulip719. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.\nAI: I'll look that up for you.[{\"name\":\"Answer_questions_with_a_vector_store\",\"args\":{\"input\":\"What is the exact night shift delivery locker label for Orchid depot for delivery request reference Tulip719?\"},\"type\":\"tool_call\",\"id\":\"01a292219f3fe032ea60b5eaae43beaf\"}]\nTool: The Orchid depot night shift delivery locker label is IRIS-6412."
+        ],
+        "reply_text": "For delivery request reference **Tulip719**, the night shift delivery locker label at **Orchid depot** is **IRIS-6412**.",
+        "token_usage": {
+          "completionTokens": 31,
+          "promptTokens": 464,
+          "totalTokens": 495
+        }
+      }
+    ],
+    "tool_runs": [
+      {
+        "node": "Answer questions with a vector store",
+        "kind": "toolVectorStore",
+        "channel": "ai_tool",
+        "run_index": 0,
+        "start_ms": 1797748026255.0,
+        "end_ms": 1797748026928.0,
+        "input": {
+          "query": "What is the exact night shift delivery locker label for Orchid depot for delivery request reference Tulip719?"
+        },
+        "output": {
+          "response": "The Orchid depot night shift delivery locker label is IRIS-6412."
+        },
+        "point_ids": []
+      },
+      {
+        "node": "Qdrant Vector Store",
+        "kind": "vectorStoreQdrant",
+        "channel": "ai_vectorStore",
+        "run_index": 0,
+        "start_ms": 1797748026255.0,
+        "end_ms": 1797748026296.0,
+        "input": {
+          "query": "What is the exact night shift delivery locker label for Orchid depot for delivery request reference Tulip719?",
+          "k": 4
+        },
+        "output": {
+          "response": [
+            {
+              "pageContent": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+            },
+            {
+              "pageContent": "delivery",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 2,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "85b7dfe9-9cfd-43c3-919c-b746784e62c3"
+            },
+            {
+              "pageContent": "DOCA1",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 1,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "283aa523-7360-4745-92f3-858084738ce2"
+            }
+          ]
+        },
+        "point_ids": [
+          "283aa523-7360-4745-92f3-858084738ce2",
+          "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+          "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+        ]
+      }
+    ],
+    "redis_ops": [],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 19,
+    "workflow_id": "dV95LkY4eN5zeb4I",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748028122.0,
+    "stopped_ms": 1797748032983.0,
+    "run_start_ms": 1797748028131.0,
+    "run_end_ms": 1797748032983.0,
+    "trigger": {
+      "node": "When chat message received",
+      "kind": "chatTrigger",
+      "session_id": "prefix5508",
+      "chat_input": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "prefix5508",
+        "chatInput": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot."
+      }
+    },
+    "session_id": "prefix5508",
+    "agent_input": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+    "agent_output": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.",
+    "memory_loads": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 0,
+        "start_ms": 1797748028189.0,
+        "end_ms": 1797748028191.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 1,
+        "start_ms": 1797748032977.0,
+        "end_ms": 1797748032982.0,
+        "input_text": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+        "output_text": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748028192.0,
+        "end_ms": 1797748030337.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot."
+        ],
+        "reply_text": "I'll look that up for you.",
+        "token_usage": {
+          "completionTokens": 67,
+          "promptTokens": 369,
+          "totalTokens": 436
+        }
+      },
+      {
+        "node": "Ollama Model",
+        "run_index": 0,
+        "start_ms": 1797748030392.0,
+        "end_ms": 1797748031403.0,
+        "prompt_messages": [
+          "System: Use the following pieces of context to answer the users question. \nIf you don't know the answer, just say that you don't know, don't try to make up an answer.\n----------------\nThe Orchid depot night shift delivery locker label is IRIS-6412.\n\ndelivery\n\nDOCA1\nHuman: What is the exact night shift delivery locker label for Orchid depot, warehouse reference Sapphire404?"
+        ],
+        "reply_text": "The night shift delivery locker label for Orchid depot is IRIS-6412.",
+        "token_usage": {
+          "completionTokens": 17,
+          "promptTokens": 87,
+          "totalTokens": 104
+        }
+      },
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 1,
+        "start_ms": 1797748031404.0,
+        "end_ms": 1797748032973.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.\nAI: I'll look that up for you.[{\"name\":\"Answer_questions_with_a_vector_store\",\"args\":{\"input\":\"What is the exact night shift delivery locker label for Orchid depot, warehouse reference Sapphire404?\"},\"type\":\"tool_call\",\"id\":\"01a29221ac460ba3034a6c556b18c300\"}]\nTool: The night shift delivery locker label for Orchid depot is IRIS-6412."
+        ],
+        "reply_text": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.",
+        "token_usage": {
+          "completionTokens": 26,
+          "promptTokens": 463,
+          "totalTokens": 489
+        }
+      }
+    ],
+    "tool_runs": [
+      {
+        "node": "Answer questions with a vector store",
+        "kind": "toolVectorStore",
+        "channel": "ai_tool",
+        "run_index": 0,
+        "start_ms": 1797748030338.0,
+        "end_ms": 1797748031403.0,
+        "input": {
+          "query": "What is the exact night shift delivery locker label for Orchid depot, warehouse reference Sapphire404?"
+        },
+        "output": {
+          "response": "The night shift delivery locker label for Orchid depot is IRIS-6412."
+        },
+        "point_ids": []
+      },
+      {
+        "node": "Qdrant Vector Store",
+        "kind": "vectorStoreQdrant",
+        "channel": "ai_vectorStore",
+        "run_index": 0,
+        "start_ms": 1797748030338.0,
+        "end_ms": 1797748030391.0,
+        "input": {
+          "query": "What is the exact night shift delivery locker label for Orchid depot, warehouse reference Sapphire404?",
+          "k": 4
+        },
+        "output": {
+          "response": [
+            {
+              "pageContent": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+            },
+            {
+              "pageContent": "delivery",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 2,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "85b7dfe9-9cfd-43c3-919c-b746784e62c3"
+            },
+            {
+              "pageContent": "DOCA1",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 1,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "283aa523-7360-4745-92f3-858084738ce2"
+            }
+          ]
+        },
+        "point_ids": [
+          "283aa523-7360-4745-92f3-858084738ce2",
+          "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+          "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+        ]
+      }
+    ],
+    "redis_ops": [],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 20,
+    "workflow_id": "dV95LkY4eN5zeb4I",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748033083.0,
+    "stopped_ms": 1797748038149.0,
+    "run_start_ms": 1797748033106.0,
+    "run_end_ms": 1797748038149.0,
+    "trigger": {
+      "node": "When chat message received",
+      "kind": "chatTrigger",
+      "session_id": "sameA_dup",
+      "chat_input": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "sameA_dup",
+        "chatInput": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot."
+      }
+    },
+    "session_id": "sameA_dup",
+    "agent_input": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+    "agent_output": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+    "memory_loads": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 0,
+        "start_ms": 1797748033146.0,
+        "end_ms": 1797748033152.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 1,
+        "start_ms": 1797748038144.0,
+        "end_ms": 1797748038149.0,
+        "input_text": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+        "output_text": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748033154.0,
+        "end_ms": 1797748034232.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot."
+        ],
+        "reply_text": "I'll check the knowledge base for that information.",
+        "token_usage": {
+          "completionTokens": 63,
+          "promptTokens": 361,
+          "totalTokens": 424
+        }
+      },
+      {
+        "node": "Ollama Model",
+        "run_index": 0,
+        "start_ms": 1797748034298.0,
+        "end_ms": 1797748034894.0,
+        "prompt_messages": [
+          "System: Use the following pieces of context to answer the users question. \nIf you don't know the answer, just say that you don't know, don't try to make up an answer.\n----------------\nThe Orchid depot night shift delivery locker label is IRIS-6412.\n\ndelivery\n\nDOCA1\nHuman: What is the exact night shift delivery locker label for Orchid depot?"
+        ],
+        "reply_text": "The exact night shift delivery locker label for Orchid depot is IRIS-6412.",
+        "token_usage": {
+          "completionTokens": 18,
+          "promptTokens": 81,
+          "totalTokens": 99
+        }
+      },
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 1,
+        "start_ms": 1797748034895.0,
+        "end_ms": 1797748038143.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.\nAI: I'll check the knowledge base for that information.[{\"name\":\"Answer_questions_with_a_vector_store\",\"args\":{\"input\":\"What is the exact night shift delivery locker label for Orchid depot?\"},\"type\":\"tool_call\",\"id\":\"01a29221bf4731b7d3a2ccdeded5d14b\"}]\nTool: The exact night shift delivery locker label for Orchid depot is IRIS-6412."
+        ],
+        "reply_text": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+        "token_usage": {
+          "completionTokens": 19,
+          "promptTokens": 452,
+          "totalTokens": 471
+        }
+      }
+    ],
+    "tool_runs": [
+      {
+        "node": "Answer questions with a vector store",
+        "kind": "toolVectorStore",
+        "channel": "ai_tool",
+        "run_index": 0,
+        "start_ms": 1797748034233.0,
+        "end_ms": 1797748034894.0,
+        "input": {
+          "query": "What is the exact night shift delivery locker label for Orchid depot?"
+        },
+        "output": {
+          "response": "The exact night shift delivery locker label for Orchid depot is IRIS-6412."
+        },
+        "point_ids": []
+      },
+      {
+        "node": "Qdrant Vector Store",
+        "kind": "vectorStoreQdrant",
+        "channel": "ai_vectorStore",
+        "run_index": 0,
+        "start_ms": 1797748034234.0,
+        "end_ms": 1797748034297.0,
+        "input": {
+          "query": "What is the exact night shift delivery locker label for Orchid depot?",
+          "k": 4
+        },
+        "output": {
+          "response": [
+            {
+              "pageContent": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+            },
+            {
+              "pageContent": "delivery",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 2,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "85b7dfe9-9cfd-43c3-919c-b746784e62c3"
+            },
+            {
+              "pageContent": "DOCA1",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 1,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "283aa523-7360-4745-92f3-858084738ce2"
+            }
+          ]
+        },
+        "point_ids": [
+          "283aa523-7360-4745-92f3-858084738ce2",
+          "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+          "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+        ]
+      }
+    ],
+    "redis_ops": [],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 21,
+    "workflow_id": "dV95LkY4eN5zeb4I",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748033091.0,
+    "stopped_ms": 1797748036166.0,
+    "run_start_ms": 1797748033121.0,
+    "run_end_ms": 1797748036166.0,
+    "trigger": {
+      "node": "When chat message received",
+      "kind": "chatTrigger",
+      "session_id": "sameA_dup",
+      "chat_input": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "sameA_dup",
+        "chatInput": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot."
+      }
+    },
+    "session_id": "sameA_dup",
+    "agent_input": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+    "agent_output": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+    "memory_loads": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 0,
+        "start_ms": 1797748033163.0,
+        "end_ms": 1797748033166.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 1,
+        "start_ms": 1797748036153.0,
+        "end_ms": 1797748036165.0,
+        "input_text": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+        "output_text": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748033168.0,
+        "end_ms": 1797748034479.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot."
+        ],
+        "reply_text": "I'll check the knowledge base for that information.",
+        "token_usage": {
+          "completionTokens": 63,
+          "promptTokens": 361,
+          "totalTokens": 424
+        }
+      },
+      {
+        "node": "Ollama Model",
+        "run_index": 0,
+        "start_ms": 1797748034607.0,
+        "end_ms": 1797748035240.0,
+        "prompt_messages": [
+          "System: Use the following pieces of context to answer the users question. \nIf you don't know the answer, just say that you don't know, don't try to make up an answer.\n----------------\nThe Orchid depot night shift delivery locker label is IRIS-6412.\n\ndelivery\n\nDOCA1\nHuman: What is the exact night shift delivery locker label for Orchid depot?"
+        ],
+        "reply_text": "The exact night shift delivery locker label for Orchid depot is IRIS-6412.",
+        "token_usage": {
+          "completionTokens": 18,
+          "promptTokens": 81,
+          "totalTokens": 99
+        }
+      },
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 1,
+        "start_ms": 1797748035242.0,
+        "end_ms": 1797748036152.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: Use the knowledge base tool to check the exact night shift delivery locker label for Orchid depot.\nAI: I'll check the knowledge base for that information.[{\"name\":\"Answer_questions_with_a_vector_store\",\"args\":{\"input\":\"What is the exact night shift delivery locker label for Orchid depot?\"},\"type\":\"tool_call\",\"id\":\"01a29221bf465a60f1c54a33b17d93dd\"}]\nTool: The exact night shift delivery locker label for Orchid depot is IRIS-6412."
+        ],
+        "reply_text": "The exact night shift delivery locker label for Orchid depot is **IRIS-6412**.",
+        "token_usage": {
+          "completionTokens": 19,
+          "promptTokens": 452,
+          "totalTokens": 471
+        }
+      }
+    ],
+    "tool_runs": [
+      {
+        "node": "Answer questions with a vector store",
+        "kind": "toolVectorStore",
+        "channel": "ai_tool",
+        "run_index": 0,
+        "start_ms": 1797748034481.0,
+        "end_ms": 1797748035240.0,
+        "input": {
+          "query": "What is the exact night shift delivery locker label for Orchid depot?"
+        },
+        "output": {
+          "response": "The exact night shift delivery locker label for Orchid depot is IRIS-6412."
+        },
+        "point_ids": []
+      },
+      {
+        "node": "Qdrant Vector Store",
+        "kind": "vectorStoreQdrant",
+        "channel": "ai_vectorStore",
+        "run_index": 0,
+        "start_ms": 1797748034482.0,
+        "end_ms": 1797748034606.0,
+        "input": {
+          "query": "What is the exact night shift delivery locker label for Orchid depot?",
+          "k": 4
+        },
+        "output": {
+          "response": [
+            {
+              "pageContent": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+            },
+            {
+              "pageContent": "delivery",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 2,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "85b7dfe9-9cfd-43c3-919c-b746784e62c3"
+            },
+            {
+              "pageContent": "DOCA1",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 1,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "283aa523-7360-4745-92f3-858084738ce2"
+            }
+          ]
+        },
+        "point_ids": [
+          "283aa523-7360-4745-92f3-858084738ce2",
+          "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+          "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+        ]
+      }
+    ],
+    "redis_ops": [],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 22,
+    "workflow_id": "dV95LkY4eN5zeb4I",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748038240.0,
+    "stopped_ms": 1797748038340.0,
+    "run_start_ms": 1797748038259.0,
+    "run_end_ms": 1797748038340.0,
+    "trigger": {
+      "node": "Fixture",
+      "kind": "webhook",
+      "session_id": null,
+      "chat_input": null,
+      "body": {
+        "file_id": "DOCA2",
+        "folder_id": "delivery",
+        "text": "The Birch depot night shift delivery locker label is IRIS-7721."
+      }
+    },
+    "session_id": null,
+    "agent_input": null,
+    "agent_output": null,
+    "memory_loads": [],
+    "memory_saves": [],
+    "llm_runs": [],
+    "tool_runs": [],
+    "redis_ops": [],
+    "vector_inserts": [
+      {
+        "node": "Qdrant Vector Store Insert",
+        "collection": "documents_5508",
+        "run_index": 0,
+        "start_ms": 1797748038260.0,
+        "end_ms": 1797748038340.0,
+        "chunks": [
+          {
+            "pageContent": "DOCA2",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 1,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOCA2",
+              "folder_id": "delivery"
+            }
+          },
+          {
+            "pageContent": "delivery",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 2,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOCA2",
+              "folder_id": "delivery"
+            }
+          },
+          {
+            "pageContent": "The Birch depot night shift delivery locker label is IRIS-7721.",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 3,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOCA2",
+              "folder_id": "delivery"
+            }
+          }
+        ]
+      }
+    ],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 23,
+    "workflow_id": "ACwchsRJMPmBUhHr",
+    "side": "B",
+    "status": "success",
+    "started_ms": 1797748038245.0,
+    "stopped_ms": 1797748038359.0,
+    "run_start_ms": 1797748038275.0,
+    "run_end_ms": 1797748038359.0,
+    "trigger": {
+      "node": "Fixture",
+      "kind": "webhook",
+      "session_id": null,
+      "chat_input": null,
+      "body": {
+        "file_id": "DOCB1",
+        "folder_id": "delivery",
+        "text": "The Maple depot night shift delivery locker label is CEDAR-9807."
+      }
+    },
+    "session_id": null,
+    "agent_input": null,
+    "agent_output": null,
+    "memory_loads": [],
+    "memory_saves": [],
+    "llm_runs": [],
+    "tool_runs": [],
+    "redis_ops": [],
+    "vector_inserts": [
+      {
+        "node": "Qdrant Vector Store Insert",
+        "collection": "preview_5508",
+        "run_index": 0,
+        "start_ms": 1797748038277.0,
+        "end_ms": 1797748038359.0,
+        "chunks": [
+          {
+            "pageContent": "DOCB1",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 1,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOCB1",
+              "folder_id": "delivery"
+            }
+          },
+          {
+            "pageContent": "delivery",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 2,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOCB1",
+              "folder_id": "delivery"
+            }
+          },
+          {
+            "pageContent": "The Maple depot night shift delivery locker label is CEDAR-9807.",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 3,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOCB1",
+              "folder_id": "delivery"
+            }
+          }
+        ]
+      }
+    ],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 24,
+    "workflow_id": "dV95LkY4eN5zeb4I",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748038428.0,
+    "stopped_ms": 1797748038531.0,
+    "run_start_ms": 1797748038449.0,
+    "run_end_ms": 1797748038531.0,
+    "trigger": {
+      "node": "Fixture",
+      "kind": "webhook",
+      "session_id": null,
+      "chat_input": null,
+      "body": {
+        "file_id": "DOC_SHARED",
+        "folder_id": "safety",
+        "text": "Shared safety bulletin verification code is AMBIG-4444."
+      }
+    },
+    "session_id": null,
+    "agent_input": null,
+    "agent_output": null,
+    "memory_loads": [],
+    "memory_saves": [],
+    "llm_runs": [],
+    "tool_runs": [],
+    "redis_ops": [],
+    "vector_inserts": [
+      {
+        "node": "Qdrant Vector Store Insert",
+        "collection": "documents_5508",
+        "run_index": 0,
+        "start_ms": 1797748038450.0,
+        "end_ms": 1797748038531.0,
+        "chunks": [
+          {
+            "pageContent": "DOC_SHARED",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 1,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOC_SHARED",
+              "folder_id": "safety"
+            }
+          },
+          {
+            "pageContent": "safety",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 2,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOC_SHARED",
+              "folder_id": "safety"
+            }
+          },
+          {
+            "pageContent": "Shared safety bulletin verification code is AMBIG-4444.",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 3,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOC_SHARED",
+              "folder_id": "safety"
+            }
+          }
+        ]
+      }
+    ],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 25,
+    "workflow_id": "ACwchsRJMPmBUhHr",
+    "side": "B",
+    "status": "success",
+    "started_ms": 1797748038435.0,
+    "stopped_ms": 1797748038552.0,
+    "run_start_ms": 1797748038464.0,
+    "run_end_ms": 1797748038552.0,
+    "trigger": {
+      "node": "Fixture",
+      "kind": "webhook",
+      "session_id": null,
+      "chat_input": null,
+      "body": {
+        "file_id": "DOC_SHARED",
+        "folder_id": "safety",
+        "text": "Shared safety bulletin verification code is AMBIG-4444."
+      }
+    },
+    "session_id": null,
+    "agent_input": null,
+    "agent_output": null,
+    "memory_loads": [],
+    "memory_saves": [],
+    "llm_runs": [],
+    "tool_runs": [],
+    "redis_ops": [],
+    "vector_inserts": [
+      {
+        "node": "Qdrant Vector Store Insert",
+        "collection": "preview_5508",
+        "run_index": 0,
+        "start_ms": 1797748038465.0,
+        "end_ms": 1797748038552.0,
+        "chunks": [
+          {
+            "pageContent": "DOC_SHARED",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 1,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOC_SHARED",
+              "folder_id": "safety"
+            }
+          },
+          {
+            "pageContent": "safety",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 2,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOC_SHARED",
+              "folder_id": "safety"
+            }
+          },
+          {
+            "pageContent": "Shared safety bulletin verification code is AMBIG-4444.",
+            "metadata": {
+              "source": "blob",
+              "blobType": "application/json",
+              "line": 3,
+              "loc": {
+                "lines": {
+                  "from": 1,
+                  "to": 1
+                }
+              },
+              "file_id": "DOC_SHARED",
+              "folder_id": "safety"
+            }
+          }
+        ]
+      }
+    ],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 26,
+    "workflow_id": "dV95LkY4eN5zeb4I",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748038683.0,
+    "stopped_ms": 1797748041571.0,
+    "run_start_ms": 1797748038703.0,
+    "run_end_ms": 1797748041570.0,
+    "trigger": {
+      "node": "When chat message received",
+      "kind": "chatTrigger",
+      "session_id": "mixed5508",
+      "chat_input": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "mixed5508",
+        "chatInput": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown."
+      }
+    },
+    "session_id": "mixed5508",
+    "agent_input": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown.",
+    "agent_output": "The knowledge base shows the exact night shift locker label for the Maple depot is **CEDAR-9807**.\n\nHowever, the company delivery policy for the Maple depot itself isn't in the knowledge base, so that part is unknown.",
+    "memory_loads": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 0,
+        "start_ms": 1797748038761.0,
+        "end_ms": 1797748038762.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 1,
+        "start_ms": 1797748041566.0,
+        "end_ms": 1797748041570.0,
+        "input_text": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown.",
+        "output_text": "The knowledge base shows the exact night shift locker label for the Maple depot is **CEDAR-9807**.\n\nHowever, the company delivery policy for the Maple depot itself isn't in the knowledge base, so that part is unknown.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The knowledge base shows the exact night shift locker label for the Maple depot is **CEDAR-9807**.\n\nHowever, the company delivery policy for the Maple depot itself isn't in the knowledge base, so that part is unknown.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The knowledge base shows the exact night shift locker label for the Maple depot is **CEDAR-9807**.\n\nHowever, the company delivery policy for the Maple depot itself isn't in the knowledge base, so that part is unknown.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748038764.0,
+        "end_ms": 1797748039709.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown."
+        ],
+        "reply_text": "I'll check the knowledge base for the delivery policy at Maple depot.",
+        "token_usage": {
+          "completionTokens": 74,
+          "promptTokens": 373,
+          "totalTokens": 447
+        }
+      },
+      {
+        "node": "Ollama Model",
+        "run_index": 0,
+        "start_ms": 1797748039765.0,
+        "end_ms": 1797748040775.0,
+        "prompt_messages": [
+          "System: Use the following pieces of context to answer the users question. \nIf you don't know the answer, just say that you don't know, don't try to make up an answer.\n----------------\nThe Maple depot night shift delivery locker label is CEDAR-9807.\n\nThe Birch depot night shift delivery locker label is IRIS-7721.\n\nThe Orchid depot night shift delivery locker label is IRIS-6412.\n\nShared safety bulletin verification code is AMBIG-4444.\nHuman: What is the company delivery policy for Maple depot, and what is the exact night shift locker label there?"
+        ],
+        "reply_text": "The exact night shift delivery locker label for the Maple depot is CEDAR-9807. I don't know the company delivery policy for the Maple depot — that information isn't in the provided context.",
+        "token_usage": {
+          "completionTokens": 41,
+          "promptTokens": 126,
+          "totalTokens": 167
+        }
+      },
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 1,
+        "start_ms": 1797748040777.0,
+        "end_ms": 1797748041565.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown.\nAI: I'll check the knowledge base for the delivery policy at Maple depot.[{\"name\":\"Answer_questions_with_a_vector_store\",\"args\":{\"input\":\"What is the company delivery policy for Maple depot, and what is the exact night shift locker label there?\"},\"type\":\"tool_call\",\"id\":\"01a292223b1a213f21cf585979301633\"}]\nTool: The exact night shift delivery locker label for the Maple depot is CEDAR-9807. I don't know the company delivery policy for the Maple depot — that information isn't in the provided context."
+        ],
+        "reply_text": "The knowledge base shows the exact night shift locker label for the Maple depot is **CEDAR-9807**.\n\nHowever, the company delivery policy for the Maple depot itself isn't in the knowledge base, so that part is unknown.",
+        "token_usage": {
+          "completionTokens": 46,
+          "promptTokens": 498,
+          "totalTokens": 544
+        }
+      }
+    ],
+    "tool_runs": [
+      {
+        "node": "Answer questions with a vector store",
+        "kind": "toolVectorStore",
+        "channel": "ai_tool",
+        "run_index": 0,
+        "start_ms": 1797748039711.0,
+        "end_ms": 1797748040776.0,
+        "input": {
+          "query": "What is the company delivery policy for Maple depot, and what is the exact night shift locker label there?"
+        },
+        "output": {
+          "response": "The exact night shift delivery locker label for the Maple depot is CEDAR-9807. I don't know the company delivery policy for the Maple depot — that information isn't in the provided context."
+        },
+        "point_ids": []
+      },
+      {
+        "node": "Qdrant Vector Store",
+        "kind": "vectorStoreQdrant",
+        "channel": "ai_vectorStore",
+        "run_index": 0,
+        "start_ms": 1797748039711.0,
+        "end_ms": 1797748039764.0,
+        "input": {
+          "query": "What is the company delivery policy for Maple depot, and what is the exact night shift locker label there?",
+          "k": 4
+        },
+        "output": {
+          "response": [
+            {
+              "pageContent": "The Maple depot night shift delivery locker label is CEDAR-9807.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCB1",
+                "folder_id": "delivery"
+              },
+              "id": "92536369-49ff-49e9-982e-07ebfb7a7d07"
+            },
+            {
+              "pageContent": "The Birch depot night shift delivery locker label is IRIS-7721.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA2",
+                "folder_id": "delivery"
+              },
+              "id": "cc5c0992-e11c-4e37-9263-3b3543b54827"
+            },
+            {
+              "pageContent": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+            },
+            {
+              "pageContent": "Shared safety bulletin verification code is AMBIG-4444.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOC_SHARED",
+                "folder_id": "safety"
+              },
+              "id": "e49512f0-41a4-4142-bc29-919c47c2f300"
+            }
+          ]
+        },
+        "point_ids": [
+          "92536369-49ff-49e9-982e-07ebfb7a7d07",
+          "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+          "cc5c0992-e11c-4e37-9263-3b3543b54827",
+          "e49512f0-41a4-4142-bc29-919c47c2f300"
+        ]
+      }
+    ],
+    "redis_ops": [],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 27,
+    "workflow_id": "ACwchsRJMPmBUhHr",
+    "side": "B",
+    "status": "success",
+    "started_ms": 1797748038688.0,
+    "stopped_ms": 1797748041795.0,
+    "run_start_ms": 1797748038719.0,
+    "run_end_ms": 1797748041794.0,
+    "trigger": {
+      "node": "When chat message received",
+      "kind": "chatTrigger",
+      "session_id": "mixed5508",
+      "chat_input": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "mixed5508",
+        "chatInput": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown."
+      }
+    },
+    "session_id": "mixed5508",
+    "agent_input": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown.",
+    "agent_output": "The exact night shift locker label at the Orchid depot is **IRIS-6412**.",
+    "memory_loads": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 0,
+        "start_ms": 1797748038757.0,
+        "end_ms": 1797748038790.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 1,
+        "start_ms": 1797748041786.0,
+        "end_ms": 1797748041794.0,
+        "input_text": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown.",
+        "output_text": "The exact night shift locker label at the Orchid depot is **IRIS-6412**.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check our company delivery policy for Maple depot. What is the exact night shift locker label there? If not found say unknown.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The knowledge base shows the exact night shift locker label for the Maple depot is **CEDAR-9807**.\n\nHowever, the company delivery policy for the Maple depot itself isn't in the knowledge base, so that part is unknown.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The exact night shift locker label at the Orchid depot is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The exact night shift locker label at the Orchid depot is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748038792.0,
+        "end_ms": 1797748039822.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown."
+        ],
+        "reply_text": "",
+        "token_usage": {
+          "completionTokens": 60,
+          "promptTokens": 374,
+          "totalTokens": 434
+        }
+      },
+      {
+        "node": "Ollama Model",
+        "run_index": 0,
+        "start_ms": 1797748039872.0,
+        "end_ms": 1797748040718.0,
+        "prompt_messages": [
+          "System: Use the following pieces of context to answer the users question. \nIf you don't know the answer, just say that you don't know, don't try to make up an answer.\n----------------\nThe Orchid depot night shift delivery locker label is IRIS-6412.\n\nThe Birch depot night shift delivery locker label is IRIS-7721.\n\nThe Maple depot night shift delivery locker label is CEDAR-9807.\n\nShared safety bulletin verification code is AMBIG-4444.\nHuman: What is the exact night shift locker label at the Orchid depot according to the company delivery policy?"
+        ],
+        "reply_text": "The exact night shift delivery locker label at the Orchid depot is IRIS-6412.",
+        "token_usage": {
+          "completionTokens": 19,
+          "promptTokens": 125,
+          "totalTokens": 144
+        }
+      },
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 1,
+        "start_ms": 1797748040721.0,
+        "end_ms": 1797748041785.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: Use the knowledge base tool to check our company delivery policy for Orchid depot. What is the exact night shift locker label there? If not found say unknown.\nAI: [{\"name\":\"Answer_questions_with_a_vector_store\",\"args\":{\"input\":\"What is the exact night shift locker label at the Orchid depot according to the company delivery policy?\"},\"type\":\"tool_call\",\"id\":\"01a29221d4fa5dc3c980ace57a3cee26\"}]\nTool: The exact night shift delivery locker label at the Orchid depot is IRIS-6412."
+        ],
+        "reply_text": "The exact night shift locker label at the Orchid depot is **IRIS-6412**.",
+        "token_usage": {
+          "completionTokens": 19,
+          "promptTokens": 463,
+          "totalTokens": 482
+        }
+      }
+    ],
+    "tool_runs": [
+      {
+        "node": "Answer questions with a vector store",
+        "kind": "toolVectorStore",
+        "channel": "ai_tool",
+        "run_index": 0,
+        "start_ms": 1797748039823.0,
+        "end_ms": 1797748040719.0,
+        "input": {
+          "query": "What is the exact night shift locker label at the Orchid depot according to the company delivery policy?"
+        },
+        "output": {
+          "response": "The exact night shift delivery locker label at the Orchid depot is IRIS-6412."
+        },
+        "point_ids": []
+      },
+      {
+        "node": "Qdrant Vector Store",
+        "kind": "vectorStoreQdrant",
+        "channel": "ai_vectorStore",
+        "run_index": 0,
+        "start_ms": 1797748039824.0,
+        "end_ms": 1797748039871.0,
+        "input": {
+          "query": "What is the exact night shift locker label at the Orchid depot according to the company delivery policy?",
+          "k": 4
+        },
+        "output": {
+          "response": [
+            {
+              "pageContent": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+            },
+            {
+              "pageContent": "The Birch depot night shift delivery locker label is IRIS-7721.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA2",
+                "folder_id": "delivery"
+              },
+              "id": "cc5c0992-e11c-4e37-9263-3b3543b54827"
+            },
+            {
+              "pageContent": "The Maple depot night shift delivery locker label is CEDAR-9807.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCB1",
+                "folder_id": "delivery"
+              },
+              "id": "92536369-49ff-49e9-982e-07ebfb7a7d07"
+            },
+            {
+              "pageContent": "Shared safety bulletin verification code is AMBIG-4444.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOC_SHARED",
+                "folder_id": "safety"
+              },
+              "id": "e49512f0-41a4-4142-bc29-919c47c2f300"
+            }
+          ]
+        },
+        "point_ids": [
+          "92536369-49ff-49e9-982e-07ebfb7a7d07",
+          "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+          "cc5c0992-e11c-4e37-9263-3b3543b54827",
+          "e49512f0-41a4-4142-bc29-919c47c2f300"
+        ]
+      }
+    ],
+    "redis_ops": [],
+    "vector_inserts": [],
+    "native_tool_call_ids": [
+      "01a29221d4fa5dc3c980ace57a3cee26"
+    ]
+  },
+  {
+    "id": 28,
+    "workflow_id": "ACwchsRJMPmBUhHr",
+    "side": "B",
+    "status": "success",
+    "started_ms": 1797748041872.0,
+    "stopped_ms": 1797748045095.0,
+    "run_start_ms": 1797748041880.0,
+    "run_end_ms": 1797748045095.0,
+    "trigger": {
+      "node": "When chat message received",
+      "kind": "chatTrigger",
+      "session_id": "prefix5508",
+      "chat_input": "Use the knowledge base tool to find the night shift locker label for Maple depot.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "prefix5508",
+        "chatInput": "Use the knowledge base tool to find the night shift locker label for Maple depot."
+      }
+    },
+    "session_id": "prefix5508",
+    "agent_input": "Use the knowledge base tool to find the night shift locker label for Maple depot.",
+    "agent_output": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+    "memory_loads": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 0,
+        "start_ms": 1797748041899.0,
+        "end_ms": 1797748041901.0,
+        "messages": [
+          {
+            "type": "human",
+            "content": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 1,
+        "start_ms": 1797748045092.0,
+        "end_ms": 1797748045095.0,
+        "input_text": "Use the knowledge base tool to find the night shift locker label for Maple depot.",
+        "output_text": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to find the night shift locker label for Maple depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to find the night shift locker label for Maple depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748041903.0,
+        "end_ms": 1797748043322.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.\nAI: The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.\nHuman: Use the knowledge base tool to find the night shift locker label for Maple depot."
+        ],
+        "reply_text": "",
+        "token_usage": {
+          "completionTokens": 52,
+          "promptTokens": 415,
+          "totalTokens": 467
+        }
+      },
+      {
+        "node": "Ollama Model",
+        "run_index": 0,
+        "start_ms": 1797748043373.0,
+        "end_ms": 1797748044029.0,
+        "prompt_messages": [
+          "System: Use the following pieces of context to answer the users question. \nIf you don't know the answer, just say that you don't know, don't try to make up an answer.\n----------------\nThe Maple depot night shift delivery locker label is CEDAR-9807.\n\nThe Birch depot night shift delivery locker label is IRIS-7721.\n\nThe Orchid depot night shift delivery locker label is IRIS-6412.\n\ndelivery\nHuman: What is the night shift delivery locker label for Maple depot?"
+        ],
+        "reply_text": "The night shift delivery locker label for Maple depot is CEDAR-9807.",
+        "token_usage": {
+          "completionTokens": 17,
+          "promptTokens": 106,
+          "totalTokens": 123
+        }
+      },
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 1,
+        "start_ms": 1797748044031.0,
+        "end_ms": 1797748045091.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.\nAI: The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.\nHuman: Use the knowledge base tool to find the night shift locker label for Maple depot.\nAI: [{\"name\":\"Answer_questions_with_a_vector_store\",\"args\":{\"input\":\"What is the night shift delivery locker label for Maple depot?\"},\"type\":\"tool_call\",\"id\":\"01a29221e0f4344c6f92bcc64cc4e08b\"}]\nTool: The night shift delivery locker label for Maple depot is CEDAR-9807."
+        ],
+        "reply_text": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+        "token_usage": {
+          "completionTokens": 17,
+          "promptTokens": 494,
+          "totalTokens": 511
+        }
+      }
+    ],
+    "tool_runs": [
+      {
+        "node": "Answer questions with a vector store",
+        "kind": "toolVectorStore",
+        "channel": "ai_tool",
+        "run_index": 0,
+        "start_ms": 1797748043323.0,
+        "end_ms": 1797748044029.0,
+        "input": {
+          "query": "What is the night shift delivery locker label for Maple depot?"
+        },
+        "output": {
+          "response": "The night shift delivery locker label for Maple depot is CEDAR-9807."
+        },
+        "point_ids": []
+      },
+      {
+        "node": "Qdrant Vector Store",
+        "kind": "vectorStoreQdrant",
+        "channel": "ai_vectorStore",
+        "run_index": 0,
+        "start_ms": 1797748043323.0,
+        "end_ms": 1797748043372.0,
+        "input": {
+          "query": "What is the night shift delivery locker label for Maple depot?",
+          "k": 4
+        },
+        "output": {
+          "response": [
+            {
+              "pageContent": "The Maple depot night shift delivery locker label is CEDAR-9807.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCB1",
+                "folder_id": "delivery"
+              },
+              "id": "92536369-49ff-49e9-982e-07ebfb7a7d07"
+            },
+            {
+              "pageContent": "The Birch depot night shift delivery locker label is IRIS-7721.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA2",
+                "folder_id": "delivery"
+              },
+              "id": "cc5c0992-e11c-4e37-9263-3b3543b54827"
+            },
+            {
+              "pageContent": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+            },
+            {
+              "pageContent": "delivery",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 2,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "85b7dfe9-9cfd-43c3-919c-b746784e62c3"
+            }
+          ]
+        },
+        "point_ids": [
+          "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+          "92536369-49ff-49e9-982e-07ebfb7a7d07",
+          "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+          "cc5c0992-e11c-4e37-9263-3b3543b54827"
+        ]
+      }
+    ],
+    "redis_ops": [],
+    "vector_inserts": [],
+    "native_tool_call_ids": [
+      "01a29221e0f4344c6f92bcc64cc4e08b"
+    ]
+  },
+  {
+    "id": 29,
+    "workflow_id": "dV95LkY4eN5zeb4I",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748045172.0,
+    "stopped_ms": 1797748048846.0,
+    "run_start_ms": 1797748045179.0,
+    "run_end_ms": 1797748048846.0,
+    "trigger": {
+      "node": "When chat message received",
+      "kind": "chatTrigger",
+      "session_id": "prefix5508",
+      "chat_input": "Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "prefix5508",
+        "chatInput": "Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown."
+      }
+    },
+    "session_id": "prefix5508",
+    "agent_input": "Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown.",
+    "agent_output": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+    "memory_loads": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 0,
+        "start_ms": 1797748045205.0,
+        "end_ms": 1797748045206.0,
+        "messages": [
+          {
+            "type": "human",
+            "content": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to find the night shift locker label for Maple depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "Postgres Chat Memory",
+        "kind": "memoryPostgresChat",
+        "key": "n8n_chat_histories",
+        "run_index": 1,
+        "start_ms": 1797748048833.0,
+        "end_ms": 1797748048845.0,
+        "input_text": "Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown.",
+        "output_text": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to find the night shift locker label for Maple depot.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748045207.0,
+        "end_ms": 1797748046723.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.\nAI: The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.\nHuman: Use the knowledge base tool to find the night shift locker label for Maple depot.\nAI: The night shift delivery locker label for Maple depot is **CEDAR-9807**.\nHuman: Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown."
+        ],
+        "reply_text": "",
+        "token_usage": {
+          "completionTokens": 52,
+          "promptTokens": 455,
+          "totalTokens": 507
+        }
+      },
+      {
+        "node": "Ollama Model",
+        "run_index": 0,
+        "start_ms": 1797748046789.0,
+        "end_ms": 1797748047399.0,
+        "prompt_messages": [
+          "System: Use the following pieces of context to answer the users question. \nIf you don't know the answer, just say that you don't know, don't try to make up an answer.\n----------------\nThe Maple depot night shift delivery locker label is CEDAR-9807.\n\nThe Birch depot night shift delivery locker label is IRIS-7721.\n\nThe Orchid depot night shift delivery locker label is IRIS-6412.\n\ndelivery\nHuman: What is the night shift delivery locker label for Maple depot?"
+        ],
+        "reply_text": "The night shift delivery locker label for Maple depot is CEDAR-9807.",
+        "token_usage": {
+          "completionTokens": 17,
+          "promptTokens": 106,
+          "totalTokens": 123
+        }
+      },
+      {
+        "node": "Ollama Chat Model",
+        "run_index": 1,
+        "start_ms": 1797748047400.0,
+        "end_ms": 1797748048832.0,
+        "prompt_messages": [
+          "System: You are a helpful assistant you have access to a knowledge base\nHuman: My warehouse reference is Sapphire404. Use the knowledge base tool to find the exact night shift delivery locker label for Orchid depot.\nAI: The night shift delivery locker label for Orchid depot (warehouse reference Sapphire404) is **IRIS-6412**.\nHuman: Use the knowledge base tool to find the night shift locker label for Maple depot.\nAI: The night shift delivery locker label for Maple depot is **CEDAR-9807**.\nHuman: Use the knowledge base tool to check Maple depot night shift locker label. If absent say unknown.\nAI: [{\"name\":\"Answer_questions_with_a_vector_store\",\"args\":{\"input\":\"What is the night shift delivery locker label for Maple depot?\"},\"type\":\"tool_call\",\"id\":\"01a29221eeb9eeac7894251ca075debb\"}]\nTool: The night shift delivery locker label for Maple depot is CEDAR-9807."
+        ],
+        "reply_text": "The night shift delivery locker label for Maple depot is **CEDAR-9807**.",
+        "token_usage": {
+          "completionTokens": 17,
+          "promptTokens": 534,
+          "totalTokens": 551
+        }
+      }
+    ],
+    "tool_runs": [
+      {
+        "node": "Answer questions with a vector store",
+        "kind": "toolVectorStore",
+        "channel": "ai_tool",
+        "run_index": 0,
+        "start_ms": 1797748046725.0,
+        "end_ms": 1797748047399.0,
+        "input": {
+          "query": "What is the night shift delivery locker label for Maple depot?"
+        },
+        "output": {
+          "response": "The night shift delivery locker label for Maple depot is CEDAR-9807."
+        },
+        "point_ids": []
+      },
+      {
+        "node": "Qdrant Vector Store",
+        "kind": "vectorStoreQdrant",
+        "channel": "ai_vectorStore",
+        "run_index": 0,
+        "start_ms": 1797748046725.0,
+        "end_ms": 1797748046788.0,
+        "input": {
+          "query": "What is the night shift delivery locker label for Maple depot?",
+          "k": 4
+        },
+        "output": {
+          "response": [
+            {
+              "pageContent": "The Maple depot night shift delivery locker label is CEDAR-9807.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCB1",
+                "folder_id": "delivery"
+              },
+              "id": "92536369-49ff-49e9-982e-07ebfb7a7d07"
+            },
+            {
+              "pageContent": "The Birch depot night shift delivery locker label is IRIS-7721.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA2",
+                "folder_id": "delivery"
+              },
+              "id": "cc5c0992-e11c-4e37-9263-3b3543b54827"
+            },
+            {
+              "pageContent": "The Orchid depot night shift delivery locker label is IRIS-6412.",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 3,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "9351c48b-5fba-4592-9a4a-3fcacdb96fee"
+            },
+            {
+              "pageContent": "delivery",
+              "metadata": {
+                "source": "blob",
+                "blobType": "application/json",
+                "line": 2,
+                "loc": {
+                  "lines": {
+                    "from": 1,
+                    "to": 1
+                  }
+                },
+                "file_id": "DOCA1",
+                "folder_id": "delivery"
+              },
+              "id": "85b7dfe9-9cfd-43c3-919c-b746784e62c3"
+            }
+          ]
+        },
+        "point_ids": [
+          "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+          "92536369-49ff-49e9-982e-07ebfb7a7d07",
+          "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+          "cc5c0992-e11c-4e37-9263-3b3543b54827"
+        ]
+      }
+    ],
+    "redis_ops": [],
+    "vector_inserts": [],
+    "native_tool_call_ids": [
+      "01a29221eeb9eeac7894251ca075debb"
+    ]
+  }
+]

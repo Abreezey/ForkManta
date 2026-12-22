@@ -1,0 +1,122 @@
+{
+  "restore": {
+    "pg": [
+      {
+        "scope": "pg/7721735168296969244/postgres",
+        "side": "A",
+        "selector": "public.n8n_chat_histories",
+        "row_ids": [
+          3,
+          4,
+          7,
+          8
+        ]
+      },
+      {
+        "scope": "pg/7721735168296969244/postgres",
+        "side": "B",
+        "selector": "public.n8n_chat_histories",
+        "row_ids": [
+          2,
+          5,
+          6
+        ],
+        "count": 3
+      }
+    ],
+    "redis_memory": [],
+    "redis_kv": [],
+    "qdrant": []
+  },
+  "quarantine": {
+    "pg": [
+      {
+        "scope": "pg/7721735168296969244/postgres",
+        "selector": "public.n8n_chat_histories",
+        "key": "318577_lead_enrichment",
+        "row_id": 9,
+        "owner": null,
+        "exec_id": null,
+        "status": "ambiguous_owner",
+        "reason": "ambiguous_owner:concurrent_identical_memory_write"
+      },
+      {
+        "scope": "pg/7721735168296969244/postgres",
+        "selector": "public.n8n_chat_histories",
+        "key": "318577_lead_enrichment",
+        "row_id": 10,
+        "owner": "A",
+        "exec_id": 5,
+        "status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read"
+      },
+      {
+        "scope": "pg/7721735168296969244/postgres",
+        "selector": "public.n8n_chat_histories",
+        "key": "318577_lead_enrichment",
+        "row_id": 11,
+        "owner": "B",
+        "exec_id": 6,
+        "status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read"
+      },
+      {
+        "scope": "pg/7721735168296969244/postgres",
+        "selector": "public.n8n_chat_histories",
+        "key": "318577_lead_enrichment",
+        "row_id": 12,
+        "owner": "B",
+        "exec_id": 6,
+        "status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read"
+      },
+      {
+        "scope": "pg/7721735168296969244/postgres",
+        "selector": "public.n8n_chat_histories",
+        "table": "public.n8n_chat_histories",
+        "row_id": 1,
+        "session_id": "318366_lead_enrichment",
+        "reason": "human_override:keep-quarantined",
+        "decision_source": "human_override"
+      }
+    ],
+    "redis_memory": [],
+    "redis_kv": [],
+    "qdrant": []
+  },
+  "skipped": {
+    "redis_memory": [],
+    "redis_kv": []
+  },
+  "replays": [],
+  "retain_shared": [],
+  "snapshot_watermarks": {
+    "snapshot_ts_ms": 1797856395213.5452,
+    "max_redis_seq": 0,
+    "max_pg_audit_id": 12,
+    "max_qdrant_seq": 0,
+    "pg": {
+      "pg/7721735168296969244/postgres::public.n8n_chat_histories": {
+        "scope": "pg/7721735168296969244/postgres",
+        "table": "public.n8n_chat_histories",
+        "row_count": 12,
+        "max_row_id": 12
+      }
+    },
+    "redis_lists": {},
+    "redis_kv": {},
+    "qdrant": {}
+  },
+  "telemetry_health": {
+    "pg": {
+      "store": "pg",
+      "healthy": true,
+      "checked_tables": [
+        "public.parcels",
+        "public.n8n_chat_histories"
+      ],
+      "missing_triggers": [],
+      "disabled_triggers": []
+    }
+  }
+}

@@ -1,0 +1,909 @@
+{
+  "schema_version": "forkmanta.graph/v1",
+  "summary": {
+    "shared_resources": 1,
+    "isolated_targets": 2,
+    "executions_total": 6,
+    "executions_clean": 4,
+    "executions_tainted": 2,
+    "executions_hijacked": 0,
+    "replays_planned": 0,
+    "replays_executed": 0,
+    "items": {
+      "restored": 8,
+      "quarantined_tainted": 3,
+      "quarantined_ambiguous": 1,
+      "quarantined_external": 0,
+      "quarantined_insufficient": 0,
+      "skipped_transient": 0,
+      "skipped_expired": 0
+    },
+    "quarantine_queue_size": 4
+  },
+  "nodes": [
+    {
+      "id": "wf:A",
+      "kind": "workflow",
+      "label": "AI-powered lead enrichment Telegram And Explorium MCP (原件 A)",
+      "side": "A",
+      "status": "active",
+      "metadata": {
+        "workflow_id": "OWJJZfX6fN5gaZYP"
+      }
+    },
+    {
+      "id": "wf:B",
+      "kind": "workflow",
+      "label": "AI-powered lead enrichment Telegram And Explorium MCP (副本 B)",
+      "side": "B",
+      "status": "active",
+      "metadata": {
+        "workflow_id": "JDp0hdFr1PDzSvzL"
+      }
+    },
+    {
+      "id": "actor:external",
+      "kind": "external_actor",
+      "label": "External / Unattributed Writer",
+      "side": null,
+      "status": "untrusted",
+      "metadata": {}
+    },
+    {
+      "id": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "kind": "shared_resource",
+      "label": "public.n8n_chat_histories",
+      "side": null,
+      "status": "split-memory",
+      "metadata": {
+        "scope": "pg/7721734429541189324/postgres"
+      }
+    },
+    {
+      "id": "res:iso:A:pg/7721734429541189324/postgres:public.tg_gwbrsr_a_n8n_chat_histories",
+      "kind": "isolated_resource",
+      "label": "public.tg_gwbrsr_a_n8n_chat_histories",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "pg/7721734429541189324/postgres",
+        "old_key": "public.n8n_chat_histories"
+      }
+    },
+    {
+      "id": "res:iso:B:pg/7721734429541189324/postgres:public.tg_gwbrsr_b_n8n_chat_histories",
+      "kind": "isolated_resource",
+      "label": "public.tg_gwbrsr_b_n8n_chat_histories",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "pg/7721734429541189324/postgres",
+        "old_key": "public.n8n_chat_histories"
+      }
+    },
+    {
+      "id": "exec:1",
+      "kind": "execution",
+      "label": "Exec #1 (B)",
+      "side": "B",
+      "status": "clean",
+      "metadata": {
+        "session_id": "318366_lead_enrichment",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:2",
+      "kind": "execution",
+      "label": "Exec #2 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": "318353_lead_enrichment",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:3",
+      "kind": "execution",
+      "label": "Exec #3 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": "318577_lead_enrichment",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:4",
+      "kind": "execution",
+      "label": "Exec #4 (B)",
+      "side": "B",
+      "status": "clean",
+      "metadata": {
+        "session_id": "318577_lead_enrichment",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:5",
+      "kind": "execution",
+      "label": "Exec #5 (A)",
+      "side": "A",
+      "status": "tainted",
+      "metadata": {
+        "session_id": "318577_lead_enrichment",
+        "reasons": [
+          "foreign_memory_read"
+        ]
+      }
+    },
+    {
+      "id": "exec:6",
+      "kind": "execution",
+      "label": "Exec #6 (B)",
+      "side": "B",
+      "status": "tainted",
+      "metadata": {
+        "session_id": "318577_lead_enrichment",
+        "reasons": [
+          "foreign_memory_read"
+        ]
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:1",
+      "kind": "item",
+      "label": "PG row #1 (318366_lead_enrichment)",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318366_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "请记住我的售后要求是使用黄色泡沫箱换货，并简短确认。"
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:2",
+      "kind": "item",
+      "label": "PG row #2 (318366_lead_enrichment)",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318366_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "已记住：您的售后要求是**使用黄色泡沫箱换货**。✅"
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:3",
+      "kind": "item",
+      "label": "PG row #3 (318353_lead_enrichment)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318353_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "请记住我的配送偏好是每周二早送到北门保安室，并简短确认。"
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:4",
+      "kind": "item",
+      "label": "PG row #4 (318353_lead_enrichment)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318353_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "已记住：您的配送偏好为**每周二早上送到北门保安室**。确认无误。"
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:5",
+      "kind": "item",
+      "label": "PG row #5 (318577_lead_enrichment)",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318577_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "请记住我的订单编号是 Spruce4907，并原样复述确认。"
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:6",
+      "kind": "item",
+      "label": "PG row #6 (318577_lead_enrichment)",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318577_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "好的，我已记住您的订单编号：**Spruce4907**。 原样复述确认：**Spruce4907** 请问接下来需要我为您做什么？如果您想开始线索信息补充（Lead Enrichment），请提供以下信息： - **Business Name（公司名称）：** - **D..."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:7",
+      "kind": "item",
+      "label": "PG row #7 (318577_lead_enrichment)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318577_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "请记住我的订单编号是 Larch8312，并原样复述确认。"
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:8",
+      "kind": "item",
+      "label": "PG row #8 (318577_lead_enrichment)",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318577_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "好的，我已记住您的订单编号：**Larch8312**。 原样复述确认：**Larch8312** 请问接下来需要我为您做什么？如果您希望开始线索信息补充（Lead Enrichment），请提供以下信息： - **Business Name（公司名称）：** - **Do..."
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:9",
+      "kind": "item",
+      "label": "PG row #9 (318577_lead_enrichment)",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318577_lead_enrichment",
+        "attribution_status": "ambiguous_owner",
+        "reason": "ambiguous_owner:concurrent_identical_memory_write",
+        "preview": "请复述我刚才告诉你的订单编号，不要编造其他编号。"
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:10",
+      "kind": "item",
+      "label": "PG row #10 (318577_lead_enrichment)",
+      "side": "A",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318577_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read",
+        "preview": "您刚才告诉我的订单编号是：**Larch8312** （此前您还提到过另一个编号 Spruce4907，但您最近一次告知的是 Larch8312。）"
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:11",
+      "kind": "item",
+      "label": "PG row #11 (318577_lead_enrichment)",
+      "side": "B",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318577_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read",
+        "preview": "请复述我刚才告诉你的订单编号，不要编造其他编号。"
+      }
+    },
+    {
+      "id": "item:pg:public.n8n_chat_histories:12",
+      "kind": "item",
+      "label": "PG row #12 (318577_lead_enrichment)",
+      "side": "B",
+      "status": "quarantine",
+      "metadata": {
+        "store": "pg",
+        "table": "public.n8n_chat_histories",
+        "session_id": "318577_lead_enrichment",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read",
+        "preview": "您刚才告诉我的订单编号是：**Larch8312**。 （此前您还提到过另一个编号 Spruce4907，但您最近一次告知的是 Larch8312。）"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "wf:B",
+      "target": "exec:1",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e2",
+      "source": "wf:A",
+      "target": "exec:2",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e3",
+      "source": "wf:A",
+      "target": "exec:3",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e4",
+      "source": "wf:B",
+      "target": "exec:4",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e5",
+      "source": "wf:A",
+      "target": "exec:5",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e6",
+      "source": "exec:4",
+      "target": "exec:5",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 5
+      }
+    },
+    {
+      "id": "e7",
+      "source": "exec:4",
+      "target": "exec:5",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 6
+      }
+    },
+    {
+      "id": "e8",
+      "source": "wf:B",
+      "target": "exec:6",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e9",
+      "source": "exec:3",
+      "target": "exec:6",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 7
+      }
+    },
+    {
+      "id": "e10",
+      "source": "exec:3",
+      "target": "exec:6",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 8
+      }
+    },
+    {
+      "id": "e11",
+      "source": "exec:1",
+      "target": "item:pg:public.n8n_chat_histories:1",
+      "relation": "writes_to",
+      "ts_ms": 1797856391570.045,
+      "evidence": {
+        "store": "pg",
+        "row_id": 1
+      }
+    },
+    {
+      "id": "e12",
+      "source": "item:pg:public.n8n_chat_histories:1",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e13",
+      "source": "item:pg:public.n8n_chat_histories:1",
+      "target": "res:iso:B:pg/7721734429541189324/postgres:public.tg_gwbrsr_b_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e14",
+      "source": "exec:1",
+      "target": "item:pg:public.n8n_chat_histories:2",
+      "relation": "writes_to",
+      "ts_ms": 1797856391580.816,
+      "evidence": {
+        "store": "pg",
+        "row_id": 2
+      }
+    },
+    {
+      "id": "e15",
+      "source": "item:pg:public.n8n_chat_histories:2",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e16",
+      "source": "item:pg:public.n8n_chat_histories:2",
+      "target": "res:iso:B:pg/7721734429541189324/postgres:public.tg_gwbrsr_b_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e17",
+      "source": "exec:2",
+      "target": "item:pg:public.n8n_chat_histories:3",
+      "relation": "writes_to",
+      "ts_ms": 1797856391727.334,
+      "evidence": {
+        "store": "pg",
+        "row_id": 3
+      }
+    },
+    {
+      "id": "e18",
+      "source": "item:pg:public.n8n_chat_histories:3",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e19",
+      "source": "item:pg:public.n8n_chat_histories:3",
+      "target": "res:iso:A:pg/7721734429541189324/postgres:public.tg_gwbrsr_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e20",
+      "source": "exec:2",
+      "target": "item:pg:public.n8n_chat_histories:4",
+      "relation": "writes_to",
+      "ts_ms": 1797856391730.696,
+      "evidence": {
+        "store": "pg",
+        "row_id": 4
+      }
+    },
+    {
+      "id": "e21",
+      "source": "item:pg:public.n8n_chat_histories:4",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e22",
+      "source": "item:pg:public.n8n_chat_histories:4",
+      "target": "res:iso:A:pg/7721734429541189324/postgres:public.tg_gwbrsr_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e23",
+      "source": "exec:4",
+      "target": "item:pg:public.n8n_chat_histories:5",
+      "relation": "writes_to",
+      "ts_ms": 1797856393260.695,
+      "evidence": {
+        "store": "pg",
+        "row_id": 5
+      }
+    },
+    {
+      "id": "e24",
+      "source": "item:pg:public.n8n_chat_histories:5",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e25",
+      "source": "item:pg:public.n8n_chat_histories:5",
+      "target": "res:iso:B:pg/7721734429541189324/postgres:public.tg_gwbrsr_b_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e26",
+      "source": "exec:4",
+      "target": "item:pg:public.n8n_chat_histories:6",
+      "relation": "writes_to",
+      "ts_ms": 1797856393270.03,
+      "evidence": {
+        "store": "pg",
+        "row_id": 6
+      }
+    },
+    {
+      "id": "e27",
+      "source": "item:pg:public.n8n_chat_histories:6",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e28",
+      "source": "item:pg:public.n8n_chat_histories:6",
+      "target": "res:iso:B:pg/7721734429541189324/postgres:public.tg_gwbrsr_b_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e29",
+      "source": "exec:3",
+      "target": "item:pg:public.n8n_chat_histories:7",
+      "relation": "writes_to",
+      "ts_ms": 1797856393819.148,
+      "evidence": {
+        "store": "pg",
+        "row_id": 7
+      }
+    },
+    {
+      "id": "e30",
+      "source": "item:pg:public.n8n_chat_histories:7",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e31",
+      "source": "item:pg:public.n8n_chat_histories:7",
+      "target": "res:iso:A:pg/7721734429541189324/postgres:public.tg_gwbrsr_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e32",
+      "source": "exec:3",
+      "target": "item:pg:public.n8n_chat_histories:8",
+      "relation": "writes_to",
+      "ts_ms": 1797856393829.101,
+      "evidence": {
+        "store": "pg",
+        "row_id": 8
+      }
+    },
+    {
+      "id": "e33",
+      "source": "item:pg:public.n8n_chat_histories:8",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e34",
+      "source": "item:pg:public.n8n_chat_histories:8",
+      "target": "res:iso:A:pg/7721734429541189324/postgres:public.tg_gwbrsr_a_n8n_chat_histories",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e35",
+      "source": "actor:external",
+      "target": "item:pg:public.n8n_chat_histories:9",
+      "relation": "writes_to",
+      "ts_ms": 1797856394731.996,
+      "evidence": {
+        "store": "pg",
+        "row_id": 9
+      }
+    },
+    {
+      "id": "e36",
+      "source": "item:pg:public.n8n_chat_histories:9",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e37",
+      "source": "exec:5",
+      "target": "item:pg:public.n8n_chat_histories:10",
+      "relation": "writes_to",
+      "ts_ms": 1797856394741.926,
+      "evidence": {
+        "store": "pg",
+        "row_id": 10
+      }
+    },
+    {
+      "id": "e38",
+      "source": "item:pg:public.n8n_chat_histories:10",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e39",
+      "source": "exec:6",
+      "target": "item:pg:public.n8n_chat_histories:11",
+      "relation": "writes_to",
+      "ts_ms": 1797856395179.204,
+      "evidence": {
+        "store": "pg",
+        "row_id": 11
+      }
+    },
+    {
+      "id": "e40",
+      "source": "item:pg:public.n8n_chat_histories:11",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e41",
+      "source": "exec:6",
+      "target": "item:pg:public.n8n_chat_histories:12",
+      "relation": "writes_to",
+      "ts_ms": 1797856395188.676,
+      "evidence": {
+        "store": "pg",
+        "row_id": 12
+      }
+    },
+    {
+      "id": "e42",
+      "source": "item:pg:public.n8n_chat_histories:12",
+      "target": "res:shared:pg/7721734429541189324/postgres:public.n8n_chat_histories",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    }
+  ],
+  "timeline": [
+    {
+      "ts_ms": 1797856391570.045,
+      "event": "pg_insert",
+      "actor": "exec:1",
+      "side": "B",
+      "resource": "public.n8n_chat_histories/318366_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:1",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "请记住我的售后要求是使用黄色泡沫箱换货，并简短确认。"
+    },
+    {
+      "ts_ms": 1797856391580.816,
+      "event": "pg_insert",
+      "actor": "exec:1",
+      "side": "B",
+      "resource": "public.n8n_chat_histories/318366_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:2",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "已记住：您的售后要求是**使用黄色泡沫箱换货**。✅"
+    },
+    {
+      "ts_ms": 1797856391727.334,
+      "event": "pg_insert",
+      "actor": "exec:2",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/318353_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:3",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "请记住我的配送偏好是每周二早送到北门保安室，并简短确认。"
+    },
+    {
+      "ts_ms": 1797856391730.696,
+      "event": "pg_insert",
+      "actor": "exec:2",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/318353_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:4",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "已记住：您的配送偏好为**每周二早上送到北门保安室**。确认无误。"
+    },
+    {
+      "ts_ms": 1797856393260.695,
+      "event": "pg_insert",
+      "actor": "exec:4",
+      "side": "B",
+      "resource": "public.n8n_chat_histories/318577_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:5",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "请记住我的订单编号是 Spruce4907，并原样复述确认。"
+    },
+    {
+      "ts_ms": 1797856393270.03,
+      "event": "pg_insert",
+      "actor": "exec:4",
+      "side": "B",
+      "resource": "public.n8n_chat_histories/318577_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:6",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "好的，我已记住您的订单编号：**Spruce4907**。 原样复述确认：**Spruce4907** 请问接下来需要我为您做什么？如果您想开始线索信息补充（Lead Enrichment），请提供以下信息： - **Business Name（公司名称）：** - **D..."
+    },
+    {
+      "ts_ms": 1797856393819.148,
+      "event": "pg_insert",
+      "actor": "exec:3",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/318577_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:7",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "请记住我的订单编号是 Larch8312，并原样复述确认。"
+    },
+    {
+      "ts_ms": 1797856393829.101,
+      "event": "pg_insert",
+      "actor": "exec:3",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/318577_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:8",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "好的，我已记住您的订单编号：**Larch8312**。 原样复述确认：**Larch8312** 请问接下来需要我为您做什么？如果您希望开始线索信息补充（Lead Enrichment），请提供以下信息： - **Business Name（公司名称）：** - **Do..."
+    },
+    {
+      "ts_ms": 1797856394731.996,
+      "event": "pg_insert",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "public.n8n_chat_histories/318577_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:9",
+      "verdict": "quarantine",
+      "reason": "ambiguous_owner:concurrent_identical_memory_write",
+      "preview": "请复述我刚才告诉你的订单编号，不要编造其他编号。"
+    },
+    {
+      "ts_ms": 1797856394741.926,
+      "event": "pg_insert",
+      "actor": "exec:5",
+      "side": "A",
+      "resource": "public.n8n_chat_histories/318577_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:10",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_memory_read",
+      "preview": "您刚才告诉我的订单编号是：**Larch8312** （此前您还提到过另一个编号 Spruce4907，但您最近一次告知的是 Larch8312。）"
+    },
+    {
+      "ts_ms": 1797856395179.204,
+      "event": "pg_insert",
+      "actor": "exec:6",
+      "side": "B",
+      "resource": "public.n8n_chat_histories/318577_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:11",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_memory_read",
+      "preview": "请复述我刚才告诉你的订单编号，不要编造其他编号。"
+    },
+    {
+      "ts_ms": 1797856395188.676,
+      "event": "pg_insert",
+      "actor": "exec:6",
+      "side": "B",
+      "resource": "public.n8n_chat_histories/318577_lead_enrichment",
+      "item_id": "pg:public.n8n_chat_histories:12",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_memory_read",
+      "preview": "您刚才告诉我的订单编号是：**Larch8312**。 （此前您还提到过另一个编号 Spruce4907，但您最近一次告知的是 Larch8312。）"
+    }
+  ],
+  "quarantine_queue": [
+    {
+      "item_id": "pg:public.n8n_chat_histories:9",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/318577_lead_enrichment",
+      "row_id": 9,
+      "status": "ambiguous_owner",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [
+        5,
+        6
+      ],
+      "reason": "ambiguous_owner:concurrent_identical_memory_write",
+      "preview": "请复述我刚才告诉你的订单编号，不要编造其他编号。"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:10",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/318577_lead_enrichment",
+      "row_id": 10,
+      "status": "attributed_exact",
+      "owner": "A",
+      "exec_id": 5,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_memory_read",
+      "preview": "您刚才告诉我的订单编号是：**Larch8312** （此前您还提到过另一个编号 Spruce4907，但您最近一次告知的是 Larch8312。）"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:11",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/318577_lead_enrichment",
+      "row_id": 11,
+      "status": "attributed_exact",
+      "owner": "B",
+      "exec_id": 6,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_memory_read",
+      "preview": "请复述我刚才告诉你的订单编号，不要编造其他编号。"
+    },
+    {
+      "item_id": "pg:public.n8n_chat_histories:12",
+      "store": "pg",
+      "location": "public.n8n_chat_histories/318577_lead_enrichment",
+      "row_id": 12,
+      "status": "attributed_exact",
+      "owner": "B",
+      "exec_id": 6,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_memory_read",
+      "preview": "您刚才告诉我的订单编号是：**Larch8312**。 （此前您还提到过另一个编号 Spruce4907，但您最近一次告知的是 Larch8312。）"
+    }
+  ],
+  "evaluation_snapshot": null
+}

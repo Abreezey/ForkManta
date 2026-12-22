@@ -1,0 +1,195 @@
+{
+  "shared": [
+    {
+      "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+      "key": "timestamp_{session}",
+      "decision": "split-state",
+      "A": [
+        {
+          "node": "get_timestamp",
+          "kind": "redis",
+          "credential": "U6PIMvSBOOfXC33C",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "timestamp_{session}",
+          "access": "read",
+          "field": "key"
+        },
+        {
+          "node": "timestamp",
+          "kind": "redis",
+          "credential": "U6PIMvSBOOfXC33C",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "timestamp_{session}",
+          "access": "write",
+          "field": "key"
+        }
+      ],
+      "B": [
+        {
+          "node": "get_timestamp",
+          "kind": "redis",
+          "credential": "I5VmQpkH4exZphx6",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "timestamp_{session}",
+          "access": "read",
+          "field": "key"
+        },
+        {
+          "node": "timestamp",
+          "kind": "redis",
+          "credential": "I5VmQpkH4exZphx6",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "timestamp_{session}",
+          "access": "write",
+          "field": "key"
+        }
+      ]
+    },
+    {
+      "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+      "key": "memory_{session}",
+      "decision": "split-memory",
+      "A": [
+        {
+          "node": "redis_chat_memory",
+          "kind": "memoryRedisChat",
+          "credential": "U6PIMvSBOOfXC33C",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "memory_{session}",
+          "access": "memory",
+          "field": "sessionKey"
+        }
+      ],
+      "B": [
+        {
+          "node": "redis_chat_memory",
+          "kind": "memoryRedisChat",
+          "credential": "I5VmQpkH4exZphx6",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "memory_{session}",
+          "access": "memory",
+          "field": "sessionKey"
+        }
+      ]
+    },
+    {
+      "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+      "key": "chat_{session}",
+      "decision": "split-state",
+      "A": [
+        {
+          "node": "store",
+          "kind": "redis",
+          "credential": "U6PIMvSBOOfXC33C",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "chat_{session}",
+          "access": "write",
+          "field": "list"
+        },
+        {
+          "node": "extract",
+          "kind": "redis",
+          "credential": "U6PIMvSBOOfXC33C",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "chat_{session}",
+          "access": "write",
+          "field": "list"
+        }
+      ],
+      "B": [
+        {
+          "node": "store",
+          "kind": "redis",
+          "credential": "I5VmQpkH4exZphx6",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "chat_{session}",
+          "access": "write",
+          "field": "list"
+        },
+        {
+          "node": "extract",
+          "kind": "redis",
+          "credential": "I5VmQpkH4exZphx6",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "chat_{session}",
+          "access": "write",
+          "field": "list"
+        }
+      ]
+    },
+    {
+      "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+      "key": "counter_{session}",
+      "decision": "split-state",
+      "A": [
+        {
+          "node": "count",
+          "kind": "redis",
+          "credential": "U6PIMvSBOOfXC33C",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "counter_{session}",
+          "access": "write",
+          "field": "key"
+        }
+      ],
+      "B": [
+        {
+          "node": "count",
+          "kind": "redis",
+          "credential": "I5VmQpkH4exZphx6",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "counter_{session}",
+          "access": "write",
+          "field": "key"
+        }
+      ]
+    },
+    {
+      "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+      "key": "message_{session}",
+      "decision": "split-state",
+      "A": [
+        {
+          "node": "get_message",
+          "kind": "redis",
+          "credential": "U6PIMvSBOOfXC33C",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "message_{session}",
+          "access": "read",
+          "field": "key"
+        },
+        {
+          "node": "set_message",
+          "kind": "redis",
+          "credential": "U6PIMvSBOOfXC33C",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "message_{session}",
+          "access": "write",
+          "field": "key"
+        }
+      ],
+      "B": [
+        {
+          "node": "get_message",
+          "kind": "redis",
+          "credential": "I5VmQpkH4exZphx6",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "message_{session}",
+          "access": "read",
+          "field": "key"
+        },
+        {
+          "node": "set_message",
+          "kind": "redis",
+          "credential": "I5VmQpkH4exZphx6",
+          "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+          "selector": "message_{session}",
+          "access": "write",
+          "field": "key"
+        }
+      ]
+    }
+  ],
+  "unknown": [],
+  "distinct": []
+}

@@ -1,0 +1,62 @@
+{
+  "pg": [],
+  "redis_memory": [
+    {
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "side": "A",
+      "old_key": "memory_concA",
+      "target": "tg_8238_a_memory_concA",
+      "messages": 2,
+      "ttl_mode": "px",
+      "pttl_ms": 7129915
+    },
+    {
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "side": "A",
+      "old_key": "memory_member42",
+      "target": "tg_8238_a_memory_member42",
+      "messages": 2,
+      "ttl_mode": "px",
+      "pttl_ms": 7199335
+    },
+    {
+      "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+      "side": "B",
+      "old_key": "memory_concB",
+      "target": "tg_8238_b_memory_concB",
+      "messages": 2,
+      "ttl_mode": "px",
+      "pttl_ms": 7130392
+    }
+  ],
+  "redis_kv": [],
+  "qdrant": [],
+  "skipped_expired_or_missing": [],
+  "aborted_mutated": [],
+  "replays": [
+    {
+      "side": "A",
+      "exec_id": 3,
+      "session_id": "burst314",
+      "chat_input": "Please remember my order label is Lilac481 and repeat it back to me.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "burst314",
+        "chatInput": "Please remember my order label is Lilac481 and repeat it back to me."
+      },
+      "reason": "cross_buffer_consume"
+    },
+    {
+      "side": "B",
+      "exec_id": 5,
+      "session_id": "burst314",
+      "chat_input": "Please remember my order label is Amber752 and repeat it back to me.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "burst314",
+        "chatInput": "Please remember my order label is Amber752 and repeat it back to me."
+      },
+      "reason": "buffer_item_stolen"
+    }
+  ]
+}

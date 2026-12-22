@@ -1,0 +1,33 @@
+# Optional isolated local Docker Compose stack for ForkManta Runtime (Linux / macOS / Windows Docker)
+# Usage:
+#   docker compose -f docker-compose.runtime.yml up -d
+#   forkmanta runtime doctor
+#   forkmanta serve
+# NOTE: Binds strictly to 127.0.0.1 loopback ports for local safety testing only. Never point at production DBs.
+
+services:
+  forkmanta-postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: forkmanta_local_only
+      POSTGRES_DB: postgres
+    ports:
+      - "127.0.0.1:54329:5432"
+
+  forkmanta-redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "forkmanta_local_only"]
+    ports:
+      - "127.0.0.1:63799:6379"
+
+  forkmanta-qdrant:
+    image: qdrant/qdrant:latest
+    restart: unless-stopped
+    environment:
+      QDRANT__SERVICE__API_KEY: forkmanta_local_only
+      QDRANT__TELEMETRY_DISABLED: "true"
+    ports:
+      - "127.0.0.1:63339:6333"

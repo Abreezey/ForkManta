@@ -1,0 +1,14 @@
+{
+  "pg": {
+    "store": "pg",
+    "healthy": true,
+    "checked_tables": [
+      "public.parcels",
+      "public.n8n_chat_histories",
+      "public.tg_gwbrsr_a_n8n_chat_histories",
+      "public.tg_gwbrsr_b_n8n_chat_histories"
+    ],
+    "missing_triggers": [],
+    "disabled_triggers": []
+  }
+}

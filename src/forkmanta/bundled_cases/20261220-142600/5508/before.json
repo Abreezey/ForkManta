@@ -1,0 +1,896 @@
+{
+  "A": {
+    "name": "TG_5508_A",
+    "nodes": [
+      {
+        "id": "470857cc-6850-4220-8969-049dbcf19e8a",
+        "name": "When chat message received",
+        "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+        "position": [
+          -940,
+          580
+        ],
+        "webhookId": "041fd259-7bb0-404f-92ed-8cbc1b3782b4",
+        "parameters": {
+          "options": {
+            "responseMode": "lastNode"
+          },
+          "public": true,
+          "mode": "webhook",
+          "authentication": "none"
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "d68613c5-e8ce-43bd-bce2-77e1ce8ed557",
+        "name": "AI Agent",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "position": [
+          -660,
+          560
+        ],
+        "parameters": {
+          "options": {
+            "systemMessage": "You are a helpful assistant you have access to a knowledge base",
+            "enableStreaming": false,
+            "maxIterations": 5
+          }
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "65923b2e-e3ae-4dfc-832d-d7de908a4614",
+        "name": "Ollama Chat Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+        "position": [
+          -840,
+          400
+        ],
+        "parameters": {
+          "options": {
+            "temperature": 0,
+            "maxRetries": 0,
+            "timeout": 100000
+          },
+          "model": {
+            "__rl": true,
+            "mode": "id",
+            "value": "deepseek-ai/DeepSeek-V4.1-Flash"
+          },
+          "responsesApiEnabled": false
+        },
+        "typeVersion": 1.2,
+        "credentials": {
+          "openAiApi": {
+            "id": "iBjtxoqI95eZHTGM",
+            "name": "5508_A_openAiApi"
+          }
+        }
+      },
+      {
+        "id": "82a4a1e1-9b6c-49ff-b895-82cd5dcd8c9d",
+        "name": "Postgres Chat Memory",
+        "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+        "position": [
+          -720,
+          380
+        ],
+        "parameters": {},
+        "typeVersion": 1.3,
+        "credentials": {
+          "postgres": {
+            "id": "fXqtNa5duWFMyncE",
+            "name": "5508_A_memory_postgres"
+          }
+        }
+      },
+      {
+        "id": "2b1223c9-31ec-412f-a1cb-3ba625955332",
+        "name": "Qdrant Vector Store",
+        "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+        "position": [
+          660,
+          460
+        ],
+        "parameters": {
+          "options": {},
+          "qdrantCollection": {
+            "__rl": true,
+            "mode": "id",
+            "value": "documents_5508"
+          },
+          "mode": "retrieve"
+        },
+        "typeVersion": 1.1,
+        "credentials": {
+          "qdrantApi": {
+            "id": "6NDT9JY8MmvEuiaF",
+            "name": "5508_A_qdrantApi"
+          }
+        }
+      },
+      {
+        "id": "2407a3c5-6051-4ebb-b20c-5aac0597f2f1",
+        "name": "Ollama Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+        "position": [
+          400,
+          360
+        ],
+        "parameters": {
+          "options": {
+            "temperature": 0,
+            "maxRetries": 0,
+            "timeout": 100000
+          },
+          "model": {
+            "__rl": true,
+            "mode": "id",
+            "value": "deepseek-ai/DeepSeek-V4.1-Flash"
+          },
+          "responsesApiEnabled": false
+        },
+        "typeVersion": 1.2,
+        "credentials": {
+          "openAiApi": {
+            "id": "iBjtxoqI95eZHTGM",
+            "name": "5508_A_openAiApi"
+          }
+        }
+      },
+      {
+        "id": "7086dcab-f44c-4855-9714-191dbeb18f64",
+        "name": "Embeddings Ollama",
+        "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+        "position": [
+          480,
+          520
+        ],
+        "parameters": {
+          "options": {}
+        },
+        "typeVersion": 1.2,
+        "credentials": {
+          "openAiApi": {
+            "id": "iBjtxoqI95eZHTGM",
+            "name": "5508_A_openAiApi"
+          }
+        }
+      },
+      {
+        "id": "b50a1113-8ca0-4db0-8117-7fe3412493cd",
+        "name": "Answer questions with a vector store",
+        "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+        "position": [
+          620,
+          320
+        ],
+        "parameters": {
+          "description": "this tool will be used to retrieve knowledge"
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "119d3bf8-8b25-434b-bc93-08730b02b80f",
+        "name": "Default Data Loader",
+        "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+        "position": [
+          460,
+          1222.5
+        ],
+        "parameters": {
+          "options": {
+            "metadata": {
+              "metadataValues": [
+                {
+                  "name": "file_id",
+                  "value": "={{ $('Set File ID').item.json.file_id }}"
+                },
+                {
+                  "name": "folder_id",
+                  "value": "={{ $('Set File ID').item.json.folder_id }}"
+                }
+              ]
+            }
+          }
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "5cb282c4-de44-4d92-9dad-39088a22f604",
+        "name": "Recursive Character Text Splitter",
+        "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+        "position": [
+          548,
+          1420
+        ],
+        "parameters": {
+          "options": {},
+          "chunkSize": 100
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "584e83c9-575b-4fe7-883a-a90863d5231a",
+        "name": "Embeddings Ollama1",
+        "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+        "position": [
+          340,
+          1220
+        ],
+        "parameters": {
+          "options": {}
+        },
+        "typeVersion": 1.2,
+        "credentials": {
+          "openAiApi": {
+            "id": "iBjtxoqI95eZHTGM",
+            "name": "5508_A_openAiApi"
+          }
+        }
+      },
+      {
+        "id": "5d9c3620-75bc-4a50-9c59-f17a086c72cd",
+        "name": "Qdrant Vector Store Insert",
+        "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+        "position": [
+          340,
+          980
+        ],
+        "parameters": {
+          "mode": "insert",
+          "options": {},
+          "qdrantCollection": {
+            "__rl": true,
+            "mode": "id",
+            "value": "documents_5508"
+          }
+        },
+        "typeVersion": 1,
+        "credentials": {
+          "qdrantApi": {
+            "id": "6NDT9JY8MmvEuiaF",
+            "name": "5508_A_qdrantApi"
+          }
+        }
+      },
+      {
+        "id": "3d2f339d-1015-4df7-845c-9bdfd9a681a0",
+        "name": "Fixture",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "webhookId": "430eeeed-7a69-45b4-ba2b-dedecddb114a",
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "path": "430eeeed-7a69-45b4-ba2b-dedecddb114a",
+          "httpMethod": "POST",
+          "responseMode": "lastNode",
+          "options": {}
+        }
+      },
+      {
+        "id": "db55d18c-6618-41c3-b055-7ca24f5d86db",
+        "name": "Set File ID",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          200,
+          0
+        ],
+        "parameters": {
+          "options": {},
+          "assignments": {
+            "assignments": [
+              {
+                "id": "32ae75a5-d595-4f8e-b199-d06d1c1d03c6",
+                "name": "file_id",
+                "type": "string",
+                "value": "={{ $json.body.file_id }}"
+              },
+              {
+                "id": "5278bb5b-2ca3-4fe8-94b3-ad56fa060d18",
+                "name": "folder_id",
+                "type": "string",
+                "value": "={{ $json.body.folder_id }}"
+              },
+              {
+                "id": "8d9fca13-200b-434a-8306-32bd6ea194c2",
+                "name": "text",
+                "type": "string",
+                "value": "={{ $json.body.text }}"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Ollama Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Answer questions with a vector store",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Embeddings Ollama": {
+        "ai_embedding": [
+          [
+            {
+              "node": "Qdrant Vector Store",
+              "type": "ai_embedding",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Ollama Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Embeddings Ollama1": {
+        "ai_embedding": [
+          [
+            {
+              "node": "Qdrant Vector Store Insert",
+              "type": "ai_embedding",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Default Data Loader": {
+        "ai_document": [
+          [
+            {
+              "node": "Qdrant Vector Store Insert",
+              "type": "ai_document",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Qdrant Vector Store": {
+        "ai_vectorStore": [
+          [
+            {
+              "node": "Answer questions with a vector store",
+              "type": "ai_vectorStore",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Postgres Chat Memory": {
+        "ai_memory": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_memory",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "When chat message received": {
+        "main": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Recursive Character Text Splitter": {
+        "ai_textSplitter": [
+          [
+            {
+              "node": "Default Data Loader",
+              "type": "ai_textSplitter",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Answer questions with a vector store": {
+        "ai_tool": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Fixture": {
+        "main": [
+          [
+            {
+              "node": "Set File ID",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Set File ID": {
+        "main": [
+          [
+            {
+              "node": "Qdrant Vector Store Insert",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "id": "dV95LkY4eN5zeb4I"
+  },
+  "B": {
+    "name": "TG_5508_B",
+    "nodes": [
+      {
+        "id": "53ffacfe-f412-4c99-a9d9-f233eb075358",
+        "name": "When chat message received",
+        "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+        "position": [
+          -940,
+          580
+        ],
+        "webhookId": "7f302aa4-0245-42db-9ef5-bfcd17d38dc0",
+        "parameters": {
+          "options": {
+            "responseMode": "lastNode"
+          },
+          "public": true,
+          "mode": "webhook",
+          "authentication": "none"
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "35748c53-50ae-4972-9ab0-5c760e1adb26",
+        "name": "AI Agent",
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "position": [
+          -660,
+          560
+        ],
+        "parameters": {
+          "options": {
+            "systemMessage": "You are a helpful assistant you have access to a knowledge base",
+            "enableStreaming": false,
+            "maxIterations": 5
+          }
+        },
+        "typeVersion": 2
+      },
+      {
+        "id": "60e13437-bf34-49c6-a8af-8e0dcc913849",
+        "name": "Ollama Chat Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+        "position": [
+          -840,
+          400
+        ],
+        "parameters": {
+          "options": {
+            "temperature": 0,
+            "maxRetries": 0,
+            "timeout": 100000
+          },
+          "model": {
+            "__rl": true,
+            "mode": "id",
+            "value": "deepseek-ai/DeepSeek-V4.1-Flash"
+          },
+          "responsesApiEnabled": false
+        },
+        "typeVersion": 1.2,
+        "credentials": {
+          "openAiApi": {
+            "id": "FtHzn54R1yYh4JSc",
+            "name": "5508_B_openAiApi"
+          }
+        }
+      },
+      {
+        "id": "eb8900d7-f8c2-4e8e-ae5b-135f718d5faf",
+        "name": "Postgres Chat Memory",
+        "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+        "position": [
+          -720,
+          380
+        ],
+        "parameters": {},
+        "typeVersion": 1.3,
+        "credentials": {
+          "postgres": {
+            "id": "mbLtiFNEruLlhcuA",
+            "name": "5508_B_memory_postgres"
+          }
+        }
+      },
+      {
+        "id": "c0a49a53-c414-4904-bf48-50321fe1e4fe",
+        "name": "Qdrant Vector Store",
+        "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+        "position": [
+          660,
+          460
+        ],
+        "parameters": {
+          "options": {},
+          "qdrantCollection": {
+            "__rl": true,
+            "mode": "id",
+            "value": "preview_5508"
+          },
+          "mode": "retrieve"
+        },
+        "typeVersion": 1.1,
+        "credentials": {
+          "qdrantApi": {
+            "id": "wXevtnpfVYkThDXs",
+            "name": "5508_B_qdrantApi"
+          }
+        }
+      },
+      {
+        "id": "dfaa7d8c-5426-4df2-9966-7b160350816d",
+        "name": "Ollama Model",
+        "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+        "position": [
+          400,
+          360
+        ],
+        "parameters": {
+          "options": {
+            "temperature": 0,
+            "maxRetries": 0,
+            "timeout": 100000
+          },
+          "model": {
+            "__rl": true,
+            "mode": "id",
+            "value": "deepseek-ai/DeepSeek-V4.1-Flash"
+          },
+          "responsesApiEnabled": false
+        },
+        "typeVersion": 1.2,
+        "credentials": {
+          "openAiApi": {
+            "id": "FtHzn54R1yYh4JSc",
+            "name": "5508_B_openAiApi"
+          }
+        }
+      },
+      {
+        "id": "d981d8af-c550-4329-87f1-76000dc9e5c4",
+        "name": "Embeddings Ollama",
+        "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+        "position": [
+          480,
+          520
+        ],
+        "parameters": {
+          "options": {}
+        },
+        "typeVersion": 1.2,
+        "credentials": {
+          "openAiApi": {
+            "id": "FtHzn54R1yYh4JSc",
+            "name": "5508_B_openAiApi"
+          }
+        }
+      },
+      {
+        "id": "2e3d9fbe-a537-4678-96c9-274140fa0076",
+        "name": "Answer questions with a vector store",
+        "type": "@n8n/n8n-nodes-langchain.toolVectorStore",
+        "position": [
+          620,
+          320
+        ],
+        "parameters": {
+          "description": "this tool will be used to retrieve knowledge"
+        },
+        "typeVersion": 1.1
+      },
+      {
+        "id": "d731c723-bbfb-4811-820c-20f738461eb3",
+        "name": "Default Data Loader",
+        "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+        "position": [
+          460,
+          1222.5
+        ],
+        "parameters": {
+          "options": {
+            "metadata": {
+              "metadataValues": [
+                {
+                  "name": "file_id",
+                  "value": "={{ $('Set File ID').item.json.file_id }}"
+                },
+                {
+                  "name": "folder_id",
+                  "value": "={{ $('Set File ID').item.json.folder_id }}"
+                }
+              ]
+            }
+          }
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "1f0a12f6-c05d-416b-85ca-3cbb33328b2e",
+        "name": "Recursive Character Text Splitter",
+        "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+        "position": [
+          548,
+          1420
+        ],
+        "parameters": {
+          "options": {},
+          "chunkSize": 100
+        },
+        "typeVersion": 1
+      },
+      {
+        "id": "b792e1b9-2dcd-442d-b7de-ad19701e57fa",
+        "name": "Embeddings Ollama1",
+        "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+        "position": [
+          340,
+          1220
+        ],
+        "parameters": {
+          "options": {}
+        },
+        "typeVersion": 1.2,
+        "credentials": {
+          "openAiApi": {
+            "id": "FtHzn54R1yYh4JSc",
+            "name": "5508_B_openAiApi"
+          }
+        }
+      },
+      {
+        "id": "d866d61b-a4b6-4dfc-b31a-a2df3f9c13c9",
+        "name": "Qdrant Vector Store Insert",
+        "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+        "position": [
+          340,
+          980
+        ],
+        "parameters": {
+          "mode": "insert",
+          "options": {},
+          "qdrantCollection": {
+            "__rl": true,
+            "mode": "id",
+            "value": "preview_5508"
+          }
+        },
+        "typeVersion": 1,
+        "credentials": {
+          "qdrantApi": {
+            "id": "wXevtnpfVYkThDXs",
+            "name": "5508_B_qdrantApi"
+          }
+        }
+      },
+      {
+        "id": "820ec87b-256c-4638-97ad-70611d9c40ab",
+        "name": "Fixture",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "webhookId": "2f16ab12-0d3f-4799-acbe-9bda4893f3df",
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "path": "2f16ab12-0d3f-4799-acbe-9bda4893f3df",
+          "httpMethod": "POST",
+          "responseMode": "lastNode",
+          "options": {}
+        }
+      },
+      {
+        "id": "e8f77fc8-de0a-4a08-a7d5-35f23d967173",
+        "name": "Set File ID",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          200,
+          0
+        ],
+        "parameters": {
+          "options": {},
+          "assignments": {
+            "assignments": [
+              {
+                "id": "f1e41771-977d-490b-a671-e0279cfaff72",
+                "name": "file_id",
+                "type": "string",
+                "value": "={{ $json.body.file_id }}"
+              },
+              {
+                "id": "af040c31-4890-42e1-abc8-d6a503596524",
+                "name": "folder_id",
+                "type": "string",
+                "value": "={{ $json.body.folder_id }}"
+              },
+              {
+                "id": "7a70d03f-0b16-42a3-8ef1-f7d24e545305",
+                "name": "text",
+                "type": "string",
+                "value": "={{ $json.body.text }}"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Ollama Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "Answer questions with a vector store",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Embeddings Ollama": {
+        "ai_embedding": [
+          [
+            {
+              "node": "Qdrant Vector Store",
+              "type": "ai_embedding",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Ollama Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Embeddings Ollama1": {
+        "ai_embedding": [
+          [
+            {
+              "node": "Qdrant Vector Store Insert",
+              "type": "ai_embedding",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Default Data Loader": {
+        "ai_document": [
+          [
+            {
+              "node": "Qdrant Vector Store Insert",
+              "type": "ai_document",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Qdrant Vector Store": {
+        "ai_vectorStore": [
+          [
+            {
+              "node": "Answer questions with a vector store",
+              "type": "ai_vectorStore",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Postgres Chat Memory": {
+        "ai_memory": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_memory",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "When chat message received": {
+        "main": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Recursive Character Text Splitter": {
+        "ai_textSplitter": [
+          [
+            {
+              "node": "Default Data Loader",
+              "type": "ai_textSplitter",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Answer questions with a vector store": {
+        "ai_tool": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_tool",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Fixture": {
+        "main": [
+          [
+            {
+              "node": "Set File ID",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Set File ID": {
+        "main": [
+          [
+            {
+              "node": "Qdrant Vector Store Insert",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "id": "ACwchsRJMPmBUhHr"
+  }
+}

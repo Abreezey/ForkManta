@@ -1,0 +1,25 @@
+{
+  "mode": "8238_interactive",
+  "agent_a_name": "正式业务 Agent A",
+  "agent_b_name": "测试副本 Agent B",
+  "session_id": "tg6137",
+  "message_a": "请记住我的订单编号是 Orchid6137，并原样复述确认。",
+  "message_b": "请记住我的订单编号是 Maple8452，并原样复述确认。",
+  "order": "a_first",
+  "delay_ms": 250,
+  "repeat_count": 1,
+  "enable_agent_a": true,
+  "enable_agent_b": true,
+  "resource_policy": {
+    "share_queue": false,
+    "share_counter": false,
+    "share_memory": true,
+    "selective_recovery": false
+  },
+  "followup_check": true,
+  "restart_mode": "none",
+  "parent_experiment_id": "20261220-183831__8238",
+  "branch_id": "br-20261220-104252-4870",
+  "branch_title": "复审6137仅共享记忆",
+  "strategy_id": "split_queue_and_counter"
+}

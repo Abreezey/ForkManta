@@ -1,0 +1,14 @@
+[
+  {
+    "side": "A",
+    "scope": "pg/7721065767769367456/postgres",
+    "old": "public.n8n_chat_histories",
+    "new": "public.tg_5508_a_n8n_chat_histories"
+  },
+  {
+    "side": "B",
+    "scope": "pg/7721065767769367456/postgres",
+    "old": "public.n8n_chat_histories",
+    "new": "public.tg_5508_b_n8n_chat_histories"
+  }
+]

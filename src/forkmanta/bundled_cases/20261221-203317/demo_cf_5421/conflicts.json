@@ -1,0 +1,39 @@
+{
+  "shared": [
+    {
+      "scope": "pg/7721734429541189324/postgres",
+      "key": "public.n8n_chat_histories",
+      "decision": "split-memory",
+      "A": [
+        {
+          "node": "Conversation Memory",
+          "kind": "memoryPostgresChat",
+          "credential": "HtPrqr5gWCu20XOc",
+          "scope": "pg/7721734429541189324/postgres",
+          "selector": "public.n8n_chat_histories",
+          "session": "{expr:={{$json.message.from.id+'_lead_enrichment'}}}",
+          "session_dynamic": true,
+          "raw_session_expression": "={{ $json.message.from.id + '_lead_enrichment' }}",
+          "access": "memory",
+          "field": "tableName"
+        }
+      ],
+      "B": [
+        {
+          "node": "Conversation Memory",
+          "kind": "memoryPostgresChat",
+          "credential": "g0YlSA6AofeRhhVP",
+          "scope": "pg/7721734429541189324/postgres",
+          "selector": "public.n8n_chat_histories",
+          "session": "{expr:={{$json.message.from.id+'_lead_enrichment'}}}",
+          "session_dynamic": true,
+          "raw_session_expression": "={{ $json.message.from.id + '_lead_enrichment' }}",
+          "access": "memory",
+          "field": "tableName"
+        }
+      ]
+    }
+  ],
+  "unknown": [],
+  "distinct": []
+}

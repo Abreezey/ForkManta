@@ -1,0 +1,10 @@
+{
+  "ieIpcH78fDCe7CUv": {
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "source": "INFO + CLIENT INFO"
+  },
+  "O51jbbcvdXkxNPPE": {
+    "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+    "source": "INFO + CLIENT INFO"
+  }
+}

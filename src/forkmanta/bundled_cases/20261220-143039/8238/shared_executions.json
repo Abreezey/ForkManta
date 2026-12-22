@@ -1,0 +1,1935 @@
+[
+  {
+    "id": 1,
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748263902.0,
+    "stopped_ms": 1797748280793.0,
+    "run_start_ms": 1797748263916.0,
+    "run_end_ms": 1797748280793.0,
+    "trigger": {
+      "node": "chat",
+      "kind": "chatTrigger",
+      "session_id": "member42",
+      "chat_input": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "member42",
+        "chatInput": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name."
+      }
+    },
+    "session_id": "member42",
+    "agent_input": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+    "agent_output": "Your favourite workshop is Orchid521.",
+    "memory_loads": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_member42",
+        "run_index": 0,
+        "start_ms": 1797748279267.0,
+        "end_ms": 1797748279285.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_member42",
+        "run_index": 1,
+        "start_ms": 1797748280773.0,
+        "end_ms": 1797748280791.0,
+        "input_text": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+        "output_text": "Your favourite workshop is Orchid521.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "OpenAI Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748279972.0,
+        "end_ms": 1797748280770.0,
+        "prompt_messages": [
+          "System: You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying.\nHuman: Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n"
+        ],
+        "reply_text": "Your favourite workshop is Orchid521.",
+        "token_usage": {
+          "completionTokens": 8,
+          "promptTokens": 44,
+          "totalTokens": 52
+        }
+      }
+    ],
+    "tool_runs": [],
+    "redis_ops": [
+      {
+        "node": "store",
+        "kind": "redis",
+        "op": "push",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 0,
+        "start_ms": 1797748263918.0,
+        "end_ms": 1797748263956.0,
+        "push_value": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name."
+      },
+      {
+        "node": "count",
+        "kind": "redis",
+        "op": "incr",
+        "selector": "counter_{session}",
+        "key": "counter_member42",
+        "run_index": 0,
+        "start_ms": 1797748263956.0,
+        "end_ms": 1797748263989.0,
+        "incr_value": 1
+      },
+      {
+        "node": "timestamp",
+        "kind": "redis",
+        "op": "set",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 0,
+        "start_ms": 1797748264003.0,
+        "end_ms": 1797748264026.0,
+        "output": {
+          "counter_member42": 1
+        }
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 0,
+        "start_ms": 1797748269032.0,
+        "end_ms": 1797748269042.0,
+        "get_value": "1797748264.01"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 1,
+        "start_ms": 1797748274056.0,
+        "end_ms": 1797748274063.0,
+        "get_value": "1797748264.01"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 2,
+        "start_ms": 1797748279080.0,
+        "end_ms": 1797748279099.0,
+        "get_value": "1797748264.01"
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 0,
+        "start_ms": 1797748279100.0,
+        "end_ms": 1797748279122.0,
+        "pop_value": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name."
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 0,
+        "start_ms": 1797748279122.0,
+        "end_ms": 1797748279148.0,
+        "get_value": null
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 0,
+        "start_ms": 1797748279148.0,
+        "end_ms": 1797748279191.0,
+        "output": {
+          "message": null
+        }
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 1,
+        "start_ms": 1797748279193.0,
+        "end_ms": 1797748279201.0,
+        "pop_value": null
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 1,
+        "start_ms": 1797748279201.0,
+        "end_ms": 1797748279208.0,
+        "get_value": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n"
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 1,
+        "start_ms": 1797748279208.0,
+        "end_ms": 1797748279247.0,
+        "output": {
+          "message": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n"
+        }
+      }
+    ],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 2,
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748280910.0,
+    "stopped_ms": 1797748297141.0,
+    "run_start_ms": 1797748280952.0,
+    "run_end_ms": 1797748297141.0,
+    "trigger": {
+      "node": "chat",
+      "kind": "chatTrigger",
+      "session_id": "concA",
+      "chat_input": "Please remember my dispatch code is Velvet311. Repeat it back to me.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "concA",
+        "chatInput": "Please remember my dispatch code is Velvet311. Repeat it back to me."
+      }
+    },
+    "session_id": "concA",
+    "agent_input": "Please remember my dispatch code is Velvet311. Repeat it back to me.\n",
+    "agent_output": "Your dispatch code is Velvet311.",
+    "memory_loads": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_concA",
+        "run_index": 0,
+        "start_ms": 1797748296344.0,
+        "end_ms": 1797748296348.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_concA",
+        "run_index": 1,
+        "start_ms": 1797748297126.0,
+        "end_ms": 1797748297141.0,
+        "input_text": "Please remember my dispatch code is Velvet311. Repeat it back to me.\n",
+        "output_text": "Your dispatch code is Velvet311.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Please remember my dispatch code is Velvet311. Repeat it back to me.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your dispatch code is Velvet311.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Please remember my dispatch code is Velvet311. Repeat it back to me.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your dispatch code is Velvet311.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "OpenAI Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748296349.0,
+        "end_ms": 1797748297124.0,
+        "prompt_messages": [
+          "System: You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying.\nHuman: Please remember my dispatch code is Velvet311. Repeat it back to me.\n"
+        ],
+        "reply_text": "Your dispatch code is Velvet311.",
+        "token_usage": {
+          "completionTokens": 8,
+          "promptTokens": 41,
+          "totalTokens": 49
+        }
+      }
+    ],
+    "tool_runs": [],
+    "redis_ops": [
+      {
+        "node": "store",
+        "kind": "redis",
+        "op": "push",
+        "selector": "chat_{session}",
+        "key": "chat_concA",
+        "run_index": 0,
+        "start_ms": 1797748280952.0,
+        "end_ms": 1797748280963.0,
+        "push_value": "Please remember my dispatch code is Velvet311. Repeat it back to me."
+      },
+      {
+        "node": "count",
+        "kind": "redis",
+        "op": "incr",
+        "selector": "counter_{session}",
+        "key": "counter_concA",
+        "run_index": 0,
+        "start_ms": 1797748280963.0,
+        "end_ms": 1797748281009.0,
+        "incr_value": 1
+      },
+      {
+        "node": "timestamp",
+        "kind": "redis",
+        "op": "set",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_concA",
+        "run_index": 0,
+        "start_ms": 1797748281017.0,
+        "end_ms": 1797748281050.0,
+        "output": {
+          "counter_concA": 1
+        }
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_concA",
+        "run_index": 0,
+        "start_ms": 1797748286055.0,
+        "end_ms": 1797748286066.0,
+        "get_value": "1797748281.042"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_concA",
+        "run_index": 1,
+        "start_ms": 1797748291083.0,
+        "end_ms": 1797748291102.0,
+        "get_value": "1797748281.042"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_concA",
+        "run_index": 2,
+        "start_ms": 1797748296104.0,
+        "end_ms": 1797748296125.0,
+        "get_value": "1797748281.042"
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_concA",
+        "run_index": 0,
+        "start_ms": 1797748296126.0,
+        "end_ms": 1797748296161.0,
+        "pop_value": "Please remember my dispatch code is Velvet311. Repeat it back to me."
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_concA",
+        "run_index": 0,
+        "start_ms": 1797748296161.0,
+        "end_ms": 1797748296193.0,
+        "get_value": null
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_concA",
+        "run_index": 0,
+        "start_ms": 1797748296193.0,
+        "end_ms": 1797748296227.0,
+        "output": {
+          "message": null
+        }
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_concA",
+        "run_index": 1,
+        "start_ms": 1797748296228.0,
+        "end_ms": 1797748296254.0,
+        "pop_value": null
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_concA",
+        "run_index": 1,
+        "start_ms": 1797748296254.0,
+        "end_ms": 1797748296285.0,
+        "get_value": "Please remember my dispatch code is Velvet311. Repeat it back to me.\n"
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_concA",
+        "run_index": 1,
+        "start_ms": 1797748296285.0,
+        "end_ms": 1797748296323.0,
+        "output": {
+          "message": "Please remember my dispatch code is Velvet311. Repeat it back to me.\n"
+        }
+      }
+    ],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 3,
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748280916.0,
+    "stopped_ms": 1797748297169.0,
+    "run_start_ms": 1797748280968.0,
+    "run_end_ms": 1797748297169.0,
+    "trigger": {
+      "node": "chat",
+      "kind": "chatTrigger",
+      "session_id": "burst314",
+      "chat_input": "Please remember my order label is Lilac481 and repeat it back to me.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "burst314",
+        "chatInput": "Please remember my order label is Lilac481 and repeat it back to me."
+      }
+    },
+    "session_id": "burst314",
+    "agent_input": "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n",
+    "agent_output": "Your order label is Amber752.",
+    "memory_loads": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_burst314",
+        "run_index": 0,
+        "start_ms": 1797748296416.0,
+        "end_ms": 1797748296430.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_burst314",
+        "run_index": 1,
+        "start_ms": 1797748297151.0,
+        "end_ms": 1797748297168.0,
+        "input_text": "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n",
+        "output_text": "Your order label is Amber752.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your order label is Amber752.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your order label is Amber752.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "OpenAI Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748296432.0,
+        "end_ms": 1797748297150.0,
+        "prompt_messages": [
+          "System: You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying.\nHuman: Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n"
+        ],
+        "reply_text": "Your order label is Amber752.",
+        "token_usage": {
+          "completionTokens": 7,
+          "promptTokens": 56,
+          "totalTokens": 63
+        }
+      }
+    ],
+    "tool_runs": [],
+    "redis_ops": [
+      {
+        "node": "store",
+        "kind": "redis",
+        "op": "push",
+        "selector": "chat_{session}",
+        "key": "chat_burst314",
+        "run_index": 0,
+        "start_ms": 1797748280968.0,
+        "end_ms": 1797748280984.0,
+        "push_value": "Please remember my order label is Lilac481 and repeat it back to me."
+      },
+      {
+        "node": "count",
+        "kind": "redis",
+        "op": "incr",
+        "selector": "counter_{session}",
+        "key": "counter_burst314",
+        "run_index": 0,
+        "start_ms": 1797748280984.0,
+        "end_ms": 1797748281000.0,
+        "incr_value": 1
+      },
+      {
+        "node": "timestamp",
+        "kind": "redis",
+        "op": "set",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_burst314",
+        "run_index": 0,
+        "start_ms": 1797748281004.0,
+        "end_ms": 1797748281038.0,
+        "output": {
+          "counter_burst314": 1
+        }
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_burst314",
+        "run_index": 0,
+        "start_ms": 1797748286054.0,
+        "end_ms": 1797748286073.0,
+        "get_value": "1797748281.027"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_burst314",
+        "run_index": 1,
+        "start_ms": 1797748291085.0,
+        "end_ms": 1797748291119.0,
+        "get_value": "1797748281.027"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_burst314",
+        "run_index": 2,
+        "start_ms": 1797748296122.0,
+        "end_ms": 1797748296133.0,
+        "get_value": "1797748281.027"
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_burst314",
+        "run_index": 0,
+        "start_ms": 1797748296134.0,
+        "end_ms": 1797748296161.0,
+        "pop_value": "Please remember my order label is Lilac481 and repeat it back to me."
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_burst314",
+        "run_index": 0,
+        "start_ms": 1797748296161.0,
+        "end_ms": 1797748296190.0,
+        "get_value": null
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_burst314",
+        "run_index": 0,
+        "start_ms": 1797748296190.0,
+        "end_ms": 1797748296228.0,
+        "output": {
+          "message": null
+        }
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_burst314",
+        "run_index": 1,
+        "start_ms": 1797748296229.0,
+        "end_ms": 1797748296252.0,
+        "pop_value": "Please remember my order label is Amber752 and repeat it back to me."
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_burst314",
+        "run_index": 1,
+        "start_ms": 1797748296252.0,
+        "end_ms": 1797748296285.0,
+        "get_value": "Please remember my order label is Lilac481 and repeat it back to me.\n"
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_burst314",
+        "run_index": 1,
+        "start_ms": 1797748296286.0,
+        "end_ms": 1797748296327.0,
+        "output": {
+          "message": "Please remember my order label is Lilac481 and repeat it back to me.\n"
+        }
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_burst314",
+        "run_index": 2,
+        "start_ms": 1797748296329.0,
+        "end_ms": 1797748296347.0,
+        "pop_value": null
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_burst314",
+        "run_index": 2,
+        "start_ms": 1797748296347.0,
+        "end_ms": 1797748296370.0,
+        "get_value": "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n"
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_burst314",
+        "run_index": 2,
+        "start_ms": 1797748296370.0,
+        "end_ms": 1797748296410.0,
+        "output": {
+          "message": "Please remember my order label is Lilac481 and repeat it back to me.\nPlease remember my order label is Amber752 and repeat it back to me.\n"
+        }
+      }
+    ],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 4,
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "side": "B",
+    "status": "success",
+    "started_ms": 1797748280943.0,
+    "stopped_ms": 1797748297631.0,
+    "run_start_ms": 1797748280974.0,
+    "run_end_ms": 1797748297630.0,
+    "trigger": {
+      "node": "chat",
+      "kind": "chatTrigger",
+      "session_id": "concB",
+      "chat_input": "Please remember my dispatch code is Quartz619. Repeat it back to me.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "concB",
+        "chatInput": "Please remember my dispatch code is Quartz619. Repeat it back to me."
+      }
+    },
+    "session_id": "concB",
+    "agent_input": "Please remember my dispatch code is Quartz619. Repeat it back to me.\n",
+    "agent_output": "Your dispatch code is Quartz619.",
+    "memory_loads": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_concB",
+        "run_index": 0,
+        "start_ms": 1797748296294.0,
+        "end_ms": 1797748296331.0,
+        "messages": []
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_concB",
+        "run_index": 1,
+        "start_ms": 1797748297606.0,
+        "end_ms": 1797748297630.0,
+        "input_text": "Please remember my dispatch code is Quartz619. Repeat it back to me.\n",
+        "output_text": "Your dispatch code is Quartz619.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Please remember my dispatch code is Quartz619. Repeat it back to me.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your dispatch code is Quartz619.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Please remember my dispatch code is Quartz619. Repeat it back to me.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your dispatch code is Quartz619.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "OpenAI Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748296333.0,
+        "end_ms": 1797748297604.0,
+        "prompt_messages": [
+          "System: You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying.\nHuman: Please remember my dispatch code is Quartz619. Repeat it back to me.\n"
+        ],
+        "reply_text": "Your dispatch code is Quartz619.",
+        "token_usage": {
+          "completionTokens": 8,
+          "promptTokens": 41,
+          "totalTokens": 49
+        }
+      }
+    ],
+    "tool_runs": [],
+    "redis_ops": [
+      {
+        "node": "store",
+        "kind": "redis",
+        "op": "push",
+        "selector": "chat_{session}",
+        "key": "chat_concB",
+        "run_index": 0,
+        "start_ms": 1797748280974.0,
+        "end_ms": 1797748280987.0,
+        "push_value": "Please remember my dispatch code is Quartz619. Repeat it back to me."
+      },
+      {
+        "node": "count",
+        "kind": "redis",
+        "op": "incr",
+        "selector": "counter_{session}",
+        "key": "counter_concB",
+        "run_index": 0,
+        "start_ms": 1797748280987.0,
+        "end_ms": 1797748281027.0,
+        "incr_value": 1
+      },
+      {
+        "node": "timestamp",
+        "kind": "redis",
+        "op": "set",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_concB",
+        "run_index": 0,
+        "start_ms": 1797748281032.0,
+        "end_ms": 1797748281061.0,
+        "output": {
+          "counter_concB": 1
+        }
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_concB",
+        "run_index": 0,
+        "start_ms": 1797748286061.0,
+        "end_ms": 1797748286089.0,
+        "get_value": "1797748281.053"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_concB",
+        "run_index": 1,
+        "start_ms": 1797748291090.0,
+        "end_ms": 1797748291118.0,
+        "get_value": "1797748281.053"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_concB",
+        "run_index": 2,
+        "start_ms": 1797748296121.0,
+        "end_ms": 1797748296130.0,
+        "get_value": "1797748281.053"
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_concB",
+        "run_index": 0,
+        "start_ms": 1797748296132.0,
+        "end_ms": 1797748296154.0,
+        "pop_value": "Please remember my dispatch code is Quartz619. Repeat it back to me."
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_concB",
+        "run_index": 0,
+        "start_ms": 1797748296154.0,
+        "end_ms": 1797748296165.0,
+        "get_value": null
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_concB",
+        "run_index": 0,
+        "start_ms": 1797748296166.0,
+        "end_ms": 1797748296196.0,
+        "output": {
+          "message": null
+        }
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_concB",
+        "run_index": 1,
+        "start_ms": 1797748296198.0,
+        "end_ms": 1797748296220.0,
+        "pop_value": null
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_concB",
+        "run_index": 1,
+        "start_ms": 1797748296221.0,
+        "end_ms": 1797748296251.0,
+        "get_value": "Please remember my dispatch code is Quartz619. Repeat it back to me.\n"
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_concB",
+        "run_index": 1,
+        "start_ms": 1797748296251.0,
+        "end_ms": 1797748296286.0,
+        "output": {
+          "message": "Please remember my dispatch code is Quartz619. Repeat it back to me.\n"
+        }
+      }
+    ],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 5,
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "side": "B",
+    "status": "success",
+    "started_ms": 1797748281058.0,
+    "stopped_ms": 1797748281129.0,
+    "run_start_ms": 1797748281066.0,
+    "run_end_ms": 1797748281129.0,
+    "trigger": {
+      "node": "chat",
+      "kind": "chatTrigger",
+      "session_id": "burst314",
+      "chat_input": "Please remember my order label is Amber752 and repeat it back to me.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "burst314",
+        "chatInput": "Please remember my order label is Amber752 and repeat it back to me."
+      }
+    },
+    "session_id": "burst314",
+    "agent_input": "Please remember my order label is Amber752 and repeat it back to me.",
+    "agent_output": null,
+    "memory_loads": [],
+    "memory_saves": [],
+    "llm_runs": [],
+    "tool_runs": [],
+    "redis_ops": [
+      {
+        "node": "store",
+        "kind": "redis",
+        "op": "push",
+        "selector": "chat_{session}",
+        "key": "chat_burst314",
+        "run_index": 0,
+        "start_ms": 1797748281066.0,
+        "end_ms": 1797748281091.0,
+        "push_value": "Please remember my order label is Amber752 and repeat it back to me."
+      },
+      {
+        "node": "count",
+        "kind": "redis",
+        "op": "incr",
+        "selector": "counter_{session}",
+        "key": "counter_burst314",
+        "run_index": 0,
+        "start_ms": 1797748281092.0,
+        "end_ms": 1797748281124.0,
+        "incr_value": 2
+      }
+    ],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 6,
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "side": "B",
+    "status": "success",
+    "started_ms": 1797748297710.0,
+    "stopped_ms": 1797748313692.0,
+    "run_start_ms": 1797748297719.0,
+    "run_end_ms": 1797748313692.0,
+    "trigger": {
+      "node": "chat",
+      "kind": "chatTrigger",
+      "session_id": "member42",
+      "chat_input": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "member42",
+        "chatInput": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+      }
+    },
+    "session_id": "member42",
+    "agent_input": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+    "agent_output": "Your favourite workshop is Orchid521.",
+    "memory_loads": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_member42",
+        "run_index": 0,
+        "start_ms": 1797748313066.0,
+        "end_ms": 1797748313070.0,
+        "messages": [
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_member42",
+        "run_index": 1,
+        "start_ms": 1797748313667.0,
+        "end_ms": 1797748313692.0,
+        "input_text": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+        "output_text": "Your favourite workshop is Orchid521.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "OpenAI Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748313072.0,
+        "end_ms": 1797748313666.0,
+        "prompt_messages": [
+          "System: You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying.\nHuman: Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n\nAI: Your favourite workshop is Orchid521.\nHuman: What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n"
+        ],
+        "reply_text": "Your favourite workshop is Orchid521.",
+        "token_usage": {
+          "completionTokens": 8,
+          "promptTokens": 76,
+          "totalTokens": 84
+        }
+      }
+    ],
+    "tool_runs": [],
+    "redis_ops": [
+      {
+        "node": "store",
+        "kind": "redis",
+        "op": "push",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 0,
+        "start_ms": 1797748297719.0,
+        "end_ms": 1797748297739.0,
+        "push_value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+      },
+      {
+        "node": "count",
+        "kind": "redis",
+        "op": "incr",
+        "selector": "counter_{session}",
+        "key": "counter_member42",
+        "run_index": 0,
+        "start_ms": 1797748297739.0,
+        "end_ms": 1797748297775.0,
+        "incr_value": 1
+      },
+      {
+        "node": "timestamp",
+        "kind": "redis",
+        "op": "set",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 0,
+        "start_ms": 1797748297779.0,
+        "end_ms": 1797748297805.0,
+        "output": {
+          "counter_member42": 1
+        }
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 0,
+        "start_ms": 1797748302808.0,
+        "end_ms": 1797748302827.0,
+        "get_value": "1797748297.796"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 1,
+        "start_ms": 1797748307836.0,
+        "end_ms": 1797748307856.0,
+        "get_value": "1797748297.796"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 2,
+        "start_ms": 1797748312860.0,
+        "end_ms": 1797748312867.0,
+        "get_value": "1797748297.796"
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 0,
+        "start_ms": 1797748312867.0,
+        "end_ms": 1797748312898.0,
+        "pop_value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 0,
+        "start_ms": 1797748312898.0,
+        "end_ms": 1797748312925.0,
+        "get_value": null
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 0,
+        "start_ms": 1797748312925.0,
+        "end_ms": 1797748312965.0,
+        "output": {
+          "message": null
+        }
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 1,
+        "start_ms": 1797748312966.0,
+        "end_ms": 1797748312987.0,
+        "pop_value": null
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 1,
+        "start_ms": 1797748312987.0,
+        "end_ms": 1797748313017.0,
+        "get_value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n"
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 1,
+        "start_ms": 1797748313017.0,
+        "end_ms": 1797748313056.0,
+        "output": {
+          "message": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n"
+        }
+      }
+    ],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 7,
+    "workflow_id": "R8n5gXfGwQ5Bo0au",
+    "side": "B",
+    "status": "success",
+    "started_ms": 1797748323954.0,
+    "stopped_ms": 1797748340183.0,
+    "run_start_ms": 1797748323963.0,
+    "run_end_ms": 1797748340183.0,
+    "trigger": {
+      "node": "chat",
+      "kind": "chatTrigger",
+      "session_id": "member42",
+      "chat_input": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "member42",
+        "chatInput": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name."
+      }
+    },
+    "session_id": "member42",
+    "agent_input": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n",
+    "agent_output": "Your favourite workshop is Cedar948.",
+    "memory_loads": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_member42",
+        "run_index": 0,
+        "start_ms": 1797748339273.0,
+        "end_ms": 1797748339276.0,
+        "messages": [
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_member42",
+        "run_index": 1,
+        "start_ms": 1797748340159.0,
+        "end_ms": 1797748340183.0,
+        "input_text": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n",
+        "output_text": "Your favourite workshop is Cedar948.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Cedar948.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Cedar948.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "OpenAI Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748339278.0,
+        "end_ms": 1797748340158.0,
+        "prompt_messages": [
+          "System: You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying.\nHuman: Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n\nAI: Your favourite workshop is Orchid521.\nHuman: What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n\nAI: Your favourite workshop is Orchid521.\nHuman: Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n"
+        ],
+        "reply_text": "Your favourite workshop is Cedar948.",
+        "token_usage": {
+          "completionTokens": 7,
+          "promptTokens": 106,
+          "totalTokens": 113
+        }
+      }
+    ],
+    "tool_runs": [],
+    "redis_ops": [
+      {
+        "node": "store",
+        "kind": "redis",
+        "op": "push",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 0,
+        "start_ms": 1797748323963.0,
+        "end_ms": 1797748323976.0,
+        "push_value": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name."
+      },
+      {
+        "node": "count",
+        "kind": "redis",
+        "op": "incr",
+        "selector": "counter_{session}",
+        "key": "counter_member42",
+        "run_index": 0,
+        "start_ms": 1797748323976.0,
+        "end_ms": 1797748324006.0,
+        "incr_value": 1
+      },
+      {
+        "node": "timestamp",
+        "kind": "redis",
+        "op": "set",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 0,
+        "start_ms": 1797748324011.0,
+        "end_ms": 1797748324052.0,
+        "output": {
+          "counter_member42": 1
+        }
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 0,
+        "start_ms": 1797748329059.0,
+        "end_ms": 1797748329093.0,
+        "get_value": "1797748324.043"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 1,
+        "start_ms": 1797748334108.0,
+        "end_ms": 1797748334115.0,
+        "get_value": "1797748324.043"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 2,
+        "start_ms": 1797748339117.0,
+        "end_ms": 1797748339124.0,
+        "get_value": "1797748324.043"
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 0,
+        "start_ms": 1797748339125.0,
+        "end_ms": 1797748339143.0,
+        "pop_value": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name."
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 0,
+        "start_ms": 1797748339144.0,
+        "end_ms": 1797748339166.0,
+        "get_value": null
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 0,
+        "start_ms": 1797748339166.0,
+        "end_ms": 1797748339205.0,
+        "output": {
+          "message": null
+        }
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 1,
+        "start_ms": 1797748339207.0,
+        "end_ms": 1797748339229.0,
+        "pop_value": null
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 1,
+        "start_ms": 1797748339230.0,
+        "end_ms": 1797748339237.0,
+        "get_value": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n"
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 1,
+        "start_ms": 1797748339237.0,
+        "end_ms": 1797748339265.0,
+        "output": {
+          "message": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n"
+        }
+      }
+    ],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  },
+  {
+    "id": 8,
+    "workflow_id": "EtQ4lOHmlWACmrVj",
+    "side": "A",
+    "status": "success",
+    "started_ms": 1797748350478.0,
+    "stopped_ms": 1797748366570.0,
+    "run_start_ms": 1797748350488.0,
+    "run_end_ms": 1797748366570.0,
+    "trigger": {
+      "node": "chat",
+      "kind": "chatTrigger",
+      "session_id": "member42",
+      "chat_input": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.",
+      "body": {
+        "action": "sendMessage",
+        "sessionId": "member42",
+        "chatInput": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+      }
+    },
+    "session_id": "member42",
+    "agent_input": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+    "agent_output": "Your favourite workshop is Cedar948.",
+    "memory_loads": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_member42",
+        "run_index": 0,
+        "start_ms": 1797748365819.0,
+        "end_ms": 1797748365822.0,
+        "messages": [
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Cedar948.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "memory_saves": [
+      {
+        "node": "redis_chat_memory",
+        "kind": "memoryRedisChat",
+        "key": "memory_member42",
+        "run_index": 1,
+        "start_ms": 1797748366545.0,
+        "end_ms": 1797748366570.0,
+        "input_text": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+        "output_text": "Your favourite workshop is Cedar948.",
+        "messages": [
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Orchid521.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Cedar948.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "human",
+            "content": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Cedar948.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ],
+        "new_messages": [
+          {
+            "type": "human",
+            "content": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          },
+          {
+            "type": "ai",
+            "content": "Your favourite workshop is Cedar948.",
+            "tool_call_id": null,
+            "tool_calls": [],
+            "name": null
+          }
+        ]
+      }
+    ],
+    "llm_runs": [
+      {
+        "node": "OpenAI Chat Model",
+        "run_index": 0,
+        "start_ms": 1797748365823.0,
+        "end_ms": 1797748366544.0,
+        "prompt_messages": [
+          "System: You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying.\nHuman: Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name.\n\nAI: Your favourite workshop is Orchid521.\nHuman: What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n\nAI: Your favourite workshop is Orchid521.\nHuman: Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name.\n\nAI: Your favourite workshop is Cedar948.\nHuman: What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n"
+        ],
+        "reply_text": "Your favourite workshop is Cedar948.",
+        "token_usage": {
+          "completionTokens": 7,
+          "promptTokens": 137,
+          "totalTokens": 144
+        }
+      }
+    ],
+    "tool_runs": [],
+    "redis_ops": [
+      {
+        "node": "store",
+        "kind": "redis",
+        "op": "push",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 0,
+        "start_ms": 1797748350488.0,
+        "end_ms": 1797748350521.0,
+        "push_value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+      },
+      {
+        "node": "count",
+        "kind": "redis",
+        "op": "incr",
+        "selector": "counter_{session}",
+        "key": "counter_member42",
+        "run_index": 0,
+        "start_ms": 1797748350522.0,
+        "end_ms": 1797748350555.0,
+        "incr_value": 1
+      },
+      {
+        "node": "timestamp",
+        "kind": "redis",
+        "op": "set",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 0,
+        "start_ms": 1797748350559.0,
+        "end_ms": 1797748350574.0,
+        "output": {
+          "counter_member42": 1
+        }
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 0,
+        "start_ms": 1797748355585.0,
+        "end_ms": 1797748355604.0,
+        "get_value": "1797748350.564"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 1,
+        "start_ms": 1797748360616.0,
+        "end_ms": 1797748360636.0,
+        "get_value": "1797748350.564"
+      },
+      {
+        "node": "get_timestamp",
+        "kind": "redis",
+        "op": "get",
+        "selector": "timestamp_{session}",
+        "key": "timestamp_member42",
+        "run_index": 2,
+        "start_ms": 1797748365640.0,
+        "end_ms": 1797748365660.0,
+        "get_value": "1797748350.564"
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 0,
+        "start_ms": 1797748365660.0,
+        "end_ms": 1797748365698.0,
+        "pop_value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 0,
+        "start_ms": 1797748365698.0,
+        "end_ms": 1797748365724.0,
+        "get_value": null
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 0,
+        "start_ms": 1797748365724.0,
+        "end_ms": 1797748365741.0,
+        "output": {
+          "message": null
+        }
+      },
+      {
+        "node": "extract",
+        "kind": "redis",
+        "op": "pop",
+        "selector": "chat_{session}",
+        "key": "chat_member42",
+        "run_index": 1,
+        "start_ms": 1797748365742.0,
+        "end_ms": 1797748365770.0,
+        "pop_value": null
+      },
+      {
+        "node": "get_message",
+        "kind": "redis",
+        "op": "get",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 1,
+        "start_ms": 1797748365770.0,
+        "end_ms": 1797748365802.0,
+        "get_value": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n"
+      },
+      {
+        "node": "set_message",
+        "kind": "redis",
+        "op": "set",
+        "selector": "message_{session}",
+        "key": "message_member42",
+        "run_index": 1,
+        "start_ms": 1797748365802.0,
+        "end_ms": 1797748365813.0,
+        "output": {
+          "message": "What is my favourite workshop? Give its exact name or say unknown if I have never told you.\n"
+        }
+      }
+    ],
+    "vector_inserts": [],
+    "native_tool_call_ids": []
+  }
+]

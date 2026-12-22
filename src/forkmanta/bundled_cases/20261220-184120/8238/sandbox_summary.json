@@ -1,0 +1,113 @@
+{
+  "mode": "8238_interactive",
+  "experiment_id": "20261220-184120__8238",
+  "branch_id": "br-20261220-104120-1642",
+  "parent_experiment_id": "20261220-183831__8238",
+  "strategy_id": "full_isolation_selective_recovery",
+  "agent_a_name": "正式业务 Agent A",
+  "agent_b_name": "测试副本 Agent B",
+  "session_id": "tg6137",
+  "message_a": "请记住我的订单编号是 Orchid6137，并原样复述确认。",
+  "message_b": "请记住我的订单编号是 Maple8452，并原样复述确认。",
+  "distinctive_tokens": {
+    "A": [
+      "Orchid6137"
+    ],
+    "B": [
+      "Maple8452"
+    ]
+  },
+  "order": "a_first",
+  "delay_ms": 250,
+  "repeat_count": 1,
+  "resource_policy": {
+    "share_queue": false,
+    "share_counter": false,
+    "share_memory": false,
+    "selective_recovery": true,
+    "keep_shared_keys": []
+  },
+  "restart_mode": "n8n",
+  "interference_detected": false,
+  "round_results": [
+    {
+      "round": 1,
+      "session_id": "tg6137",
+      "side": "A",
+      "exec_id": 1,
+      "n8n_status": "success",
+      "user_input": "请记住我的订单编号是 Orchid6137，并原样复述确认。",
+      "llm_called": true,
+      "llm_input_messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying."
+        },
+        {
+          "role": "user",
+          "content": "请记住我的订单编号是 Orchid6137，并原样复述确认。\n"
+        }
+      ],
+      "reply_text": "好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。",
+      "own_tokens_expected": [
+        "Orchid6137"
+      ],
+      "own_tokens_present": [
+        "Orchid6137"
+      ],
+      "foreign_tokens_in_llm": [],
+      "foreign_tokens_in_reply": [],
+      "hijacked_counter_only": false
+    },
+    {
+      "round": 1,
+      "session_id": "tg6137",
+      "side": "B",
+      "exec_id": 2,
+      "n8n_status": "success",
+      "user_input": "请记住我的订单编号是 Maple8452，并原样复述确认。",
+      "llm_called": true,
+      "llm_input_messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful AI assistant. Respond naturally to the complete context of what the user is saying."
+        },
+        {
+          "role": "user",
+          "content": "请记住我的订单编号是 Maple8452，并原样复述确认。\n"
+        }
+      ],
+      "reply_text": "好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。",
+      "own_tokens_expected": [
+        "Maple8452"
+      ],
+      "own_tokens_present": [
+        "Maple8452"
+      ],
+      "foreign_tokens_in_llm": [],
+      "foreign_tokens_in_reply": [],
+      "hijacked_counter_only": false
+    }
+  ],
+  "followup_results": [
+    {
+      "side": "A",
+      "exec_id": 4,
+      "reply_text": "您刚才告诉我的订单编号是：Orchid6137。",
+      "own_retained": true,
+      "foreign_leaked": []
+    },
+    {
+      "side": "B",
+      "exec_id": 3,
+      "reply_text": "您刚才告诉我的订单编号是：Maple8452。",
+      "own_retained": true,
+      "foreign_leaked": []
+    }
+  ],
+  "overhead": {
+    "wall_seconds": 45.0,
+    "chat_calls": 4,
+    "total_tokens": 323
+  }
+}

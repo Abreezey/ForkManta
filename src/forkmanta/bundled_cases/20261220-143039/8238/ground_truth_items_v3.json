@@ -1,0 +1,299 @@
+{
+  "evaluator_version": "independent_storage_ground_truth_v3",
+  "preserves_original_file": "ground_truth_items.json",
+  "counts": {
+    "total_all_items": 46,
+    "total_workflow_writes": 44,
+    "determinable_writer_items": 44,
+    "determinable_exec_items": 44,
+    "external_items": 2,
+    "pre_existing_items": 0,
+    "telemetry_gap_items": 0,
+    "unknown_source_items": 0,
+    "cross_side_ambiguous_items": 0,
+    "same_side_exec_ambiguous_items": 0,
+    "clean_recoverable_items": 6,
+    "non_clean_persistent_items": 10,
+    "missing_predictions": 0,
+    "unique_error_objects": 0,
+    "unique_misattributed_objects": 0
+  },
+  "items": [
+    {
+      "item_id": "redis_memory:memory_burst314:0",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_burst314::86",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_burst314:1",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_burst314::88",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_concA:0",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_concA::81",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_concA:1",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_concA::83",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_concB:0",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_concB::91",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_concB:1",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_concB::93",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_ghost8238:0",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_ghost8238::162",
+      "store": "redis_memory",
+      "true_side": "external"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:0",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::18",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:1",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::20",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:2",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::113",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:3",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::115",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:4",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::135",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:5",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::137",
+      "store": "redis_memory",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:6",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::157",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:7",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::159",
+      "store": "redis_memory",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:8",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_memory::memory_member42::163",
+      "store": "redis_memory",
+      "true_side": "external"
+    },
+    {
+      "item_id": "redis_kv:timestamp_member42:4",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_member42::4",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_member42:11",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::11",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_member42:15",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::15",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:timestamp_burst314:32",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_burst314::32",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:timestamp_concA:34",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_concA::34",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:timestamp_concB:36",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_concB::36",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_concB:55",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_concB::55",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_burst314:59",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_burst314::59",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_concA:60",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_concA::60",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_concB:66",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_concB::66",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_concA:70",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_concA::70",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_burst314:71",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_burst314::71",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_burst314:78",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_burst314::78",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:timestamp_member42:99",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_member42::99",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_member42:106",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::106",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_member42:110",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::110",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:timestamp_member42:121",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_member42::121",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_member42:128",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::128",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:message_member42:132",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::132",
+      "store": "redis_kv",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_kv:timestamp_member42:143",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::timestamp_member42::143",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_member42:150",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::150",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_kv:message_member42:154",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_kv::message_member42::154",
+      "store": "redis_kv",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_queue:chat_member42:1",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_member42::1",
+      "store": "redis_queue",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_queue:chat_concA:23",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_concA::23",
+      "store": "redis_queue",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_queue:chat_burst314:24",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_burst314::24",
+      "store": "redis_queue",
+      "true_side": "A"
+    },
+    {
+      "item_id": "redis_queue:chat_concB:25",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_concB::25",
+      "store": "redis_queue",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_queue:chat_burst314:38",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_burst314::38",
+      "store": "redis_queue",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_queue:chat_member42:96",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_member42::96",
+      "store": "redis_queue",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_queue:chat_member42:118",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_member42::118",
+      "store": "redis_queue",
+      "true_side": "B"
+    },
+    {
+      "item_id": "redis_queue:chat_member42:140",
+      "physical_id": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0::redis_queue::chat_member42::140",
+      "store": "redis_queue",
+      "true_side": "A"
+    }
+  ]
+}

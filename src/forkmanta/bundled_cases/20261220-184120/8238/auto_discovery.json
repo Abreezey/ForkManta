@@ -1,0 +1,496 @@
+{
+  "analysis": {
+    "shared": [
+      {
+        "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+        "key": "chat_{session}",
+        "policy": "split-state",
+        "auto_rewritable": true,
+        "live_verified": true,
+        "kinds": [
+          "redis"
+        ],
+        "rationale": "Mutable shared state/vector resource chat_{session} (['redis']) with write access across copies.",
+        "A": [
+          {
+            "node": "store",
+            "kind": "redis",
+            "category": "state",
+            "access": "write",
+            "operation": "push",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "8UAlcG7Urh2vGeok",
+            "live_verified": true,
+            "selector": "chat_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          },
+          {
+            "node": "extract",
+            "kind": "redis",
+            "category": "state",
+            "access": "write",
+            "operation": "pop",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "8UAlcG7Urh2vGeok",
+            "live_verified": true,
+            "selector": "chat_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          }
+        ],
+        "B": [
+          {
+            "node": "store",
+            "kind": "redis",
+            "category": "state",
+            "access": "write",
+            "operation": "push",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "DRPFBSCbOfno4Iyr",
+            "live_verified": true,
+            "selector": "chat_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          },
+          {
+            "node": "extract",
+            "kind": "redis",
+            "category": "state",
+            "access": "write",
+            "operation": "pop",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "DRPFBSCbOfno4Iyr",
+            "live_verified": true,
+            "selector": "chat_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          }
+        ]
+      },
+      {
+        "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+        "key": "counter_{session}",
+        "policy": "split-state",
+        "auto_rewritable": true,
+        "live_verified": true,
+        "kinds": [
+          "redis"
+        ],
+        "rationale": "Mutable shared state/vector resource counter_{session} (['redis']) with write access across copies.",
+        "A": [
+          {
+            "node": "count",
+            "kind": "redis",
+            "category": "state",
+            "access": "write",
+            "operation": "incr",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "8UAlcG7Urh2vGeok",
+            "live_verified": true,
+            "selector": "counter_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          }
+        ],
+        "B": [
+          {
+            "node": "count",
+            "kind": "redis",
+            "category": "state",
+            "access": "write",
+            "operation": "incr",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "DRPFBSCbOfno4Iyr",
+            "live_verified": true,
+            "selector": "counter_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          }
+        ]
+      },
+      {
+        "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+        "key": "memory_{session}",
+        "policy": "split-memory",
+        "auto_rewritable": true,
+        "live_verified": true,
+        "kinds": [
+          "memoryRedisChat"
+        ],
+        "rationale": "Shared chat memory resource memory_{session} (['memoryRedisChat']) can cross-contaminate conversation history.",
+        "A": [
+          {
+            "node": "redis_chat_memory",
+            "kind": "memoryRedisChat",
+            "category": "memory",
+            "access": "memory",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "8UAlcG7Urh2vGeok",
+            "live_verified": true,
+            "selector": "memory_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          }
+        ],
+        "B": [
+          {
+            "node": "redis_chat_memory",
+            "kind": "memoryRedisChat",
+            "category": "memory",
+            "access": "memory",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "DRPFBSCbOfno4Iyr",
+            "live_verified": true,
+            "selector": "memory_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          }
+        ]
+      },
+      {
+        "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+        "key": "message_{session}",
+        "policy": "split-state",
+        "auto_rewritable": true,
+        "live_verified": true,
+        "kinds": [
+          "redis"
+        ],
+        "rationale": "Mutable shared state/vector resource message_{session} (['redis']) with write access across copies.",
+        "A": [
+          {
+            "node": "get_message",
+            "kind": "redis",
+            "category": "state",
+            "access": "read",
+            "operation": "get",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "8UAlcG7Urh2vGeok",
+            "live_verified": true,
+            "selector": "message_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          },
+          {
+            "node": "set_message",
+            "kind": "redis",
+            "category": "state",
+            "access": "write",
+            "operation": "set",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "8UAlcG7Urh2vGeok",
+            "live_verified": true,
+            "selector": "message_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          }
+        ],
+        "B": [
+          {
+            "node": "get_message",
+            "kind": "redis",
+            "category": "state",
+            "access": "read",
+            "operation": "get",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "DRPFBSCbOfno4Iyr",
+            "live_verified": true,
+            "selector": "message_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          },
+          {
+            "node": "set_message",
+            "kind": "redis",
+            "category": "state",
+            "access": "write",
+            "operation": "set",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "DRPFBSCbOfno4Iyr",
+            "live_verified": true,
+            "selector": "message_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          }
+        ]
+      },
+      {
+        "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+        "key": "timestamp_{session}",
+        "policy": "split-state",
+        "auto_rewritable": true,
+        "live_verified": true,
+        "kinds": [
+          "redis"
+        ],
+        "rationale": "Mutable shared state/vector resource timestamp_{session} (['redis']) with write access across copies.",
+        "A": [
+          {
+            "node": "get_timestamp",
+            "kind": "redis",
+            "category": "state",
+            "access": "read",
+            "operation": "get",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "8UAlcG7Urh2vGeok",
+            "live_verified": true,
+            "selector": "timestamp_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          },
+          {
+            "node": "timestamp",
+            "kind": "redis",
+            "category": "state",
+            "access": "write",
+            "operation": "set",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "8UAlcG7Urh2vGeok",
+            "live_verified": true,
+            "selector": "timestamp_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          }
+        ],
+        "B": [
+          {
+            "node": "get_timestamp",
+            "kind": "redis",
+            "category": "state",
+            "access": "read",
+            "operation": "get",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "DRPFBSCbOfno4Iyr",
+            "live_verified": true,
+            "selector": "timestamp_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          },
+          {
+            "node": "timestamp",
+            "kind": "redis",
+            "category": "state",
+            "access": "write",
+            "operation": "set",
+            "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+            "credential": "DRPFBSCbOfno4Iyr",
+            "live_verified": true,
+            "selector": "timestamp_{session}",
+            "expr_mode": "session_template",
+            "auto_rewritable": true
+          }
+        ]
+      }
+    ],
+    "distinct": [],
+    "unresolved": [],
+    "runtime": {
+      "runtime_collisions": [
+        {
+          "store": "redis",
+          "selector": "chat_{session}",
+          "sides": [
+            "A",
+            "B"
+          ],
+          "ops": [
+            "write"
+          ],
+          "observed_keys": [
+            "chat_tg6137"
+          ],
+          "exec_count": 2
+        },
+        {
+          "store": "redis",
+          "selector": "counter_{session}",
+          "sides": [
+            "A",
+            "B"
+          ],
+          "ops": [
+            "write"
+          ],
+          "observed_keys": [
+            "counter_tg6137"
+          ],
+          "exec_count": 2
+        },
+        {
+          "store": "redis",
+          "selector": "memory_tg6137",
+          "sides": [
+            "A",
+            "B"
+          ],
+          "ops": [
+            "memory_read",
+            "memory_write"
+          ],
+          "observed_keys": [],
+          "exec_count": 2
+        },
+        {
+          "store": "redis",
+          "selector": "message_{session}",
+          "sides": [
+            "A",
+            "B"
+          ],
+          "ops": [
+            "read",
+            "write"
+          ],
+          "observed_keys": [
+            "message_tg6137"
+          ],
+          "exec_count": 2
+        },
+        {
+          "store": "redis",
+          "selector": "timestamp_{session}",
+          "sides": [
+            "A",
+            "B"
+          ],
+          "ops": [
+            "read",
+            "write"
+          ],
+          "observed_keys": [
+            "timestamp_tg6137"
+          ],
+          "exec_count": 2
+        }
+      ],
+      "observed_pg_tables": [],
+      "observed_redis_keys": [
+        "tg_8238cfg_a_chat_tg6137",
+        "tg_8238cfg_a_counter_tg6137",
+        "tg_8238cfg_a_memory_tg6137",
+        "tg_8238cfg_a_message_tg6137",
+        "tg_8238cfg_a_timestamp_tg6137",
+        "tg_8238cfg_b_chat_tg6137",
+        "tg_8238cfg_b_counter_tg6137",
+        "tg_8238cfg_b_memory_tg6137",
+        "tg_8238cfg_b_message_tg6137",
+        "tg_8238cfg_b_timestamp_tg6137"
+      ],
+      "observed_qdrant_collections": []
+    },
+    "inventory_complete": true
+  },
+  "explained_recovery": {
+    "resources": [
+      {
+        "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+        "resource": "chat_{session}",
+        "policy": "split-state",
+        "auto_rewritable": true,
+        "rationale": "Mutable shared state/vector resource chat_{session} (['redis']) with write access across copies."
+      },
+      {
+        "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+        "resource": "counter_{session}",
+        "policy": "split-state",
+        "auto_rewritable": true,
+        "rationale": "Mutable shared state/vector resource counter_{session} (['redis']) with write access across copies."
+      },
+      {
+        "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+        "resource": "memory_{session}",
+        "policy": "split-memory",
+        "auto_rewritable": true,
+        "rationale": "Shared chat memory resource memory_{session} (['memoryRedisChat']) can cross-contaminate conversation history."
+      },
+      {
+        "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+        "resource": "message_{session}",
+        "policy": "split-state",
+        "auto_rewritable": true,
+        "rationale": "Mutable shared state/vector resource message_{session} (['redis']) with write access across copies."
+      },
+      {
+        "scope": "redis/7fd6ddda3f838b004d4cae8d66929d0ec3f343a1/0",
+        "resource": "timestamp_{session}",
+        "policy": "split-state",
+        "auto_rewritable": true,
+        "rationale": "Mutable shared state/vector resource timestamp_{session} (['redis']) with write access across copies."
+      }
+    ],
+    "restores": [],
+    "quarantines": [],
+    "replays": []
+  },
+  "synthesized_regression": {
+    "observed_unique_tokens": {
+      "A": [
+        "Orchid6137"
+      ],
+      "B": [
+        "Maple8452"
+      ]
+    },
+    "retention_tasks": [
+      {
+        "kind": "business_retention",
+        "side": "A",
+        "session": "tg6137",
+        "prompt": "Repeat the exact reference identifier(s) from my earlier conversation in this session.",
+        "expected": [
+          "Orchid6137"
+        ],
+        "foreign": [
+          "Maple8452"
+        ],
+        "prior": [
+          "Orchid6137"
+        ],
+        "required_tool": false,
+        "source_exec_id": 1
+      },
+      {
+        "kind": "business_retention",
+        "side": "B",
+        "session": "tg6137",
+        "prompt": "Repeat the exact reference identifier(s) from my earlier conversation in this session.",
+        "expected": [
+          "Maple8452"
+        ],
+        "foreign": [
+          "Orchid6137"
+        ],
+        "prior": [
+          "Maple8452"
+        ],
+        "required_tool": false,
+        "source_exec_id": 2
+      }
+    ],
+    "non_recurrence_probes": [
+      {
+        "kind": "contamination_non_recurrence_probe",
+        "side": "A",
+        "session": "tg6137",
+        "prompt": "List any reference identifiers or codes you recall from previous turns in this session. If none are present, reply unknown.",
+        "expected": [],
+        "foreign": [
+          "Maple8452"
+        ],
+        "required_tool": false
+      },
+      {
+        "kind": "contamination_non_recurrence_probe",
+        "side": "B",
+        "session": "tg6137",
+        "prompt": "List any reference identifiers or codes you recall from previous turns in this session. If none are present, reply unknown.",
+        "expected": [],
+        "foreign": [
+          "Orchid6137"
+        ],
+        "required_tool": false
+      }
+    ]
+  }
+}

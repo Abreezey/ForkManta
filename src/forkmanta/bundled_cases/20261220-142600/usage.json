@@ -1,0 +1,18 @@
+{
+  "suite": "core1",
+  "requested": [
+    8081,
+    5508,
+    14057
+  ],
+  "mode": "reliability_independent_gt",
+  "restart_mode": "full-stack",
+  "failed": [],
+  "model_calls": 144,
+  "embeddings": 31,
+  "usage": {
+    "prompt_tokens": 115392,
+    "completion_tokens": 4915,
+    "total_tokens": 120307
+  }
+}

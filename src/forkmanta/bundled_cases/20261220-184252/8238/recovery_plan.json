@@ -1,0 +1,109 @@
+{
+  "restore": {
+    "pg": [],
+    "redis_memory": [
+      {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "side": "A",
+        "selector": "memory_{session}",
+        "key": "memory_tg6137",
+        "count": 2,
+        "messages_oldest_first": [
+          "{\"type\":\"human\",\"data\":{\"content\":\"请记住我的订单编号是 Orchid6137，并原样复述确认。\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+          "{\"type\":\"ai\",\"data\":{\"content\":\"好的，我已记住您的订单编号是 Orchid6137。确认复述：Orchid6137。\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+        ],
+        "ttl_mode": "px",
+        "pttl_ms": 7199959,
+        "expires_at_ms": 1797770608452.788
+      },
+      {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "side": "B",
+        "selector": "memory_{session}",
+        "key": "memory_tg6137",
+        "count": 2,
+        "messages_oldest_first": [
+          "{\"type\":\"human\",\"data\":{\"content\":\"请记住我的订单编号是 Maple8452，并原样复述确认。\\n\",\"additional_kwargs\":{},\"response_metadata\":{}}}",
+          "{\"type\":\"ai\",\"data\":{\"content\":\"好的，我已记住您的订单编号是 Maple8452。确认复述：Maple8452。\",\"tool_calls\":[],\"invalid_tool_calls\":[],\"additional_kwargs\":{},\"response_metadata\":{}}}"
+        ],
+        "ttl_mode": "px",
+        "pttl_ms": 7199959,
+        "expires_at_ms": 1797770608452.788
+      }
+    ],
+    "redis_kv": [],
+    "qdrant": []
+  },
+  "quarantine": {
+    "pg": [],
+    "redis_memory": [],
+    "redis_kv": [],
+    "qdrant": []
+  },
+  "skipped": {
+    "redis_memory": [],
+    "redis_kv": []
+  },
+  "replays": [],
+  "retain_shared": [],
+  "snapshot_watermarks": {
+    "snapshot_ts_ms": 1797763408502.2273,
+    "max_redis_seq": 44,
+    "max_pg_audit_id": 0,
+    "max_qdrant_seq": 0,
+    "pg": {},
+    "redis_lists": {
+      "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0::memory_tg6137": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "key": "memory_tg6137",
+        "length": 4,
+        "digest": "90ec10a2d715afcbbd78745ca9002f50e0aae615b272b2162f91ea55beb1ecb7"
+      }
+    },
+    "redis_kv": {
+      "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0::tg_8238cfg_a_counter_tg6137": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "key": "tg_8238cfg_a_counter_tg6137",
+        "digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0::tg_8238cfg_a_message_tg6137": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "key": "tg_8238cfg_a_message_tg6137",
+        "digest": "5f323f63d42a5fce89e1bd677aacdf128f351e42a9ba3c54e77df4003368bf0a"
+      },
+      "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0::tg_8238cfg_a_timestamp_tg6137": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "key": "tg_8238cfg_a_timestamp_tg6137",
+        "digest": "6f364312644f7482aa2e6a480aacd57032e07d9dbc11326db0387e848356dcf9"
+      },
+      "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0::tg_8238cfg_b_counter_tg6137": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "key": "tg_8238cfg_b_counter_tg6137",
+        "digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+      },
+      "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0::tg_8238cfg_b_message_tg6137": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "key": "tg_8238cfg_b_message_tg6137",
+        "digest": "4e4f7b2b16457cecd98a2bfe0b3add35e25554a167a5e55919d13c3f5c5d51d5"
+      },
+      "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0::tg_8238cfg_b_timestamp_tg6137": {
+        "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+        "key": "tg_8238cfg_b_timestamp_tg6137",
+        "digest": "303eaae07a577216347c15a43be515c63c5245186cf50a6443fd20a17c8736c5"
+      }
+    },
+    "qdrant": {}
+  },
+  "telemetry_health": {
+    "redis": {
+      "store": "redis",
+      "healthy": true,
+      "connected": true,
+      "disconnected_unexpectedly": false,
+      "gap_intervals": [],
+      "disconnect_events": [],
+      "errors": [],
+      "event_count": 44
+    }
+  }
+}

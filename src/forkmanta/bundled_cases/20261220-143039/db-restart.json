@@ -1,0 +1,15 @@
+{
+  "redis": {
+    "previous_pid": 22812,
+    "current_pid": 26184,
+    "previous_run_id": "275607c1afafd81681cfdb641e34e91d487c384f",
+    "current_run_id": "4d443ecca2f36e84f5171fac4283f7b07c1aeb55",
+    "persistent_aof": true,
+    "port": 52590
+  },
+  "qdrant": {
+    "previous_pid": 25952,
+    "current_pid": 27392,
+    "port": 52597
+  }
+}

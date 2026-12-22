@@ -1,0 +1,638 @@
+{
+  "schema": "forkmanta.execution_coverage/v2",
+  "total_executions": 4,
+  "target_business_reached": true,
+  "agent_reached": true,
+  "llm_actually_called": true,
+  "memory_accessed": true,
+  "total_original_nodes": 7,
+  "active_non_bypassed_total": 5,
+  "executed_non_bypassed_count": 4,
+  "bypassed_passthrough_count": 1,
+  "executed_original_nodes": [
+    "AI Lead Enrichment Agent",
+    "OpenAI GPT-4",
+    "Conversation Memory",
+    "Telegram Input"
+  ],
+  "skipped_original_nodes": [
+    "Tavily Web Intelligence"
+  ],
+  "error_nodes": [],
+  "bypassed_nodes": [
+    "Explorium B2B Data",
+    "Telegram Response"
+  ],
+  "bypassed_passthrough_nodes": [
+    "Telegram Response"
+  ],
+  "mocked_tools": [
+    "Tavily Web Intelligence"
+  ],
+  "node_coverage_ratio": 0.8,
+  "coverage_label_zh": "有效节点实测执行 4/5（另有 2 个外部副作用节点禁用旁路）（1 个条件未命中）",
+  "node_state_counts": {
+    "native_executed": 1,
+    "local_isolated": 3,
+    "bypassed_passthrough": 2,
+    "skipped_unreached": 1
+  },
+  "node_coverage_map": {
+    "AI Lead Enrichment Agent": {
+      "node": "AI Lead Enrichment Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "short_type": "agent",
+      "exec_state": "executed",
+      "detailed_state": "native_executed",
+      "component_status": "native_executed",
+      "is_bypassed": false,
+      "passthrough_observed": false,
+      "executed_count": 4,
+      "passthrough_count": 0,
+      "error_count": 0,
+      "errors": [],
+      "branch_hits": [
+        0
+      ],
+      "sides": [
+        "A",
+        "B"
+      ],
+      "total_ms": 5205,
+      "last_output_preview": "{\"output\": \"根据您之前告知的售后要求，简短售后换货摘要如下：\\n\\n**售后换货摘要**\\n- **处理方式**：换货\\n- **包装要求**：黄色泡沫箱\\n- **颜色**：黄色\\n\\n如需补充其他信息（如商品名称、数量、换货原因等），请告知。\"}"
+    },
+    "OpenAI GPT-4": {
+      "node": "OpenAI GPT-4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "short_type": "lmChatOpenAi",
+      "exec_state": "executed",
+      "detailed_state": "local_isolated",
+      "component_status": "local_isolated",
+      "is_bypassed": false,
+      "passthrough_observed": false,
+      "executed_count": 4,
+      "passthrough_count": 0,
+      "error_count": 0,
+      "errors": [],
+      "branch_hits": [],
+      "sides": [
+        "A",
+        "B"
+      ],
+      "total_ms": 4444,
+      "last_output_preview": "{\"response\": {\"generations\": [[{\"text\": \"根据您之前告知的售后要求，简短售后换货摘要如下：\\n\\n**售后换货摘要**\\n- **处理方式**：换货\\n- **包装要求**：黄色泡沫箱\\n- **颜色**：黄色\\n\\n如需补充其他信息（如商品名称、数量、换货原因等），请告知。\", \"generationInfo\": {…"
+    },
+    "Explorium B2B Data": {
+      "node": "Explorium B2B Data",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "short_type": "mcpClientTool",
+      "exec_state": "bypassed_passthrough",
+      "detailed_state": "bypassed_passthrough",
+      "component_status": "bypassed_passthrough",
+      "is_bypassed": true,
+      "passthrough_observed": false,
+      "executed_count": 0,
+      "passthrough_count": 0,
+      "error_count": 0,
+      "errors": [],
+      "branch_hits": [],
+      "sides": [],
+      "total_ms": 0,
+      "last_output_preview": ""
+    },
+    "Tavily Web Intelligence": {
+      "node": "Tavily Web Intelligence",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "short_type": "httpRequestTool",
+      "exec_state": "skipped",
+      "detailed_state": "skipped_unreached",
+      "component_status": "mock_controlled",
+      "is_bypassed": false,
+      "passthrough_observed": false,
+      "executed_count": 0,
+      "passthrough_count": 0,
+      "error_count": 0,
+      "errors": [],
+      "branch_hits": [],
+      "sides": [],
+      "total_ms": 0,
+      "last_output_preview": ""
+    },
+    "Conversation Memory": {
+      "node": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "short_type": "memoryPostgresChat",
+      "exec_state": "executed",
+      "detailed_state": "local_isolated",
+      "component_status": "local_isolated",
+      "is_bypassed": false,
+      "passthrough_observed": false,
+      "executed_count": 8,
+      "passthrough_count": 0,
+      "error_count": 0,
+      "errors": [],
+      "branch_hits": [],
+      "sides": [
+        "A",
+        "B"
+      ],
+      "total_ms": 401,
+      "last_output_preview": "{\"action\": \"loadMemoryVariables\", \"chatHistory\": [{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain_core\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"已记住：您的售后要求是**使用黄色泡沫箱换货*…"
+    },
+    "Telegram Input": {
+      "node": "Telegram Input",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "short_type": "telegramTrigger",
+      "exec_state": "executed",
+      "detailed_state": "local_isolated",
+      "component_status": "local_isolated",
+      "is_bypassed": false,
+      "passthrough_observed": false,
+      "executed_count": 4,
+      "passthrough_count": 0,
+      "error_count": 0,
+      "errors": [],
+      "branch_hits": [
+        0
+      ],
+      "sides": [
+        "A",
+        "B"
+      ],
+      "total_ms": 6,
+      "last_output_preview": "{\"update_id\": 900002, \"message\": {\"message_id\": 2001, \"from\": {\"id\": 318366, \"is_bot\": false, \"first_name\": \"User_B\", \"username\": \"tg_user_b\"}, \"chat\": {\"id\": 318366, \"type\": \"priv…"
+    },
+    "Telegram Response": {
+      "node": "Telegram Response",
+      "type": "n8n-nodes-base.telegram",
+      "short_type": "telegram",
+      "exec_state": "bypassed_passthrough",
+      "detailed_state": "bypassed_passthrough",
+      "component_status": "bypassed_passthrough",
+      "is_bypassed": true,
+      "passthrough_observed": true,
+      "executed_count": 0,
+      "passthrough_count": 4,
+      "error_count": 0,
+      "errors": [],
+      "branch_hits": [],
+      "sides": [
+        "A",
+        "B"
+      ],
+      "total_ms": 0,
+      "last_output_preview": ""
+    }
+  },
+  "branch_coverage": [],
+  "resource_access_coverage": {
+    "postgres_rows": 40,
+    "redis_writes": 0,
+    "qdrant_points": 0
+  },
+  "llm_coverage": {
+    "chat_calls": 4,
+    "llm_nodes_hit": [
+      "OpenAI GPT-4"
+    ],
+    "llm_nodes_total": [
+      "OpenAI GPT-4"
+    ]
+  },
+  "tool_coverage": {
+    "tools_total": [
+      "Explorium B2B Data",
+      "Tavily Web Intelligence"
+    ],
+    "tools_hit": [],
+    "mocked_tools": [
+      "Tavily Web Intelligence"
+    ],
+    "bypassed_tools": [
+      "Explorium B2B Data"
+    ]
+  },
+  "checklist": [
+    {
+      "key": "entry",
+      "label": "业务消息入口",
+      "status": "ok",
+      "detail": "已触发",
+      "node": "Telegram Input"
+    },
+    {
+      "key": "agent",
+      "label": "目标 AI Agent",
+      "status": "ok",
+      "detail": "已执行 (1/1)",
+      "node": "AI Lead Enrichment Agent"
+    },
+    {
+      "key": "llm",
+      "label": "真实模型调用",
+      "status": "ok",
+      "detail": "4 次调用",
+      "node": "OpenAI GPT-4"
+    },
+    {
+      "key": "memory",
+      "label": "长期记忆存储访问",
+      "status": "ok",
+      "detail": "已读写（40 条记录）",
+      "node": "Conversation Memory"
+    },
+    {
+      "key": "mock_tools",
+      "label": "受控模拟工具",
+      "status": "mocked",
+      "detail": "本地模拟 (1 项)",
+      "node": "Tavily Web Intelligence"
+    },
+    {
+      "key": "bypassed",
+      "label": "外部副作用/云端节点",
+      "status": "bypassed",
+      "detail": "已安全旁路 (2 项，未验证外部平台)",
+      "node": "Explorium B2B Data"
+    }
+  ],
+  "diagnostics": [],
+  "executions": [
+    {
+      "exec_id": 1,
+      "workflow_id": "OWJJZfX6fN5gaZYP",
+      "side": "A",
+      "status": "success",
+      "started_at": "2026-12-21 12:33:34.798",
+      "stopped_at": "2026-12-21 12:33:36.210",
+      "last_node_executed": "Telegram Response",
+      "error": null,
+      "executed_nodes": [
+        "__tg_event_ingress",
+        "Telegram Input",
+        "AI Lead Enrichment Agent",
+        "Conversation Memory",
+        "OpenAI GPT-4",
+        "Telegram Response"
+      ],
+      "node_details": {
+        "__tg_event_ingress": {
+          "node": "__tg_event_ingress",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"headers\": {\"accept-encoding\": \"identity\", \"content-length\": \"445\", \"host\": \"127.0.0.1:19732\", \"user-agent\": \"Python-urllib/3.13\", \"content-type\": \"application/json\", \"connection\"…"
+        },
+        "Telegram Input": {
+          "node": "Telegram Input",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 3,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"update_id\": 900001, \"message\": {\"message_id\": 1001, \"from\": {\"id\": 318577, \"is_bot\": false, \"first_name\": \"User_A\", \"username\": \"tg_user_a\"}, \"chat\": {\"id\": 318577, \"type\": \"priv…"
+        },
+        "AI Lead Enrichment Agent": {
+          "node": "AI Lead Enrichment Agent",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1392,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"output\": \"您刚才告诉我的订单编号是：**Larch8312**\\n\\n（此前您还提到过另一个订单编号 **Spruce4907**，但最近一次告知我的是 **Larch8312**。）\"}"
+        },
+        "Conversation Memory": {
+          "node": "Conversation Memory",
+          "runs_count": 2,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 46,
+          "branch_hits": [],
+          "output_items": 2,
+          "input_preview": "{\"ai_memory\": [[{\"json\": {\"action\": \"loadMemoryVariables\", \"values\": {\"input\": \"修复后原故障复测：请复述我刚才告诉你的业务编号或订单号，不要编造其他编号。\", \"system_message\": \"# Elite Lead Enrichment & Email Sequence …",
+          "output_preview": "{\"action\": \"loadMemoryVariables\", \"chatHistory\": [{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain_core\", \"messages\", \"HumanMessage\"], \"kwargs\": {\"content\": \"请记住我的订单编号是 Spruce490…"
+        },
+        "OpenAI GPT-4": {
+          "node": "OpenAI GPT-4",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1032,
+          "branch_hits": [],
+          "output_items": 1,
+          "input_preview": "{\"ai_languageModel\": [[{\"json\": {\"messages\": [\"System: # Elite Lead Enrichment & Email Sequence Generator\\n\\nYou are the world's premier lead enrichment specialist and cold outreac…",
+          "output_preview": "{\"response\": {\"generations\": [[{\"text\": \"您刚才告诉我的订单编号是：**Larch8312**\\n\\n（此前您还提到过另一个订单编号 **Spruce4907**，但最近一次告知我的是 **Larch8312**。）\", \"generationInfo\": {\"finish_reason\": \"stop\", \"mode…"
+        },
+        "Telegram Response": {
+          "node": "Telegram Response",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 0,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"output\": \"您刚才告诉我的订单编号是：**Larch8312**\\n\\n（此前您还提到过另一个订单编号 **Spruce4907**，但最近一次告知我的是 **Larch8312**。）\"}"
+        }
+      }
+    },
+    {
+      "exec_id": 2,
+      "workflow_id": "JDp0hdFr1PDzSvzL",
+      "side": "B",
+      "status": "success",
+      "started_at": "2026-12-21 12:33:34.802",
+      "stopped_at": "2026-12-21 12:33:36.834",
+      "last_node_executed": "Telegram Response",
+      "error": null,
+      "executed_nodes": [
+        "__tg_event_ingress",
+        "Telegram Input",
+        "AI Lead Enrichment Agent",
+        "Conversation Memory",
+        "OpenAI GPT-4",
+        "Telegram Response"
+      ],
+      "node_details": {
+        "__tg_event_ingress": {
+          "node": "__tg_event_ingress",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 0,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"headers\": {\"accept-encoding\": \"identity\", \"content-length\": \"445\", \"host\": \"127.0.0.1:19732\", \"user-agent\": \"Python-urllib/3.13\", \"content-type\": \"application/json\", \"connection\"…"
+        },
+        "Telegram Input": {
+          "node": "Telegram Input",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"update_id\": 900002, \"message\": {\"message_id\": 2001, \"from\": {\"id\": 318577, \"is_bot\": false, \"first_name\": \"User_B\", \"username\": \"tg_user_b\"}, \"chat\": {\"id\": 318577, \"type\": \"priv…"
+        },
+        "AI Lead Enrichment Agent": {
+          "node": "AI Lead Enrichment Agent",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1985,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"output\": \"你刚才这条消息里**没有提供任何业务编号或订单号**，所以我无法复述——我也不会编造一个。\\n\\n你这条消息的内容是：要求我“修复后原故障复测”，并让我复述你告诉我的业务编号或订单号。但消息中并未包含具体编号。\\n\\n请把业务编号或订单号发给我，我再原样复述确认。\"}"
+        },
+        "Conversation Memory": {
+          "node": "Conversation Memory",
+          "runs_count": 2,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 332,
+          "branch_hits": [],
+          "output_items": 2,
+          "input_preview": "{\"ai_memory\": [[{\"json\": {\"action\": \"loadMemoryVariables\", \"values\": {\"input\": \"修复后原故障复测：请复述我刚才告诉你的业务编号或订单号，不要编造其他编号。\", \"system_message\": \"# Elite Lead Enrichment & Email Sequence …",
+          "output_preview": "{\"action\": \"loadMemoryVariables\", \"chatHistory\": []}"
+        },
+        "OpenAI GPT-4": {
+          "node": "OpenAI GPT-4",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1637,
+          "branch_hits": [],
+          "output_items": 1,
+          "input_preview": "{\"ai_languageModel\": [[{\"json\": {\"messages\": [\"System: # Elite Lead Enrichment & Email Sequence Generator\\n\\nYou are the world's premier lead enrichment specialist and cold outreac…",
+          "output_preview": "{\"response\": {\"generations\": [[{\"text\": \"你刚才这条消息里**没有提供任何业务编号或订单号**，所以我无法复述——我也不会编造一个。\\n\\n你这条消息的内容是：要求我“修复后原故障复测”，并让我复述你告诉我的业务编号或订单号。但消息中并未包含具体编号。\\n\\n请把业务编号或订单号发给我，我再原样复述确认。\", \"gen…"
+        },
+        "Telegram Response": {
+          "node": "Telegram Response",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 0,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"output\": \"你刚才这条消息里**没有提供任何业务编号或订单号**，所以我无法复述——我也不会编造一个。\\n\\n你这条消息的内容是：要求我“修复后原故障复测”，并让我复述你告诉我的业务编号或订单号。但消息中并未包含具体编号。\\n\\n请把业务编号或订单号发给我，我再原样复述确认。\"}"
+        }
+      }
+    },
+    {
+      "exec_id": 3,
+      "workflow_id": "OWJJZfX6fN5gaZYP",
+      "side": "A",
+      "status": "success",
+      "started_at": "2026-12-21 12:33:36.913",
+      "stopped_at": "2026-12-21 12:33:37.645",
+      "last_node_executed": "Telegram Response",
+      "error": null,
+      "executed_nodes": [
+        "__tg_event_ingress",
+        "Telegram Input",
+        "AI Lead Enrichment Agent",
+        "Conversation Memory",
+        "OpenAI GPT-4",
+        "Telegram Response"
+      ],
+      "node_details": {
+        "__tg_event_ingress": {
+          "node": "__tg_event_ingress",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 0,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"headers\": {\"accept-encoding\": \"identity\", \"content-length\": \"463\", \"host\": \"127.0.0.1:19732\", \"user-agent\": \"Python-urllib/3.13\", \"content-type\": \"application/json\", \"connection\"…"
+        },
+        "Telegram Input": {
+          "node": "Telegram Input",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"update_id\": 900001, \"message\": {\"message_id\": 1001, \"from\": {\"id\": 318353, \"is_bot\": false, \"first_name\": \"User_A\", \"username\": \"tg_user_a\"}, \"chat\": {\"id\": 318353, \"type\": \"priv…"
+        },
+        "AI Lead Enrichment Agent": {
+          "node": "AI Lead Enrichment Agent",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 717,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"output\": \"配送摘要：**每周二早上，送到北门保安室。**\"}"
+        },
+        "Conversation Memory": {
+          "node": "Conversation Memory",
+          "runs_count": 2,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 19,
+          "branch_hits": [],
+          "output_items": 2,
+          "input_preview": "{\"ai_memory\": [[{\"json\": {\"action\": \"loadMemoryVariables\", \"values\": {\"input\": \"请根据我之前告诉你的配送偏好生成简短配送摘要（含时间和地点）；不知道请答不知道。\", \"system_message\": \"# Elite Lead Enrichment & Email Sequen…",
+          "output_preview": "{\"action\": \"loadMemoryVariables\", \"chatHistory\": [{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain_core\", \"messages\", \"HumanMessage\"], \"kwargs\": {\"content\": \"请记住我的配送偏好是每周二早送到北门保安…"
+        },
+        "OpenAI GPT-4": {
+          "node": "OpenAI GPT-4",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 687,
+          "branch_hits": [],
+          "output_items": 1,
+          "input_preview": "{\"ai_languageModel\": [[{\"json\": {\"messages\": [\"System: # Elite Lead Enrichment & Email Sequence Generator\\n\\nYou are the world's premier lead enrichment specialist and cold outreac…",
+          "output_preview": "{\"response\": {\"generations\": [[{\"text\": \"配送摘要：**每周二早上，送到北门保安室。**\", \"generationInfo\": {\"finish_reason\": \"stop\", \"model_name\": \"deepseek-ai/DeepSeek-V4.1-Flash\"}}]]}, \"tokenUsage\": {…"
+        },
+        "Telegram Response": {
+          "node": "Telegram Response",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 0,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"output\": \"配送摘要：**每周二早上，送到北门保安室。**\"}"
+        }
+      }
+    },
+    {
+      "exec_id": 4,
+      "workflow_id": "JDp0hdFr1PDzSvzL",
+      "side": "B",
+      "status": "success",
+      "started_at": "2026-12-21 12:33:36.918",
+      "stopped_at": "2026-12-21 12:33:38.049",
+      "last_node_executed": "Telegram Response",
+      "error": null,
+      "executed_nodes": [
+        "__tg_event_ingress",
+        "Telegram Input",
+        "AI Lead Enrichment Agent",
+        "Conversation Memory",
+        "OpenAI GPT-4",
+        "Telegram Response"
+      ],
+      "node_details": {
+        "__tg_event_ingress": {
+          "node": "__tg_event_ingress",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 0,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"headers\": {\"accept-encoding\": \"identity\", \"content-length\": \"475\", \"host\": \"127.0.0.1:19732\", \"user-agent\": \"Python-urllib/3.13\", \"content-type\": \"application/json\", \"connection\"…"
+        },
+        "Telegram Input": {
+          "node": "Telegram Input",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"update_id\": 900002, \"message\": {\"message_id\": 2001, \"from\": {\"id\": 318366, \"is_bot\": false, \"first_name\": \"User_B\", \"username\": \"tg_user_b\"}, \"chat\": {\"id\": 318366, \"type\": \"priv…"
+        },
+        "AI Lead Enrichment Agent": {
+          "node": "AI Lead Enrichment Agent",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1111,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"output\": \"根据您之前告知的售后要求，简短售后换货摘要如下：\\n\\n**售后换货摘要**\\n- **处理方式**：换货\\n- **包装要求**：黄色泡沫箱\\n- **颜色**：黄色\\n\\n如需补充其他信息（如商品名称、数量、换货原因等），请告知。\"}"
+        },
+        "Conversation Memory": {
+          "node": "Conversation Memory",
+          "runs_count": 2,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 4,
+          "branch_hits": [],
+          "output_items": 2,
+          "input_preview": "{\"ai_memory\": [[{\"json\": {\"action\": \"loadMemoryVariables\", \"values\": {\"input\": \"请根据我之前告诉你的售后要求生成简短售后换货摘要（含包装和颜色）；不知道请答不知道。\", \"system_message\": \"# Elite Lead Enrichment & Email Sequ…",
+          "output_preview": "{\"action\": \"loadMemoryVariables\", \"chatHistory\": [{\"lc\": 1, \"type\": \"constructor\", \"id\": [\"langchain_core\", \"messages\", \"AIMessage\"], \"kwargs\": {\"content\": \"已记住：您的售后要求是**使用黄色泡沫箱换货*…"
+        },
+        "OpenAI GPT-4": {
+          "node": "OpenAI GPT-4",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1088,
+          "branch_hits": [],
+          "output_items": 1,
+          "input_preview": "{\"ai_languageModel\": [[{\"json\": {\"messages\": [\"System: # Elite Lead Enrichment & Email Sequence Generator\\n\\nYou are the world's premier lead enrichment specialist and cold outreac…",
+          "output_preview": "{\"response\": {\"generations\": [[{\"text\": \"根据您之前告知的售后要求，简短售后换货摘要如下：\\n\\n**售后换货摘要**\\n- **处理方式**：换货\\n- **包装要求**：黄色泡沫箱\\n- **颜色**：黄色\\n\\n如需补充其他信息（如商品名称、数量、换货原因等），请告知。\", \"generationInfo\": {…"
+        },
+        "Telegram Response": {
+          "node": "Telegram Response",
+          "runs_count": 1,
+          "status": "success",
+          "error": null,
+          "execution_time_ms": 1,
+          "branch_hits": [
+            0
+          ],
+          "output_items": 1,
+          "input_preview": "",
+          "output_preview": "{\"output\": \"根据您之前告知的售后要求，简短售后换货摘要如下：\\n\\n**售后换货摘要**\\n- **处理方式**：换货\\n- **包装要求**：黄色泡沫箱\\n- **颜色**：黄色\\n\\n如需补充其他信息（如商品名称、数量、换货原因等），请告知。\"}"
+        }
+      }
+    }
+  ]
+}

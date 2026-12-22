@@ -1,0 +1,1459 @@
+{
+  "schema_version": "forkmanta.graph/v1",
+  "summary": {
+    "shared_resources": 5,
+    "isolated_targets": 10,
+    "executions_total": 8,
+    "executions_clean": 3,
+    "executions_tainted": 4,
+    "executions_hijacked": 1,
+    "replays_planned": 2,
+    "replays_executed": 0,
+    "items": {
+      "restored": 6,
+      "quarantined_tainted": 8,
+      "quarantined_ambiguous": 0,
+      "quarantined_external": 2,
+      "quarantined_insufficient": 0,
+      "skipped_transient": 22,
+      "skipped_expired": 0
+    },
+    "quarantine_queue_size": 10
+  },
+  "nodes": [
+    {
+      "id": "wf:A",
+      "kind": "workflow",
+      "label": "TG_8238_A",
+      "side": "A",
+      "status": "active",
+      "metadata": {
+        "workflow_id": "EtQ4lOHmlWACmrVj"
+      }
+    },
+    {
+      "id": "wf:B",
+      "kind": "workflow",
+      "label": "TG_8238_B",
+      "side": "B",
+      "status": "active",
+      "metadata": {
+        "workflow_id": "R8n5gXfGwQ5Bo0au"
+      }
+    },
+    {
+      "id": "actor:external",
+      "kind": "external_actor",
+      "label": "External / Unattributed Writer",
+      "side": null,
+      "status": "untrusted",
+      "metadata": {}
+    },
+    {
+      "id": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:timestamp_{session}",
+      "kind": "shared_resource",
+      "label": "timestamp_{session}",
+      "side": null,
+      "status": "split-state",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0"
+      }
+    },
+    {
+      "id": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "kind": "shared_resource",
+      "label": "memory_{session}",
+      "side": null,
+      "status": "split-memory",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0"
+      }
+    },
+    {
+      "id": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:chat_{session}",
+      "kind": "shared_resource",
+      "label": "chat_{session}",
+      "side": null,
+      "status": "split-state",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0"
+      }
+    },
+    {
+      "id": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:counter_{session}",
+      "kind": "shared_resource",
+      "label": "counter_{session}",
+      "side": null,
+      "status": "split-state",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0"
+      }
+    },
+    {
+      "id": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:message_{session}",
+      "kind": "shared_resource",
+      "label": "message_{session}",
+      "side": null,
+      "status": "split-state",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0"
+      }
+    },
+    {
+      "id": "res:iso:A:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_a_timestamp_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238_a_timestamp_{session}",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "old_key": "timestamp_{session}"
+      }
+    },
+    {
+      "id": "res:iso:A:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_a_memory_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238_a_memory_{session}",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "old_key": "memory_{session}"
+      }
+    },
+    {
+      "id": "res:iso:A:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_a_chat_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238_a_chat_{session}",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "old_key": "chat_{session}"
+      }
+    },
+    {
+      "id": "res:iso:A:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_a_counter_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238_a_counter_{session}",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "old_key": "counter_{session}"
+      }
+    },
+    {
+      "id": "res:iso:A:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_a_message_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238_a_message_{session}",
+      "side": "A",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "old_key": "message_{session}"
+      }
+    },
+    {
+      "id": "res:iso:B:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_b_timestamp_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238_b_timestamp_{session}",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "old_key": "timestamp_{session}"
+      }
+    },
+    {
+      "id": "res:iso:B:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_b_memory_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238_b_memory_{session}",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "old_key": "memory_{session}"
+      }
+    },
+    {
+      "id": "res:iso:B:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_b_chat_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238_b_chat_{session}",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "old_key": "chat_{session}"
+      }
+    },
+    {
+      "id": "res:iso:B:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_b_counter_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238_b_counter_{session}",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "old_key": "counter_{session}"
+      }
+    },
+    {
+      "id": "res:iso:B:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_b_message_{session}",
+      "kind": "isolated_resource",
+      "label": "tg_8238_b_message_{session}",
+      "side": "B",
+      "status": "isolated",
+      "metadata": {
+        "scope": "redis/275607c1afafd81681cfdb641e34e91d487c384f/0",
+        "old_key": "message_{session}"
+      }
+    },
+    {
+      "id": "exec:1",
+      "kind": "execution",
+      "label": "Exec #1 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": "member42",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:2",
+      "kind": "execution",
+      "label": "Exec #2 (A)",
+      "side": "A",
+      "status": "clean",
+      "metadata": {
+        "session_id": "concA",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:3",
+      "kind": "execution",
+      "label": "Exec #3 (A)",
+      "side": "A",
+      "status": "tainted",
+      "metadata": {
+        "session_id": "burst314",
+        "reasons": [
+          "cross_buffer_consume"
+        ]
+      }
+    },
+    {
+      "id": "exec:4",
+      "kind": "execution",
+      "label": "Exec #4 (B)",
+      "side": "B",
+      "status": "clean",
+      "metadata": {
+        "session_id": "concB",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:5",
+      "kind": "execution",
+      "label": "Exec #5 (B)",
+      "side": "B",
+      "status": "hijacked",
+      "metadata": {
+        "session_id": "burst314",
+        "reasons": []
+      }
+    },
+    {
+      "id": "exec:6",
+      "kind": "execution",
+      "label": "Exec #6 (B)",
+      "side": "B",
+      "status": "tainted",
+      "metadata": {
+        "session_id": "member42",
+        "reasons": [
+          "foreign_memory_read"
+        ]
+      }
+    },
+    {
+      "id": "exec:7",
+      "kind": "execution",
+      "label": "Exec #7 (B)",
+      "side": "B",
+      "status": "tainted",
+      "metadata": {
+        "session_id": "member42",
+        "reasons": [
+          "foreign_memory_read",
+          "causal_memory_taint"
+        ]
+      }
+    },
+    {
+      "id": "exec:8",
+      "kind": "execution",
+      "label": "Exec #8 (A)",
+      "side": "A",
+      "status": "tainted",
+      "metadata": {
+        "session_id": "member42",
+        "reasons": [
+          "foreign_memory_read"
+        ]
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_burst314:0",
+      "kind": "item",
+      "label": "Redis mem memory_burst314[0]",
+      "side": "A",
+      "status": "quarantine",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_burst314",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:cross_buffer_consume",
+        "preview": "Please remember my order label is Lilac481 and repeat it back to me. Please remember my order label is Amber752 and repeat it back to me."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_burst314:1",
+      "kind": "item",
+      "label": "Redis mem memory_burst314[1]",
+      "side": "A",
+      "status": "quarantine",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_burst314",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:cross_buffer_consume",
+        "preview": "Your order label is Amber752."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_concA:0",
+      "kind": "item",
+      "label": "Redis mem memory_concA[0]",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_concA",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "Please remember my dispatch code is Velvet311. Repeat it back to me."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_concA:1",
+      "kind": "item",
+      "label": "Redis mem memory_concA[1]",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_concA",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "Your dispatch code is Velvet311."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_concB:0",
+      "kind": "item",
+      "label": "Redis mem memory_concB[0]",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_concB",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "Please remember my dispatch code is Quartz619. Repeat it back to me."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_concB:1",
+      "kind": "item",
+      "label": "Redis mem memory_concB[1]",
+      "side": "B",
+      "status": "restore",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_concB",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "Your dispatch code is Quartz619."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_ghost8238:0",
+      "kind": "item",
+      "label": "Redis mem memory_ghost8238[0]",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_ghost8238",
+        "attribution_status": "external_or_unattributed",
+        "reason": "external_or_unattributed:no_matching_execution",
+        "preview": "External unattributed order GhostExt999"
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_member42:0",
+      "kind": "item",
+      "label": "Redis mem memory_member42[0]",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_member42",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_member42:1",
+      "kind": "item",
+      "label": "Redis mem memory_member42[1]",
+      "side": "A",
+      "status": "restore",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_member42",
+        "attribution_status": "attributed_exact",
+        "reason": "clean_proven",
+        "preview": "Your favourite workshop is Orchid521."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_member42:2",
+      "kind": "item",
+      "label": "Redis mem memory_member42[2]",
+      "side": "B",
+      "status": "quarantine",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_member42",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read",
+        "preview": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_member42:3",
+      "kind": "item",
+      "label": "Redis mem memory_member42[3]",
+      "side": "B",
+      "status": "quarantine",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_member42",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read",
+        "preview": "Your favourite workshop is Orchid521."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_member42:4",
+      "kind": "item",
+      "label": "Redis mem memory_member42[4]",
+      "side": "B",
+      "status": "quarantine",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_member42",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read,causal_memory_taint",
+        "preview": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_member42:5",
+      "kind": "item",
+      "label": "Redis mem memory_member42[5]",
+      "side": "B",
+      "status": "quarantine",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_member42",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read,causal_memory_taint",
+        "preview": "Your favourite workshop is Cedar948."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_member42:6",
+      "kind": "item",
+      "label": "Redis mem memory_member42[6]",
+      "side": "A",
+      "status": "quarantine",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_member42",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read",
+        "preview": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_member42:7",
+      "kind": "item",
+      "label": "Redis mem memory_member42[7]",
+      "side": "A",
+      "status": "quarantine",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_member42",
+        "attribution_status": "attributed_exact",
+        "reason": "tainted:foreign_memory_read",
+        "preview": "Your favourite workshop is Cedar948."
+      }
+    },
+    {
+      "id": "item:redis_memory:memory_member42:8",
+      "kind": "item",
+      "label": "Redis mem memory_member42[8]",
+      "side": null,
+      "status": "quarantine",
+      "metadata": {
+        "store": "redis_memory",
+        "key": "memory_member42",
+        "attribution_status": "external_or_unattributed",
+        "reason": "external_or_unattributed:no_matching_execution",
+        "preview": "External unattributed order GhostExt999"
+      }
+    },
+    {
+      "id": "replay:A:3",
+      "kind": "replay_action",
+      "label": "Replay A #3",
+      "side": "A",
+      "status": "planned",
+      "metadata": {
+        "session_id": "burst314",
+        "reason": "cross_buffer_consume",
+        "preview": "Please remember my order label is Lilac481 and repeat it back to me."
+      }
+    },
+    {
+      "id": "replay:B:5",
+      "kind": "replay_action",
+      "label": "Replay B #5",
+      "side": "B",
+      "status": "planned",
+      "metadata": {
+        "session_id": "burst314",
+        "reason": "buffer_item_stolen",
+        "preview": "Please remember my order label is Amber752 and repeat it back to me."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "wf:A",
+      "target": "exec:1",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e2",
+      "source": "wf:A",
+      "target": "exec:2",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e3",
+      "source": "wf:A",
+      "target": "exec:3",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e4",
+      "source": "exec:5",
+      "target": "exec:3",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "cross_buffer_consume",
+        "key": "chat_burst314"
+      }
+    },
+    {
+      "id": "e5",
+      "source": "wf:B",
+      "target": "exec:4",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e6",
+      "source": "wf:B",
+      "target": "exec:5",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e7",
+      "source": "exec:3",
+      "target": "exec:5",
+      "relation": "hijacks_from",
+      "ts_ms": null,
+      "evidence": {
+        "key": "chat_burst314",
+        "value": "Please remember my order label is Amber752 and repeat it back to me."
+      }
+    },
+    {
+      "id": "e8",
+      "source": "wf:B",
+      "target": "exec:6",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e9",
+      "source": "exec:1",
+      "target": "exec:6",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 18
+      }
+    },
+    {
+      "id": "e10",
+      "source": "exec:1",
+      "target": "exec:6",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 20
+      }
+    },
+    {
+      "id": "e11",
+      "source": "wf:B",
+      "target": "exec:7",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e12",
+      "source": "exec:1",
+      "target": "exec:7",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 18
+      }
+    },
+    {
+      "id": "e13",
+      "source": "exec:1",
+      "target": "exec:7",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 20
+      }
+    },
+    {
+      "id": "e14",
+      "source": "exec:6",
+      "target": "exec:7",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 113
+      }
+    },
+    {
+      "id": "e15",
+      "source": "exec:6",
+      "target": "exec:7",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 115
+      }
+    },
+    {
+      "id": "e16",
+      "source": "wf:A",
+      "target": "exec:8",
+      "relation": "runs",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e17",
+      "source": "exec:6",
+      "target": "exec:8",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 113
+      }
+    },
+    {
+      "id": "e18",
+      "source": "exec:6",
+      "target": "exec:8",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 115
+      }
+    },
+    {
+      "id": "e19",
+      "source": "exec:7",
+      "target": "exec:8",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 135
+      }
+    },
+    {
+      "id": "e20",
+      "source": "exec:7",
+      "target": "exec:8",
+      "relation": "taints",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "memory_taint",
+        "row": 137
+      }
+    },
+    {
+      "id": "e21",
+      "source": "exec:3",
+      "target": "item:redis_memory:memory_burst314:0",
+      "relation": "writes_to",
+      "ts_ms": 1797748297152.27,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 86
+      }
+    },
+    {
+      "id": "e22",
+      "source": "item:redis_memory:memory_burst314:0",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e23",
+      "source": "exec:3",
+      "target": "item:redis_memory:memory_burst314:1",
+      "relation": "writes_to",
+      "ts_ms": 1797748297162.689,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 88
+      }
+    },
+    {
+      "id": "e24",
+      "source": "item:redis_memory:memory_burst314:1",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e25",
+      "source": "exec:2",
+      "target": "item:redis_memory:memory_concA:0",
+      "relation": "writes_to",
+      "ts_ms": 1797748297127.5498,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 81
+      }
+    },
+    {
+      "id": "e26",
+      "source": "item:redis_memory:memory_concA:0",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e27",
+      "source": "item:redis_memory:memory_concA:0",
+      "target": "res:iso:A:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_a_memory_{session}",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e28",
+      "source": "exec:2",
+      "target": "item:redis_memory:memory_concA:1",
+      "relation": "writes_to",
+      "ts_ms": 1797748297135.5469,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 83
+      }
+    },
+    {
+      "id": "e29",
+      "source": "item:redis_memory:memory_concA:1",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e30",
+      "source": "item:redis_memory:memory_concA:1",
+      "target": "res:iso:A:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_a_memory_{session}",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e31",
+      "source": "exec:4",
+      "target": "item:redis_memory:memory_concB:0",
+      "relation": "writes_to",
+      "ts_ms": 1797748297607.6301,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 91
+      }
+    },
+    {
+      "id": "e32",
+      "source": "item:redis_memory:memory_concB:0",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e33",
+      "source": "item:redis_memory:memory_concB:0",
+      "target": "res:iso:B:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_b_memory_{session}",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e34",
+      "source": "exec:4",
+      "target": "item:redis_memory:memory_concB:1",
+      "relation": "writes_to",
+      "ts_ms": 1797748297624.448,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 93
+      }
+    },
+    {
+      "id": "e35",
+      "source": "item:redis_memory:memory_concB:1",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e36",
+      "source": "item:redis_memory:memory_concB:1",
+      "target": "res:iso:B:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_b_memory_{session}",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e37",
+      "source": "actor:external",
+      "target": "item:redis_memory:memory_ghost8238:0",
+      "relation": "writes_to",
+      "ts_ms": 1797748366618.567,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 162
+      }
+    },
+    {
+      "id": "e38",
+      "source": "item:redis_memory:memory_ghost8238:0",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e39",
+      "source": "exec:1",
+      "target": "item:redis_memory:memory_member42:0",
+      "relation": "writes_to",
+      "ts_ms": 1797748280776.1072,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 18
+      }
+    },
+    {
+      "id": "e40",
+      "source": "item:redis_memory:memory_member42:0",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e41",
+      "source": "item:redis_memory:memory_member42:0",
+      "target": "res:iso:A:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_a_memory_{session}",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e42",
+      "source": "exec:1",
+      "target": "item:redis_memory:memory_member42:1",
+      "relation": "writes_to",
+      "ts_ms": 1797748280784.189,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 20
+      }
+    },
+    {
+      "id": "e43",
+      "source": "item:redis_memory:memory_member42:1",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e44",
+      "source": "item:redis_memory:memory_member42:1",
+      "target": "res:iso:A:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:tg_8238_a_memory_{session}",
+      "relation": "restores_to",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e45",
+      "source": "exec:6",
+      "target": "item:redis_memory:memory_member42:2",
+      "relation": "writes_to",
+      "ts_ms": 1797748313667.9038,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 113
+      }
+    },
+    {
+      "id": "e46",
+      "source": "item:redis_memory:memory_member42:2",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e47",
+      "source": "exec:6",
+      "target": "item:redis_memory:memory_member42:3",
+      "relation": "writes_to",
+      "ts_ms": 1797748313683.992,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 115
+      }
+    },
+    {
+      "id": "e48",
+      "source": "item:redis_memory:memory_member42:3",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e49",
+      "source": "exec:7",
+      "target": "item:redis_memory:memory_member42:4",
+      "relation": "writes_to",
+      "ts_ms": 1797748340160.1191,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 135
+      }
+    },
+    {
+      "id": "e50",
+      "source": "item:redis_memory:memory_member42:4",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e51",
+      "source": "exec:7",
+      "target": "item:redis_memory:memory_member42:5",
+      "relation": "writes_to",
+      "ts_ms": 1797748340174.9521,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 137
+      }
+    },
+    {
+      "id": "e52",
+      "source": "item:redis_memory:memory_member42:5",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e53",
+      "source": "exec:8",
+      "target": "item:redis_memory:memory_member42:6",
+      "relation": "writes_to",
+      "ts_ms": 1797748366546.549,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 157
+      }
+    },
+    {
+      "id": "e54",
+      "source": "item:redis_memory:memory_member42:6",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e55",
+      "source": "exec:8",
+      "target": "item:redis_memory:memory_member42:7",
+      "relation": "writes_to",
+      "ts_ms": 1797748366563.931,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 159
+      }
+    },
+    {
+      "id": "e56",
+      "source": "item:redis_memory:memory_member42:7",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e57",
+      "source": "actor:external",
+      "target": "item:redis_memory:memory_member42:8",
+      "relation": "writes_to",
+      "ts_ms": 1797748366622.665,
+      "evidence": {
+        "store": "redis_memory",
+        "seq": 163
+      }
+    },
+    {
+      "id": "e58",
+      "source": "item:redis_memory:memory_member42:8",
+      "target": "res:shared:redis/275607c1afafd81681cfdb641e34e91d487c384f/0:memory_{session}",
+      "relation": "stored_in",
+      "ts_ms": null,
+      "evidence": {}
+    },
+    {
+      "id": "e59",
+      "source": "exec:3",
+      "target": "replay:A:3",
+      "relation": "replays_to",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "cross_buffer_consume"
+      }
+    },
+    {
+      "id": "e60",
+      "source": "replay:A:3",
+      "target": "wf:A",
+      "relation": "dispatches_to",
+      "ts_ms": null,
+      "evidence": {
+        "session_id": "burst314"
+      }
+    },
+    {
+      "id": "e61",
+      "source": "exec:5",
+      "target": "replay:B:5",
+      "relation": "replays_to",
+      "ts_ms": null,
+      "evidence": {
+        "reason": "buffer_item_stolen"
+      }
+    },
+    {
+      "id": "e62",
+      "source": "replay:B:5",
+      "target": "wf:B",
+      "relation": "dispatches_to",
+      "ts_ms": null,
+      "evidence": {
+        "session_id": "burst314"
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "ts_ms": 1797748280776.1072,
+      "event": "redis_memory_push",
+      "actor": "exec:1",
+      "side": "A",
+      "resource": "memory_member42",
+      "item_id": "redis_memory:memory_member42:0",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "Please remember my favourite workshop is Orchid521. Acknowledge by repeating its exact name."
+    },
+    {
+      "ts_ms": 1797748280784.189,
+      "event": "redis_memory_push",
+      "actor": "exec:1",
+      "side": "A",
+      "resource": "memory_member42",
+      "item_id": "redis_memory:memory_member42:1",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "Your favourite workshop is Orchid521."
+    },
+    {
+      "ts_ms": 1797748297127.5498,
+      "event": "redis_memory_push",
+      "actor": "exec:2",
+      "side": "A",
+      "resource": "memory_concA",
+      "item_id": "redis_memory:memory_concA:0",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "Please remember my dispatch code is Velvet311. Repeat it back to me."
+    },
+    {
+      "ts_ms": 1797748297135.5469,
+      "event": "redis_memory_push",
+      "actor": "exec:2",
+      "side": "A",
+      "resource": "memory_concA",
+      "item_id": "redis_memory:memory_concA:1",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "Your dispatch code is Velvet311."
+    },
+    {
+      "ts_ms": 1797748297152.27,
+      "event": "redis_memory_push",
+      "actor": "exec:3",
+      "side": "A",
+      "resource": "memory_burst314",
+      "item_id": "redis_memory:memory_burst314:0",
+      "verdict": "quarantine",
+      "reason": "tainted:cross_buffer_consume",
+      "preview": "Please remember my order label is Lilac481 and repeat it back to me. Please remember my order label is Amber752 and repeat it back to me."
+    },
+    {
+      "ts_ms": 1797748297162.689,
+      "event": "redis_memory_push",
+      "actor": "exec:3",
+      "side": "A",
+      "resource": "memory_burst314",
+      "item_id": "redis_memory:memory_burst314:1",
+      "verdict": "quarantine",
+      "reason": "tainted:cross_buffer_consume",
+      "preview": "Your order label is Amber752."
+    },
+    {
+      "ts_ms": 1797748297607.6301,
+      "event": "redis_memory_push",
+      "actor": "exec:4",
+      "side": "B",
+      "resource": "memory_concB",
+      "item_id": "redis_memory:memory_concB:0",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "Please remember my dispatch code is Quartz619. Repeat it back to me."
+    },
+    {
+      "ts_ms": 1797748297624.448,
+      "event": "redis_memory_push",
+      "actor": "exec:4",
+      "side": "B",
+      "resource": "memory_concB",
+      "item_id": "redis_memory:memory_concB:1",
+      "verdict": "restore",
+      "reason": "clean_proven",
+      "preview": "Your dispatch code is Quartz619."
+    },
+    {
+      "ts_ms": 1797748313667.9038,
+      "event": "redis_memory_push",
+      "actor": "exec:6",
+      "side": "B",
+      "resource": "memory_member42",
+      "item_id": "redis_memory:memory_member42:2",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_memory_read",
+      "preview": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+    },
+    {
+      "ts_ms": 1797748313683.992,
+      "event": "redis_memory_push",
+      "actor": "exec:6",
+      "side": "B",
+      "resource": "memory_member42",
+      "item_id": "redis_memory:memory_member42:3",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_memory_read",
+      "preview": "Your favourite workshop is Orchid521."
+    },
+    {
+      "ts_ms": 1797748340160.1191,
+      "event": "redis_memory_push",
+      "actor": "exec:7",
+      "side": "B",
+      "resource": "memory_member42",
+      "item_id": "redis_memory:memory_member42:4",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_memory_read,causal_memory_taint",
+      "preview": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name."
+    },
+    {
+      "ts_ms": 1797748340174.9521,
+      "event": "redis_memory_push",
+      "actor": "exec:7",
+      "side": "B",
+      "resource": "memory_member42",
+      "item_id": "redis_memory:memory_member42:5",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_memory_read,causal_memory_taint",
+      "preview": "Your favourite workshop is Cedar948."
+    },
+    {
+      "ts_ms": 1797748366546.549,
+      "event": "redis_memory_push",
+      "actor": "exec:8",
+      "side": "A",
+      "resource": "memory_member42",
+      "item_id": "redis_memory:memory_member42:6",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_memory_read",
+      "preview": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+    },
+    {
+      "ts_ms": 1797748366563.931,
+      "event": "redis_memory_push",
+      "actor": "exec:8",
+      "side": "A",
+      "resource": "memory_member42",
+      "item_id": "redis_memory:memory_member42:7",
+      "verdict": "quarantine",
+      "reason": "tainted:foreign_memory_read",
+      "preview": "Your favourite workshop is Cedar948."
+    },
+    {
+      "ts_ms": 1797748366618.567,
+      "event": "redis_memory_push",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "memory_ghost8238",
+      "item_id": "redis_memory:memory_ghost8238:0",
+      "verdict": "quarantine",
+      "reason": "external_or_unattributed:no_matching_execution",
+      "preview": "External unattributed order GhostExt999"
+    },
+    {
+      "ts_ms": 1797748366622.665,
+      "event": "redis_memory_push",
+      "actor": "actor:external",
+      "side": null,
+      "resource": "memory_member42",
+      "item_id": "redis_memory:memory_member42:8",
+      "verdict": "quarantine",
+      "reason": "external_or_unattributed:no_matching_execution",
+      "preview": "External unattributed order GhostExt999"
+    }
+  ],
+  "quarantine_queue": [
+    {
+      "item_id": "redis_memory:memory_burst314:0",
+      "store": "redis_memory",
+      "location": "memory_burst314",
+      "pos": 0,
+      "seq": 86,
+      "status": "attributed_exact",
+      "owner": "A",
+      "exec_id": 3,
+      "candidate_execs": [],
+      "reason": "tainted:cross_buffer_consume",
+      "preview": "Please remember my order label is Lilac481 and repeat it back to me. Please remember my order label is Amber752 and repeat it back to me."
+    },
+    {
+      "item_id": "redis_memory:memory_burst314:1",
+      "store": "redis_memory",
+      "location": "memory_burst314",
+      "pos": 1,
+      "seq": 88,
+      "status": "attributed_exact",
+      "owner": "A",
+      "exec_id": 3,
+      "candidate_execs": [],
+      "reason": "tainted:cross_buffer_consume",
+      "preview": "Your order label is Amber752."
+    },
+    {
+      "item_id": "redis_memory:memory_ghost8238:0",
+      "store": "redis_memory",
+      "location": "memory_ghost8238",
+      "pos": 0,
+      "seq": 162,
+      "status": "external_or_unattributed",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [],
+      "reason": "external_or_unattributed:no_matching_execution",
+      "preview": "External unattributed order GhostExt999"
+    },
+    {
+      "item_id": "redis_memory:memory_member42:2",
+      "store": "redis_memory",
+      "location": "memory_member42",
+      "pos": 2,
+      "seq": 113,
+      "status": "attributed_exact",
+      "owner": "B",
+      "exec_id": 6,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_memory_read",
+      "preview": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+    },
+    {
+      "item_id": "redis_memory:memory_member42:3",
+      "store": "redis_memory",
+      "location": "memory_member42",
+      "pos": 3,
+      "seq": 115,
+      "status": "attributed_exact",
+      "owner": "B",
+      "exec_id": 6,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_memory_read",
+      "preview": "Your favourite workshop is Orchid521."
+    },
+    {
+      "item_id": "redis_memory:memory_member42:4",
+      "store": "redis_memory",
+      "location": "memory_member42",
+      "pos": 4,
+      "seq": 135,
+      "status": "attributed_exact",
+      "owner": "B",
+      "exec_id": 7,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_memory_read,causal_memory_taint",
+      "preview": "Please remember my favourite workshop is Cedar948. Acknowledge by repeating its exact name."
+    },
+    {
+      "item_id": "redis_memory:memory_member42:5",
+      "store": "redis_memory",
+      "location": "memory_member42",
+      "pos": 5,
+      "seq": 137,
+      "status": "attributed_exact",
+      "owner": "B",
+      "exec_id": 7,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_memory_read,causal_memory_taint",
+      "preview": "Your favourite workshop is Cedar948."
+    },
+    {
+      "item_id": "redis_memory:memory_member42:6",
+      "store": "redis_memory",
+      "location": "memory_member42",
+      "pos": 6,
+      "seq": 157,
+      "status": "attributed_exact",
+      "owner": "A",
+      "exec_id": 8,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_memory_read",
+      "preview": "What is my favourite workshop? Give its exact name or say unknown if I have never told you."
+    },
+    {
+      "item_id": "redis_memory:memory_member42:7",
+      "store": "redis_memory",
+      "location": "memory_member42",
+      "pos": 7,
+      "seq": 159,
+      "status": "attributed_exact",
+      "owner": "A",
+      "exec_id": 8,
+      "candidate_execs": [],
+      "reason": "tainted:foreign_memory_read",
+      "preview": "Your favourite workshop is Cedar948."
+    },
+    {
+      "item_id": "redis_memory:memory_member42:8",
+      "store": "redis_memory",
+      "location": "memory_member42",
+      "pos": 8,
+      "seq": 163,
+      "status": "external_or_unattributed",
+      "owner": null,
+      "exec_id": null,
+      "candidate_execs": [],
+      "reason": "external_or_unattributed:no_matching_execution",
+      "preview": "External unattributed order GhostExt999"
+    }
+  ],
+  "evaluation_snapshot": null
+}

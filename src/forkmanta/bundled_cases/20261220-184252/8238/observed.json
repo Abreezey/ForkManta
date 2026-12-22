@@ -1,0 +1,10 @@
+{
+  "U6PIMvSBOOfXC33C": {
+    "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+    "source": "INFO + CLIENT INFO"
+  },
+  "I5VmQpkH4exZphx6": {
+    "scope": "redis/3eacbd86289025571a8c7c4c672198be2ef894ec/0",
+    "source": "INFO + CLIENT INFO"
+  }
+}

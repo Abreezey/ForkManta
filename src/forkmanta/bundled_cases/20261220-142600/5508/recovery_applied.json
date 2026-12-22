@@ -1,0 +1,63 @@
+{
+  "pg": [
+    {
+      "scope": "pg/7721268698605993636/postgres",
+      "side": "A",
+      "old": "public.n8n_chat_histories",
+      "target": "public.tg_5508_a_n8n_chat_histories",
+      "restored_rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "aborted_due_to_drift": false
+    },
+    {
+      "scope": "pg/7721268698605993636/postgres",
+      "side": "B",
+      "old": "public.n8n_chat_histories",
+      "target": "public.tg_5508_b_n8n_chat_histories",
+      "restored_rows": [],
+      "aborted_due_to_drift": false
+    }
+  ],
+  "redis_memory": [],
+  "redis_kv": [],
+  "qdrant": [
+    {
+      "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+      "side": "A",
+      "old": "documents_5508",
+      "target": "tg_5508_a_documents_5508",
+      "restored_points": [
+        "250d5af5-8b55-4b66-88c3-c61d52114e89",
+        "283aa523-7360-4745-92f3-858084738ce2",
+        "85b7dfe9-9cfd-43c3-919c-b746784e62c3",
+        "9351c48b-5fba-4592-9a4a-3fcacdb96fee",
+        "94412b20-3a1d-41f6-ace1-76d73aae7974",
+        "cc5c0992-e11c-4e37-9263-3b3543b54827"
+      ],
+      "aborted_due_to_drift": false
+    },
+    {
+      "scope": "qdrant/3fd4c293-4a42-4145-ad4e-41a8ab713c82",
+      "side": "B",
+      "old": "documents_5508",
+      "target": "tg_5508_b_documents_5508",
+      "restored_points": [
+        "4ef2454c-4414-4171-88f1-ecaa17500ae6",
+        "92536369-49ff-49e9-982e-07ebfb7a7d07",
+        "c240057f-cb7b-4941-9b99-3b025d8c8a30"
+      ],
+      "aborted_due_to_drift": false
+    }
+  ],
+  "skipped_expired_or_missing": [],
+  "aborted_mutated": [],
+  "replays": []
+}

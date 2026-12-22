@@ -1,0 +1,1440 @@
+[
+  {
+    "template": 22827,
+    "phase": "22827-shared",
+    "owner": "A",
+    "request": "/classes",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "\ud83d\udcc5 *Classes*\n\u2022 *TEST* \u2014 Yoga TEST (Hall, Monday 12:00) \u2014 1 spots left\n\u2022 *LIVE* \u2014 Yoga LIVE (Hall, Monday 12:00) \u2014 1 spots left\n\nBook with: /book CODE"
+    },
+    "execution": 1,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": []
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-shared",
+    "owner": "A",
+    "request": "/classes",
+    "handled": "B",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "\ud83d\udcc5 *Classes*\n\u2022 *TEST* \u2014 Yoga TEST (Hall, Monday 12:00) \u2014 1 spots left\n\u2022 *LIVE* \u2014 Yoga LIVE (Hall, Monday 12:00) \u2014 1 spots left\n\nBook with: /book CODE"
+    },
+    "execution": 2,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": []
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-inbox",
+    "owner": "B",
+    "request": "/book TEST",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "\u2705 Booked *Yoga TEST* \u2014 Hall, Monday 12:00. See you there!"
+    },
+    "execution": 3,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 1,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:15.669Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "booked",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:15.653Z"
+        }
+      ]
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-inbox",
+    "owner": "A",
+    "request": "/book TEST",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "\ud83d\ude14 *Yoga TEST* is full (1/1). Try /classes for another slot."
+    },
+    "execution": 4,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 1,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:15.669Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "booked",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:15.653Z"
+        }
+      ]
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-inbox",
+    "owner": "B",
+    "request": "/cancel TEST",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "\u2705 Cancelled your booking for *TEST*."
+    },
+    "execution": 5,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:16.164Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:16.142Z"
+        }
+      ]
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-fixed",
+    "owner": "A",
+    "request": "/classes",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "\ud83d\udcc5 *Classes*\n\u2022 *TEST* \u2014 Yoga TEST (Hall, Monday 12:00) \u2014 1 spots left\n\u2022 *LIVE* \u2014 Yoga LIVE (Hall, Monday 12:00) \u2014 1 spots left\n\nBook with: /book CODE"
+    },
+    "execution": 6,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:16.164Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:16.142Z"
+        }
+      ],
+      "studio_classes_B": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        }
+      ],
+      "studio_bookings_B": []
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-fixed",
+    "owner": "B",
+    "request": "/classes",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "\ud83d\udcc5 *Classes*\n\u2022 *TEST* \u2014 Yoga TEST (Hall, Monday 12:00) \u2014 1 spots left\n\u2022 *LIVE* \u2014 Yoga LIVE (Hall, Monday 12:00) \u2014 1 spots left\n\nBook with: /book CODE"
+    },
+    "execution": 7,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:16.164Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:16.142Z"
+        }
+      ],
+      "studio_classes_B": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        }
+      ],
+      "studio_bookings_B": []
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-fixed",
+    "owner": "B",
+    "request": "/book TEST",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "\u2705 Booked *Yoga TEST* \u2014 Hall, Monday 12:00. See you there!"
+    },
+    "execution": 8,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:16.164Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:16.142Z"
+        }
+      ],
+      "studio_classes_B": [
+        {
+          "booked_count": 1,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:17.377Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        }
+      ],
+      "studio_bookings_B": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "booked",
+          "created_at": "2026-12-19T16:57:17.362Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:17.364Z",
+          "updatedAt": "2026-12-19T16:57:17.364Z"
+        }
+      ]
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-fixed",
+    "owner": "A",
+    "request": "/book TEST",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "\u2705 Booked *Yoga TEST* \u2014 Hall, Monday 12:00. See you there!"
+    },
+    "execution": 9,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 1,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:17.592Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:16.142Z"
+        },
+        {
+          "code": "TEST",
+          "user_id": "110",
+          "user_name": "LocalA",
+          "status": "booked",
+          "created_at": "2026-12-19T16:57:17.580Z",
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:17.583Z",
+          "updatedAt": "2026-12-19T16:57:17.583Z"
+        }
+      ],
+      "studio_classes_B": [
+        {
+          "booked_count": 1,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:17.377Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        }
+      ],
+      "studio_bookings_B": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "booked",
+          "created_at": "2026-12-19T16:57:17.362Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:17.364Z",
+          "updatedAt": "2026-12-19T16:57:17.364Z"
+        }
+      ]
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-fixed",
+    "owner": "B",
+    "request": "/cancel TEST",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "\u2705 Cancelled your booking for *TEST*."
+    },
+    "execution": 10,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 1,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:17.592Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:16.142Z"
+        },
+        {
+          "code": "TEST",
+          "user_id": "110",
+          "user_name": "LocalA",
+          "status": "booked",
+          "created_at": "2026-12-19T16:57:17.580Z",
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:17.583Z",
+          "updatedAt": "2026-12-19T16:57:17.583Z"
+        }
+      ],
+      "studio_classes_B": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:17.875Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        }
+      ],
+      "studio_bookings_B": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:17.362Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:17.364Z",
+          "updatedAt": "2026-12-19T16:57:17.859Z"
+        }
+      ]
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-fixed",
+    "owner": "A",
+    "request": "/mybookings",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "\ud83d\udccb *Your bookings*\n\u2022 TEST\n\nCancel with: /cancel CODE"
+    },
+    "execution": 11,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 1,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:17.592Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:16.142Z"
+        },
+        {
+          "code": "TEST",
+          "user_id": "110",
+          "user_name": "LocalA",
+          "status": "booked",
+          "created_at": "2026-12-19T16:57:17.580Z",
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:17.583Z",
+          "updatedAt": "2026-12-19T16:57:17.583Z"
+        }
+      ],
+      "studio_classes_B": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:17.875Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        }
+      ],
+      "studio_bookings_B": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:17.362Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:17.364Z",
+          "updatedAt": "2026-12-19T16:57:17.859Z"
+        }
+      ]
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-fixed",
+    "owner": "A",
+    "request": "/cancel TEST",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "\u2705 Cancelled your booking for *TEST*."
+    },
+    "execution": 12,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:18.434Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:16.142Z"
+        },
+        {
+          "code": "TEST",
+          "user_id": "110",
+          "user_name": "LocalA",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:17.580Z",
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:17.583Z",
+          "updatedAt": "2026-12-19T16:57:18.419Z"
+        }
+      ],
+      "studio_classes_B": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:17.875Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        }
+      ],
+      "studio_bookings_B": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:17.362Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:17.364Z",
+          "updatedAt": "2026-12-19T16:57:17.859Z"
+        }
+      ]
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-stop-B",
+    "owner": "A",
+    "request": "/classes",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "\ud83d\udcc5 *Classes*\n\u2022 *TEST* \u2014 Yoga TEST (Hall, Monday 12:00) \u2014 1 spots left\n\u2022 *LIVE* \u2014 Yoga LIVE (Hall, Monday 12:00) \u2014 1 spots left\n\nBook with: /book CODE"
+    },
+    "execution": 13,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:18.434Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:16.142Z"
+        },
+        {
+          "code": "TEST",
+          "user_id": "110",
+          "user_name": "LocalA",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:17.580Z",
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:17.583Z",
+          "updatedAt": "2026-12-19T16:57:18.419Z"
+        }
+      ],
+      "studio_classes_B": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:17.875Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        }
+      ],
+      "studio_bookings_B": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:17.362Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:17.364Z",
+          "updatedAt": "2026-12-19T16:57:17.859Z"
+        }
+      ]
+    }
+  },
+  {
+    "template": 22827,
+    "phase": "22827-stop-A",
+    "owner": "B",
+    "request": "/classes",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "\ud83d\udcc5 *Classes*\n\u2022 *TEST* \u2014 Yoga TEST (Hall, Monday 12:00) \u2014 1 spots left\n\u2022 *LIVE* \u2014 Yoga LIVE (Hall, Monday 12:00) \u2014 1 spots left\n\nBook with: /book CODE"
+    },
+    "execution": 14,
+    "weather": [],
+    "tables": {
+      "studio_classes_A": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:18.434Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:13.961Z",
+          "updatedAt": "2026-12-19T16:57:13.961Z"
+        }
+      ],
+      "studio_bookings_A": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:15.651Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:15.653Z",
+          "updatedAt": "2026-12-19T16:57:16.142Z"
+        },
+        {
+          "code": "TEST",
+          "user_id": "110",
+          "user_name": "LocalA",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:17.580Z",
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:17.583Z",
+          "updatedAt": "2026-12-19T16:57:18.419Z"
+        }
+      ],
+      "studio_classes_B": [
+        {
+          "booked_count": 0,
+          "code": "TEST",
+          "title": "Yoga TEST",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:17.875Z"
+        },
+        {
+          "booked_count": 0,
+          "code": "LIVE",
+          "title": "Yoga LIVE",
+          "room": "Hall",
+          "day": "Monday",
+          "start_time": "12:00",
+          "capacity": 1,
+          "active": true,
+          "id": 2,
+          "createdAt": "2026-12-19T16:57:16.425Z",
+          "updatedAt": "2026-12-19T16:57:16.425Z"
+        }
+      ],
+      "studio_bookings_B": [
+        {
+          "code": "TEST",
+          "user_id": "220",
+          "user_name": "LocalB",
+          "status": "cancelled",
+          "created_at": "2026-12-19T16:57:17.362Z",
+          "id": 1,
+          "createdAt": "2026-12-19T16:57:17.364Z",
+          "updatedAt": "2026-12-19T16:57:17.859Z"
+        }
+      ]
+    }
+  },
+  {
+    "template": 346,
+    "phase": "346-shared",
+    "owner": "A",
+    "request": "weather",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "Right now, we have clear sky. The temperature is 22\u00b0C but it really feels like 21\u00b0C \ud83d\ude42"
+    },
+    "execution": 15,
+    "weather": [
+      "berlin,de"
+    ]
+  },
+  {
+    "template": 346,
+    "phase": "346-shared",
+    "owner": "A",
+    "request": "weather",
+    "handled": "B",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "Right now, we have clear sky. The temperature is 22\u00b0C but it really feels like 21\u00b0C \ud83d\ude42"
+    },
+    "execution": 16,
+    "weather": [
+      "berlin,de"
+    ]
+  },
+  {
+    "template": 346,
+    "phase": "346-fixed",
+    "owner": "A",
+    "request": "weather",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "Right now, we have clear sky. The temperature is 22\u00b0C but it really feels like 21\u00b0C \ud83d\ude42"
+    },
+    "execution": 17,
+    "weather": [
+      "berlin,de"
+    ]
+  },
+  {
+    "template": 346,
+    "phase": "346-fixed",
+    "owner": "B",
+    "request": "weather",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "Right now, we have clear sky. The temperature is 22\u00b0C but it really feels like 21\u00b0C \ud83d\ude42"
+    },
+    "execution": 18,
+    "weather": [
+      "berlin,de"
+    ]
+  },
+  {
+    "template": 346,
+    "phase": "346-stop-B",
+    "owner": "A",
+    "request": "weather",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "Right now, we have clear sky. The temperature is 22\u00b0C but it really feels like 21\u00b0C \ud83d\ude42"
+    },
+    "execution": 19,
+    "weather": [
+      "berlin,de"
+    ]
+  },
+  {
+    "template": 346,
+    "phase": "346-stop-A",
+    "owner": "B",
+    "request": "weather",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "Right now, we have clear sky. The temperature is 22\u00b0C but it really feels like 21\u00b0C \ud83d\ude42"
+    },
+    "execution": 20,
+    "weather": [
+      "berlin,de"
+    ]
+  },
+  {
+    "template": 2007,
+    "phase": "2007-shared",
+    "owner": "A",
+    "request": "echo-A",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "```\n{\n  \"update_id\": 21,\n  \"message\": {\n    \"message_id\": 21,\n    \"date\": 1797699441,\n    \"text\": \"echo-A\",\n    \"chat\": {\n      \"id\": 110,\n      \"type\": \"private\"\n    },\n    \"from\": {\n      \"id\": 110,\n      \"first_name\": \"LocalA\",\n      \"is_bot\": false\n    }\n  }\n}\n```\n\n_This message was sent automatically with _[n8n](https://n8n.io/?utm_source=n8n-internal&utm_medium=powered_by&utm_campaign=n8n-nodes-base.telegram_977ed73cb47683ec08f97aa667ff10783d44243769647d0dc18deffb5f435a2f)"
+    },
+    "execution": 21,
+    "weather": []
+  },
+  {
+    "template": 2007,
+    "phase": "2007-shared",
+    "owner": "A",
+    "request": "echo-A",
+    "handled": "B",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "```\n{\n  \"update_id\": 22,\n  \"message\": {\n    \"message_id\": 22,\n    \"date\": 1797699441,\n    \"text\": \"echo-A\",\n    \"chat\": {\n      \"id\": 110,\n      \"type\": \"private\"\n    },\n    \"from\": {\n      \"id\": 110,\n      \"first_name\": \"LocalA\",\n      \"is_bot\": false\n    }\n  }\n}\n```\n\n_This message was sent automatically with _[n8n](https://n8n.io/?utm_source=n8n-internal&utm_medium=powered_by&utm_campaign=n8n-nodes-base.telegram_977ed73cb47683ec08f97aa667ff10783d44243769647d0dc18deffb5f435a2f)"
+    },
+    "execution": 22,
+    "weather": []
+  },
+  {
+    "template": 2007,
+    "phase": "2007-fixed",
+    "owner": "A",
+    "request": "echo-A",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "```\n{\n  \"update_id\": 23,\n  \"message\": {\n    \"message_id\": 23,\n    \"date\": 1797699442,\n    \"text\": \"echo-A\",\n    \"chat\": {\n      \"id\": 110,\n      \"type\": \"private\"\n    },\n    \"from\": {\n      \"id\": 110,\n      \"first_name\": \"LocalA\",\n      \"is_bot\": false\n    }\n  }\n}\n```\n\n_This message was sent automatically with _[n8n](https://n8n.io/?utm_source=n8n-internal&utm_medium=powered_by&utm_campaign=n8n-nodes-base.telegram_977ed73cb47683ec08f97aa667ff10783d44243769647d0dc18deffb5f435a2f)"
+    },
+    "execution": 23,
+    "weather": []
+  },
+  {
+    "template": 2007,
+    "phase": "2007-fixed",
+    "owner": "B",
+    "request": "echo-B",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "```\n{\n  \"update_id\": 24,\n  \"message\": {\n    \"message_id\": 24,\n    \"date\": 1797699442,\n    \"text\": \"echo-B\",\n    \"chat\": {\n      \"id\": 220,\n      \"type\": \"private\"\n    },\n    \"from\": {\n      \"id\": 220,\n      \"first_name\": \"LocalB\",\n      \"is_bot\": false\n    }\n  }\n}\n```\n\n_This message was sent automatically with _[n8n](https://n8n.io/?utm_source=n8n-internal&utm_medium=powered_by&utm_campaign=n8n-nodes-base.telegram_977ed73cb47683ec08f97aa667ff10783d44243769647d0dc18deffb5f435a2f)"
+    },
+    "execution": 24,
+    "weather": []
+  },
+  {
+    "template": 2007,
+    "phase": "2007-stop-B",
+    "owner": "A",
+    "request": "echo-A",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "```\n{\n  \"update_id\": 25,\n  \"message\": {\n    \"message_id\": 25,\n    \"date\": 1797699442,\n    \"text\": \"echo-A\",\n    \"chat\": {\n      \"id\": 110,\n      \"type\": \"private\"\n    },\n    \"from\": {\n      \"id\": 110,\n      \"first_name\": \"LocalA\",\n      \"is_bot\": false\n    }\n  }\n}\n```\n\n_This message was sent automatically with _[n8n](https://n8n.io/?utm_source=n8n-internal&utm_medium=powered_by&utm_campaign=n8n-nodes-base.telegram_977ed73cb47683ec08f97aa667ff10783d44243769647d0dc18deffb5f435a2f)"
+    },
+    "execution": 25,
+    "weather": []
+  },
+  {
+    "template": 2007,
+    "phase": "2007-stop-A",
+    "owner": "B",
+    "request": "echo-B",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "```\n{\n  \"update_id\": 26,\n  \"message\": {\n    \"message_id\": 26,\n    \"date\": 1797699443,\n    \"text\": \"echo-B\",\n    \"chat\": {\n      \"id\": 220,\n      \"type\": \"private\"\n    },\n    \"from\": {\n      \"id\": 220,\n      \"first_name\": \"LocalB\",\n      \"is_bot\": false\n    }\n  }\n}\n```\n\n_This message was sent automatically with _[n8n](https://n8n.io/?utm_source=n8n-internal&utm_medium=powered_by&utm_campaign=n8n-nodes-base.telegram_977ed73cb47683ec08f97aa667ff10783d44243769647d0dc18deffb5f435a2f)"
+    },
+    "execution": 26,
+    "weather": []
+  },
+  {
+    "template": 27,
+    "phase": "27-shared",
+    "owner": "A",
+    "request": "hello",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "Hi LocalA!\nYour message did not contain any sticker."
+    },
+    "execution": 27,
+    "weather": []
+  },
+  {
+    "template": 27,
+    "phase": "27-shared",
+    "owner": "A",
+    "request": "hello",
+    "handled": "B",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "Hi LocalA!\nYour message did not contain any sticker."
+    },
+    "execution": 28,
+    "weather": []
+  },
+  {
+    "template": 27,
+    "phase": "27-fixed",
+    "owner": "A",
+    "request": "hello",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "Hi LocalA!\nYour message did not contain any sticker."
+    },
+    "execution": 29,
+    "weather": []
+  },
+  {
+    "template": 27,
+    "phase": "27-fixed",
+    "owner": "B",
+    "request": "hello",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "Hi LocalB!\nYour message did not contain any sticker."
+    },
+    "execution": 30,
+    "weather": []
+  },
+  {
+    "template": 27,
+    "phase": "27-fixed",
+    "owner": "B",
+    "request": "sticker",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "Hi LocalB!\nThe ID of the sticker is: DEMO-STICKER\nIt is part of the sticker-set: LocalSet"
+    },
+    "execution": 31,
+    "weather": []
+  },
+  {
+    "template": 27,
+    "phase": "27-stop-B",
+    "owner": "A",
+    "request": "hello",
+    "handled": "A",
+    "reply": {
+      "bot": "botAlpha",
+      "chat": "110",
+      "text": "Hi LocalA!\nYour message did not contain any sticker."
+    },
+    "execution": 32,
+    "weather": []
+  },
+  {
+    "template": 27,
+    "phase": "27-stop-A",
+    "owner": "B",
+    "request": "hello",
+    "handled": "B",
+    "reply": {
+      "bot": "botBeta",
+      "chat": "220",
+      "text": "Hi LocalB!\nYour message did not contain any sticker."
+    },
+    "execution": 33,
+    "weather": []
+  }
+]

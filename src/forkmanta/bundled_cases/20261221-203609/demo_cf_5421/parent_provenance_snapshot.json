@@ -1,0 +1,183 @@
+{
+  "schema": "forkmanta.parent_provenance_snapshot/v1",
+  "parent_experiment_id": "20261221-203252__demo_cf_5421",
+  "fork_checkpoint_name": "step_02.json",
+  "records": [
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_1",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 1,
+      "point_id": null,
+      "storage_session_key": "318366_lead_enrichment",
+      "original_owner": "B",
+      "original_taint_status": "clean_B",
+      "writer_side": "B"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_2",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 2,
+      "point_id": null,
+      "storage_session_key": "318366_lead_enrichment",
+      "original_owner": "B",
+      "original_taint_status": "clean_B",
+      "writer_side": "B"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_3",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 3,
+      "point_id": null,
+      "storage_session_key": "318353_lead_enrichment",
+      "original_owner": "A",
+      "original_taint_status": "clean_A",
+      "writer_side": "A"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_4",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 4,
+      "point_id": null,
+      "storage_session_key": "318353_lead_enrichment",
+      "original_owner": "A",
+      "original_taint_status": "clean_A",
+      "writer_side": "A"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_5",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 5,
+      "point_id": null,
+      "storage_session_key": "318577_lead_enrichment",
+      "original_owner": "B",
+      "original_taint_status": "clean_B",
+      "writer_side": "B"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_6",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 6,
+      "point_id": null,
+      "storage_session_key": "318577_lead_enrichment",
+      "original_owner": "B",
+      "original_taint_status": "clean_B",
+      "writer_side": "B"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_7",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 7,
+      "point_id": null,
+      "storage_session_key": "318577_lead_enrichment",
+      "original_owner": "A",
+      "original_taint_status": "clean_A",
+      "writer_side": "A"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_8",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 8,
+      "point_id": null,
+      "storage_session_key": "318577_lead_enrichment",
+      "original_owner": "A",
+      "original_taint_status": "clean_A",
+      "writer_side": "A"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_9",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 9,
+      "point_id": null,
+      "storage_session_key": "318577_lead_enrichment",
+      "original_owner": null,
+      "original_taint_status": "ambiguous",
+      "writer_side": null
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_10",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 10,
+      "point_id": null,
+      "storage_session_key": "318577_lead_enrichment",
+      "original_owner": "A",
+      "original_taint_status": "tainted_derived",
+      "writer_side": "A"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_11",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 11,
+      "point_id": null,
+      "storage_session_key": "318577_lead_enrichment",
+      "original_owner": "B",
+      "original_taint_status": "tainted_derived",
+      "writer_side": "B"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_12",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 12,
+      "point_id": null,
+      "storage_session_key": "318577_lead_enrichment",
+      "original_owner": "B",
+      "original_taint_status": "tainted_derived",
+      "writer_side": "B"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_13",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 13,
+      "point_id": null,
+      "storage_session_key": "318366_lead_enrichment",
+      "original_owner": "B",
+      "original_taint_status": "clean_B",
+      "writer_side": "B"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_14",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 14,
+      "point_id": null,
+      "storage_session_key": "318366_lead_enrichment",
+      "original_owner": "B",
+      "original_taint_status": "clean_B",
+      "writer_side": "B"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_15",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 15,
+      "point_id": null,
+      "storage_session_key": "318353_lead_enrichment",
+      "original_owner": "A",
+      "original_taint_status": "clean_A",
+      "writer_side": "A"
+    },
+    {
+      "record_id": "pg:public.n8n_chat_histories:row_16",
+      "store": "pg",
+      "location": "public.n8n_chat_histories",
+      "row_id": 16,
+      "point_id": null,
+      "storage_session_key": "318353_lead_enrichment",
+      "original_owner": "A",
+      "original_taint_status": "clean_A",
+      "writer_side": "A"
+    }
+  ]
+}

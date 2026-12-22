@@ -1,0 +1,35 @@
+{
+  "pg": [
+    {
+      "scope": "pg/7721735168296969244/postgres",
+      "side": "A",
+      "old": "public.n8n_chat_histories",
+      "target": "public.tg_gwbrsr_a_n8n_chat_histories",
+      "restored_rows": [
+        3,
+        4,
+        7,
+        8
+      ],
+      "aborted_due_to_drift": false
+    },
+    {
+      "scope": "pg/7721735168296969244/postgres",
+      "side": "B",
+      "old": "public.n8n_chat_histories",
+      "target": "public.tg_gwbrsr_b_n8n_chat_histories",
+      "restored_rows": [
+        2,
+        5,
+        6
+      ],
+      "aborted_due_to_drift": false
+    }
+  ],
+  "redis_memory": [],
+  "redis_kv": [],
+  "qdrant": [],
+  "skipped_expired_or_missing": [],
+  "aborted_mutated": [],
+  "replays": []
+}

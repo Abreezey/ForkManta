@@ -1,0 +1,44 @@
+{
+  "B3dLhckVpXINKCWg": {
+    "scope": "qdrant/7259d937-5ba6-4dbc-9ac3-62b52257f8a1",
+    "source": "telemetry + aliases",
+    "aliases": {
+      "preview_18825": "documents_18825",
+      "preview_5508": "documents_5508"
+    }
+  },
+  "Ld9KWfPTyeiCwjkv": {
+    "scope": "pg/7721065767769367456/postgres",
+    "source": "pg_control_system",
+    "schema": "public",
+    "default_read_only": false,
+    "tables": [
+      [
+        "parcels",
+        false,
+        false
+      ]
+    ]
+  },
+  "43J79adlrYX7Ofgg": {
+    "scope": "qdrant/7259d937-5ba6-4dbc-9ac3-62b52257f8a1",
+    "source": "telemetry + aliases",
+    "aliases": {
+      "preview_18825": "documents_18825",
+      "preview_5508": "documents_5508"
+    }
+  },
+  "IjZsumxMDV6mtN5k": {
+    "scope": "pg/7721065767769367456/postgres",
+    "source": "pg_control_system",
+    "schema": "public",
+    "default_read_only": false,
+    "tables": [
+      [
+        "parcels",
+        false,
+        false
+      ]
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "identities": {
+    "qagOnYV9iwqyPQSI": "bot:7001",
+    "2lZi6eQIxV5WF5xi": "bot:7001",
+    "tTBJIHoqOhjW6sQw": "bot:7002",
+    "eUhfNdrhj8tAFBEc": "weather:public"
+  },
+  "approved_reads": [
+    "weather:public"
+  ],
+  "replacements": {
+    "bot:7001": {
+      "id": "tTBJIHoqOhjW6sQw",
+      "name": "Independent"
+    },
+    "table:UHYp0dARdgRIqD2z": {
+      "id": "t4QlfV6NLSyPdMUY",
+      "name": "studio_classes_B"
+    },
+    "table:KLDvm4aKyMg91i12": {
+      "id": "UOXwqt3WMrlO1AQ8",
+      "name": "studio_bookings_B"
+    }
+  }
+}
