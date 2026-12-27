@@ -9,6 +9,8 @@ Trace and repair memory leaks between n8n workflow copies.
 
 **简体中文**　/　[English](README_EN.md)　｜　[本地体验](#快速开始)　/　[工作台导览](#工作台导览)　/　[实验报告](docs/CASE_STUDY.md)　/　[SDK](docs/SDK_API.md)
 
+[**在线回放**](https://abreezey.github.io/ForkManta/?lang=zh)　/　[**检查我的 n8n 工作流**](https://abreezey.github.io/ForkManta/?lang=zh#check)
+
 </div>
 
 ## 客服答对了订单号，为什么还要继续修？

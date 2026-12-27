@@ -120,7 +120,7 @@ function display() {
         unknown:t('默认键或配置未解析，请检查上游 sessionId。','Default or unresolved key. Inspect the upstream sessionId.'),
         expression:t('使用表达式。请核对每个客户的实际键，特别是缺失字段时的回退值。','Expression detected. Check resolved keys and fallback values for different customers.')
       };
-      const cross = common.has(r.binding) ? t('两份文件存在相同键配置。','Both files have matching key settings. ') : '';
+      const cross = common.has(r.binding) ? t('两份工作流存在相同键配置。','Both workflows have matching key settings. ') : '';
       report(label + ' / #' + r.index + ' ' + r.kind, cross + messages[r.mode]);
     }
     if (rows.length > 50) report(label, t('仅列出前 50 个节点。','Showing the first 50 matches.'));
