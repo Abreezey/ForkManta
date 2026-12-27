@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ForkManta | n8n agent memory isolation</title>
+<meta name="description" content="Explore a recorded n8n agent memory leak and check session keys in your workflow JSON locally. No sign-up or model key.">
+<link rel="icon" href="images/manta.svg">
+<link rel="stylesheet" href="lab.css">
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="#demo"><img src="images/manta-mark.svg" alt="">Fork<span>Manta</span></a>
+<a href="#demo" id="demoLink"></a>
+<a href="#check" id="checkLink"></a>
+<div class="spacer"></div>
+<button id="lang"></button>
+<a class="git" href="https://github.com/Abreezey/ForkManta">GitHub ↗</a>
+</nav></header>
+<main>
+<section id="demo">
+<div class="eyebrow"><i></i> n8n &nbsp; / &nbsp; PostgreSQL &nbsp; / &nbsp; DeepSeek V4.1 Flash</div>
+<h1 id="headline"></h1><p id="intro"></p>
+<div class="panel">
+<div class="label"><b id="case"></b><span id="recording"></span></div>
+<div class="map">
+<div class="people">
+<article><small id="a"></small><strong>Maple8462</strong></article>
+<article class="coral"><small id="b"></small><strong>Hazel3927</strong></article>
+</div>
+<svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
+<path class="stream" d="M0 45 C62 45 38 100 100 100"/>
+<path class="stream coral" d="M0 155 C62 155 38 100 100 100"/>
+</svg>
+<div class="records"><small id="focus"></small><div id="rows"></div></div>
+<svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path id="flow" class="stream" d="M0 100 H100"/></svg>
+<article id="result" aria-live="polite"><small id="answer"></small><strong id="order"></strong><span id="status"></span></article>
+</div>
+<div id="steps"></div>
+<div class="explain"><p id="why"></p><button class="primary" id="next"></button></div>
+</div>
+<div class="note"><span id="source"></span> <a id="report"></a></div>
+</section>
+<section id="check">
+<div class="eyebrow"><i></i> LOCAL JSON</div>
+<h2 id="checkTitle"></h2><p id="scope"></p>
+<div class="panel upload">
+<div class="actions"><label class="primary" for="files" id="choose"></label><input type="file" multiple accept=".json,application/json" id="files"><button id="sample"></button><button id="clear"></button></div>
+<p id="privacy"></p>
+<div id="findings" aria-live="polite"></div>
+</div>
+<p class="note" id="limits"></p>
+</section>
+<footer><a id="install"></a><a id="feedback" href="https://github.com/Abreezey/ForkManta/issues/new/choose"></a><span>ForkManta / MIT</span></footer>
+</main>
+</body></html>
