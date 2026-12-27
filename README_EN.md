@@ -9,7 +9,7 @@ A local security workbench for AI agents.
 
 [简体中文](README.md)　/　**English**　|　[Quick start](#quick-start)　/　[Workbench](#workbench-tour)　/　[Experiment](docs/CASE_STUDY.md#english)　/　[SDK](docs/SDK_API.md)
 
-[**Replay the experiment**](https://abreezey.github.io/ForkManta/?lang=en)　/　[**Check my n8n workflow**](https://abreezey.github.io/ForkManta/?lang=en#check)
+[**Replay the experiment**](https://abreezey.github.io/ForkManta/?lang=en)　/　[**Check my n8n workflow**](https://abreezey.github.io/ForkManta/?lang=en#check)　/　[Cloudflare mirror](https://forkmanta.pages.dev/?lang=en)
 
 </div>
 

@@ -26,6 +26,13 @@ function render() {
   put('install', t('安装完整版 ↗', 'Install ForkManta ↗'));
   el('install').href = repo + t('#快速开始', '/blob/main/README_EN.md#quick-start');
   put('feedback', t('反馈问题，请勿附原始数据 ↗', 'Give feedback without private data ↗'));
+  const mirror = el('mirror');
+  if (mirror) {
+    const onCloudflare = location.hostname.endsWith('.pages.dev');
+    const base = onCloudflare ? 'https://abreezey.github.io/ForkManta/' : 'https://forkmanta.pages.dev/';
+    mirror.textContent = onCloudflare ? t('切换至 GitHub Pages ↗', 'Open on GitHub Pages ↗') : t('切换至 Cloudflare ↗', 'Open on Cloudflare ↗');
+    mirror.href = base + '?lang=' + t('zh', 'en') + (location.hash === '#check' ? '#check' : '');
+  }
   put('checkTitle', t('检查你的 n8n 工作流', 'Check your n8n workflow'));
   put('scope', t('选择一份导出的 JSON 检查固定会话键，或同时选择原件和副本，对比记忆配置。', 'Pick one exported JSON file to check for fixed session keys, or select two to compare memory settings.'));
   put('choose', t('选择 JSON 文件', 'Choose JSON files'));
@@ -151,5 +158,9 @@ el('sample').onclick = () => {
   state = 'sample'; display();
 };
 el('lang').onclick = () => { zh = !zh; render(); };
+window.addEventListener('hashchange', () => {
+  const mirror = el('mirror');
+  if (mirror) mirror.hash = location.hash === '#check' ? 'check' : '';
+});
 el('next').onclick = () => { step = (step+1)%4; showStep(); };
 render();
