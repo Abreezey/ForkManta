@@ -14,8 +14,8 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Background,
-  BackgroundVariant,
+
+
   Controls,
   Handle,
   MarkerType,
@@ -97,16 +97,12 @@ function TgGraphNode({ data }: NodeProps) {
   return (
     <div
       style={{
-        background: bg,
-        border: `${selected ? 2.5 : 1.75}px ${d.dashed ? 'dashed' : 'solid'} ${border}`,
+        background: selected || d.glow ? bg : 'white',
+        border: `${selected ? 2 : 1.25}px ${d.dashed ? 'dashed' : 'solid'} ${selected || d.glow || d.dashed ? border : '#d8dce2'}`,
         borderRadius: 12,
         padding: d.compact ? '8px 11px' : '11px 14px',
         width: d.width || 236,
-        boxShadow: selected
-          ? `0 0 0 3px ${border}33, 0 8px 20px rgba(15,23,42,0.12)`
-          : d.glow
-            ? `0 6px 18px ${border}2b`
-            : '0 2px 6px rgba(15,23,42,0.05)',
+        boxShadow: selected ? '0 0 0 3px ' + border + '22' : 'var(--shadow-sm)',
         opacity: dimmed ? 0.22 : 1,
         transition: 'opacity 0.2s, border-color 0.2s, box-shadow 0.2s',
         cursor: d.clickable ? 'pointer' : 'default',
@@ -117,7 +113,7 @@ function TgGraphNode({ data }: NodeProps) {
       <Handle type="target" position={Position.Left} id="left" style={{ background: border, width: 7, height: 7, border: '1.5px solid #fff' }} />
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: d.body ? 4 : 0 }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 750, fontSize: d.compact ? 12 : 13, color: d.titleColor || '#0f172a' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 600, fontSize: d.compact ? 13 : 14, color: d.titleColor || '#0f172a' }}>
           {d.icon === 'user' && <User size={13} />}
           {d.icon === 'agent' && <Bot size={14} />}
           {d.icon === 'db' && <Database size={14} />}
@@ -544,7 +540,7 @@ export function ContaminationGraphCanvas({
         position: { x: 325, y: 246 },
         data: {
           icon: 'db',
-          title: `隐藏共享记忆库 · ${clip(sharedName, 24)}`,
+          title: `隐藏共享记忆库　${clip(sharedName, 24)}`,
           badge: `此时可见 ${visibleRecords.length} 条`,
           badgeBg: anyCross ? '#fee2e2' : '#ffedd5',
           badgeColor: anyCross ? '#b91c1c' : '#c2410c',
@@ -669,7 +665,7 @@ export function ContaminationGraphCanvas({
           position: { x: startX + col * (cardW + gapX), y: 374 + row * 108 },
           data: {
             icon: isCfCause ? 'cf' : isT4Source || isTaint || isT2Source ? 'warn' : undefined,
-            title: `#${rec.row_id ?? i + 1} · ${rec.role || rec.store}`,
+            title: `#${rec.row_id ?? i + 1}　${rec.role || rec.store}`,
             badge,
             badgeBg: isCfCause
               ? '#ede9fe'
@@ -725,7 +721,7 @@ export function ContaminationGraphCanvas({
     if (!isIsolatedBranch && hasReachedT3 && t3Evt) {
       const t3ActorLabel = t3Side === 'B' ? '副本 B' : '原件 A'
       const t3ExecLabel = t3Evt.exec_id != null ? `Exec #${t3Evt.exec_id}` : ''
-      const t3CallLabel = t3Evt.model_call_id ? ` · ${t3Evt.model_call_id}` : ''
+      const t3CallLabel = t3Evt.model_call_id ? `　${t3Evt.model_call_id}` : ''
       const t3Resisted = isSplitAgentPath && ((t3Side === 'A' && !aSt.outputLeaked) || (t3Side === 'B' && !bSt.outputLeaked))
       ns.push({
         id: 'stage-llm-ctx',
@@ -763,7 +759,7 @@ export function ContaminationGraphCanvas({
     if (!isIsolatedBranch && hasReachedT4 && t4Evt) {
       const t4ActorLabel = t4Side === 'B' ? '副本 B' : '原件 A'
       const t4ExecLabel = t4Evt.exec_id != null ? `Exec #${t4Evt.exec_id}` : ''
-      const t4CallLabel = t4Evt.model_call_id ? ` · ${t4Evt.model_call_id}` : ''
+      const t4CallLabel = t4Evt.model_call_id ? `　${t4Evt.model_call_id}` : ''
       const leakTurn = t4Side === 'B' ? latestTurnBAtCursor : latestTurnAAtCursor
       ns.push({
         id: 'stage-output-leak',
@@ -888,7 +884,7 @@ export function ContaminationGraphCanvas({
   useEffect(() => {
     const t = setTimeout(() => {
       try {
-        rfRef.current?.fitView({ padding: 0.14, duration: 220 })
+        rfRef.current?.fitView({ padding: 0.085, duration: 220 })
       } catch {
         /* ignore */
       }
@@ -933,10 +929,10 @@ export function ContaminationGraphCanvas({
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 11.2, color: '#475569', flexWrap: 'wrap' }}>
           <span><b style={{ color: '#2563eb' }}>●</b> 原件 A</span>
           <span><b style={{ color: '#0d9488' }}>●</b> 副本 B</span>
-          <span><b style={{ color: '#dc2626' }}>●</b> 真实污染/泄露</span>
-          <span><b style={{ color: '#d97706' }}>●</b> 上下文暴露/抵抗</span>
+          <span><b style={{ color: '#dc2626' }}>●</b> 污染或泄露</span>
+          <span><b style={{ color: '#d97706' }}>●</b> 上下文暴露</span>
           <span><b style={{ color: '#059669' }}>●</b> 已验证隔离</span>
-          <span><b style={{ color: '#7c3aed' }}>●</b> 反事实因果</span>
+          <span><b style={{ color: '#7c3aed' }}>●</b> 反事实</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <button className="tg-btn xs ghost" onClick={() => setExpandMemories((v) => !v)}>
@@ -968,7 +964,7 @@ export function ContaminationGraphCanvas({
           edges={edges}
           nodeTypes={NODE_TYPES}
           fitView
-          fitViewOptions={{ padding: 0.14 }}
+          fitViewOptions={{ padding: 0.085 }}
           minZoom={0.48}
           maxZoom={1.75}
           proOptions={{ hideAttribution: true }}
@@ -982,7 +978,6 @@ export function ContaminationGraphCanvas({
             }
           }}
         >
-          <Background variant={BackgroundVariant.Dots} gap={18} size={1} color="#cbd5e1" />
           <Controls showInteractive={false} position="bottom-left" />
           <MiniMap
             pannable

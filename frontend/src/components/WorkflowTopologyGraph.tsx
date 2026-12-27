@@ -17,7 +17,7 @@ import {
   Zap,
 } from 'lucide-react'
 import {
-  Background,
+
   Controls,
   Handle,
   MarkerType,
@@ -212,7 +212,7 @@ function TopologyCardNode({ data }: NodeProps) {
       badgeCls = 'warn'
     } else {
       accent = '#94a3b8'
-      bg = '#f8fafc'
+      bg = '#f5f5f7'
       borderStyle = 'dashed'
       badgeText = '未触发'
       badgeCls = 'neutral'
@@ -589,14 +589,14 @@ function WorkflowTopologyGraphInner({
   const selCovObj = activeSelected ? covMap[activeSelected] || null : null
 
   return (
-    <div style={{ flex: 1, minHeight: 0, position: 'relative', background: '#fafbfc' }}>
+    <div style={{ flex: 1, minHeight: 0, position: 'relative', background: '#f5f5f7' }}>
       <div className="graph-overlay-top">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
           {topLeftSlot}
         </div>
         <div className="graph-pill-bar">
           <span className="mono" style={{ fontSize: 11, color: '#475569' }}>
-            {norm.nodes.length} 节点 · {norm.edges.length} 连线
+            {norm.nodes.length} 节点　{norm.edges.length} 连线
           </span>
           <button
             className="tg-btn xs ghost"
@@ -625,7 +625,6 @@ function WorkflowTopologyGraphInner({
           if (onSelectNode) onSelectNode(null)
         }}
       >
-        <Background color="#dbe2ea" gap={22} size={1} />
         <Controls position="bottom-right" style={{ marginBottom: 10 }} />
         <MiniMap
           position="bottom-right"
@@ -697,7 +696,7 @@ function WorkflowTopologyGraphInner({
             </div>
 
             {selNodeObj.reason && (
-              <div style={{ color: 'var(--ink-secondary)', background: '#f8fafc', padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border)' }}>
+              <div style={{ color: 'var(--ink-secondary)', background: '#f5f5f7', padding: '6px 8px', borderRadius: 6, border: '1px solid var(--border)' }}>
                 {cleanText(selNodeObj.reason)}
               </div>
             )}
@@ -707,7 +706,7 @@ function WorkflowTopologyGraphInner({
                 style={{
                   padding: '7px 9px',
                   borderRadius: 7,
-                  background: selCovObj.exec_state === 'error' ? '#fef2f2' : selCovObj.exec_state === 'executed' ? '#eff6ff' : '#f8fafc',
+                  background: selCovObj.exec_state === 'error' ? '#fef2f2' : selCovObj.exec_state === 'executed' ? '#eff6ff' : '#f5f5f7',
                   border: '1px solid var(--border)',
                 }}
               >

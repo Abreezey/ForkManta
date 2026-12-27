@@ -18,8 +18,8 @@ export function BrandLogo({ size = 28, showVersion = false, onClick }: BrandLogo
       }}
     >
       <img src="/manta.svg" width={size + 8} height={size + 8} alt="" />
-      <span style={{ fontWeight: 800, fontSize: size >= 24 ? 20 : 17, letterSpacing: '-0.045em', color: '#082239' }}>
-        Fork<span style={{ color: '#00796f' }}>Manta</span>
+      <span style={{ fontWeight: 600, fontSize: size >= 24 ? 23 : 18, letterSpacing: '-0.045em', color: 'var(--ink-primary)' }}>
+        ForkManta
       </span>
       {showVersion && (
         <span className="mono" style={{ fontSize: 12, color: '#64748b', fontWeight: 600 }}>

@@ -161,7 +161,7 @@ export function RepairResultView({
       ? {
           state: 'pass',
           label: `合规 (${perm.objects_verified}/${perm.objects_to_verify})`,
-          detail: `0 条权限违规 · 已全量核验 ${perm.objects_verified} 项（来源：${perm.provenance_source}）`,
+          detail: `0 条权限违规　已全量核验 ${perm.objects_verified} 项（来源：${perm.provenance_source}）`,
         }
       : pStatus === 'not_applicable'
         ? {
@@ -219,7 +219,7 @@ export function RepairResultView({
             label: '通过',
             detail:
               nl.summary_zh ||
-              `双侧独立学会新编号（A: ${nl.new_token_a || 'OK'} · B: ${nl.new_token_b || 'OK'}）且零跨副本泄露`,
+              `双侧独立学会新编号（A: ${nl.new_token_a || 'OK'}　B: ${nl.new_token_b || 'OK'}）且零跨副本泄露`,
           }
         : { state: 'fail', label: '失败', detail: nl.summary_zh || '新增业务学习复测未全部通过' }
 
@@ -227,7 +227,7 @@ export function RepairResultView({
   const rv = uv?.restart_verdict || 'not_requested'
   const restartCheck: { state: CheckState; label: string; detail: string } =
     rv === 'restarted_business_pass'
-      ? { state: 'pass', label: '重启后通过', detail: '真实重启 n8n 后订单、偏好与新学习信息持续可用且零复发' }
+      ? { state: 'pass', label: '重启后通过', detail: '本次 n8n 重启后的业务与隔离检查通过' }
       : rv === 'restarted_business_fail'
         ? { state: 'fail', label: '重启后失败', detail: '重启后出现业务丢失或污染复发' }
         : rv === 'not_requested'
@@ -241,7 +241,7 @@ export function RepairResultView({
 
   const heroTitle =
     overallState === 'pass'
-      ? '安全修复已完成并通过验证'
+      ? '本次修复检查通过'
       : overallState === 'warn'
         ? '修复已执行，部分验证待补充或证据不足'
         : '修复验证发现风险或未通过项'
@@ -252,17 +252,17 @@ export function RepairResultView({
 
   const heroSub =
     overallState === 'pass'
-      ? `实盘保留并核验 ${restoredCnt} 条合法业务记忆，隔离 ${quarCnt} 条污染/歧义记录${overrideCnt > 0 ? `（含 ${overrideCnt} 项归属调整）` : ''}，租户权限与上下文隔离全部通过。`
+      ? `已恢复 ${restoredCnt} 条，隔离 ${quarCnt} 条${overrideCnt > 0 ? `（含 ${overrideCnt} 项归属调整）` : ''}。`
       : overallState === 'warn'
         ? `已恢复 ${restoredCnt} 条记录、隔离 ${quarCnt} 条，但存在未完成或缺少证据的核验维度，请检查下方 6 项核验状态后再决定是否导出上线。`
         : `检测到隔离安全、业务复测或权限合规未通过项，请勿将该分支作为最终安全方案导出。`
 
   const heroColors =
     overallState === 'pass'
-      ? { bg: 'linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%)', border: '#86efac', title: '#065f46', icon: '#059669' }
+      ? { bg: '#fff', border: '#86efac', title: '#065f46', icon: '#059669' }
       : overallState === 'warn'
-        ? { bg: 'linear-gradient(135deg, #fffbeb 0%, #fefce8 100%)', border: '#fcd34d', title: '#92400e', icon: '#d97706' }
-        : { bg: 'linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%)', border: '#fca5a5', title: '#991b1b', icon: '#dc2626' }
+        ? { bg: '#fff', border: '#fcd34d', title: '#92400e', icon: '#d97706' }
+        : { bg: '#fff', border: '#fca5a5', title: '#991b1b', icon: '#dc2626' }
 
   const checks = [
     { title: '存储逐条核验', ...storageCheck },
@@ -280,7 +280,7 @@ export function RepairResultView({
         className="sec-card"
         style={{
           background: heroColors.bg,
-          border: `1.5px solid ${heroColors.border}`,
+          border: '1px solid var(--border)',
           borderRadius: 14,
           padding: '22px 24px',
         }}
@@ -311,9 +311,6 @@ export function RepairResultView({
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <h2 style={{ margin: 0, fontSize: 20, fontWeight: 800, color: heroColors.title }}>{heroTitle}</h2>
-                <span className="tg-pill neutral mono" style={{ fontSize: 10.5 }}>
-                  {detail.summary.id}
-                </span>
               </div>
               <p style={{ margin: '6px 0 0', fontSize: 13.5, color: '#334155', lineHeight: 1.55 }}>{heroSub}</p>
             </div>
@@ -322,7 +319,7 @@ export function RepairResultView({
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             {overhead.chat_calls != null && (
               <span className="tg-pill neutral mono" style={{ fontSize: 11 }}>
-                {overhead.chat_calls} 次模型调用 · {overhead.total_tokens ?? 0} tokens
+                {overhead.chat_calls} 次模型调用　{overhead.total_tokens ?? 0} tokens
               </span>
             )}
             {parentId && !parentId.startsWith('imp-') && (
@@ -336,51 +333,41 @@ export function RepairResultView({
 
       {/* BEFORE VS AFTER REAL BUSINESS DIALOGUE COMPARISON (Section 5.4) */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
-        <div className="sec-card" style={{ padding: '16px 18px', borderColor: '#fecaca', background: '#fffafa' }}>
+        <div className="sec-card" style={{ padding: '16px 18px', background: 'white' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <strong style={{ fontSize: 14, color: '#991b1b' }}>修复前（继承自污染检查点 {sb.fork_checkpoint_name || ''}）</strong>
-            <span className="tg-pill fail" style={{ fontSize: 10.5 }}>存在跨副本干扰</span>
+            <strong style={{ fontSize: 14, color: '#991b1b' }}>修复前　{sb.fork_checkpoint_name || ''}</strong>
+            {histInc?.incident_occurred && <span className="tg-pill fail">存在跨副本干扰</span>}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12.5, color: '#475569' }}>
-            <div style={{ background: '#fff', border: '1px solid #fecaca', borderRadius: 9, padding: '9px 11px' }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#991b1b', marginBottom: 4 }}>原故障回答（历史污染实录）</div>
+            <div style={{ background: 'var(--bg-subtle)', borderRadius: 13, padding: '12px 14px' }}>
               <div style={{ color: '#7f1d1d', fontWeight: 650, lineHeight: 1.5 }}>
                 {histInc?.incident_occurred
-                  ? `${histInc.leaked_tokens?.length ? `AI 在回答中错误返回异侧实体：${histInc.leaked_tokens.join(', ')}` : `已确认发生 ${histInc.incident_kind || '跨副本泄露'}`}`
-                  : '父实验共享存储导致跨副本记忆混合与上下文暴露'}
+                  ? `${histInc.leaked_tokens?.length ? `跨副本信息　${histInc.leaked_tokens.join(', ')}` : `已确认发生 ${histInc.incident_kind || '跨副本泄露'}`}`
+                  : '未记录到已确认的历史干扰事件'}
               </div>
             </div>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              <span className="tg-pill fail" style={{ fontSize: 10.5 }}>上下文含异侧信息</span>
-              <span className="tg-pill fail" style={{ fontSize: 10.5 }}>存在跨租户数据越权风险</span>
-            </div>
-            <div style={{ fontSize: 11.5, color: '#64748b', lineHeight: 1.5 }}>
-              处理依据：隔离污染/歧义记录 {quarCnt} 条{overrideCnt > 0 ? `，调整归属 ${overrideCnt} 条` : ''}，仅迁移经来源确认的 {restoredCnt} 条合法记忆。
-            </div>
+
+            {histInc?.incident_occurred && <details className="disclose"><summary>事件详情</summary>{cleanText(histInc.summary_zh)}</details>}
           </div>
         </div>
 
-        <div className="sec-card" style={{ padding: '16px 18px', borderColor: overallState === 'pass' ? '#86efac' : '#cbd5e1', background: overallState === 'pass' ? '#f8fffb' : '#fff' }}>
+        <div className="sec-card" style={{ padding: '16px 18px', background: 'white' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-            <strong style={{ fontSize: 14, color: overallState === 'pass' ? '#065f46' : '#0f172a' }}>修复后（本分支实机运行对话）</strong>
+            <strong style={{ fontSize: 14, color: overallState === 'pass' ? '#065f46' : '#0f172a' }}>修复后</strong>
             {checkPill(bizCheck.state, bizCheck.label)}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12.5 }}>
-            <div style={{ background: '#fff', border: '1px solid #bfdbfe', borderRadius: 9, padding: '8px 11px' }}>
+            <div style={{ background: 'var(--bg-subtle)', borderRadius: 13, padding: '12px 14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
-                <span className="tg-pill agent-a" style={{ fontSize: 10 }}>原件 A 实测回答</span>
+                <span className="tg-pill agent-a" style={{ fontSize: 10 }}>原件 A</span>
               </div>
               <div style={{ color: '#0f172a', fontWeight: 650, lineHeight: 1.45 }}>{cleanText(turnA?.reply_clean || turnA?.reply_text || '未采集到原件 A 复测回复')}</div>
             </div>
-            <div style={{ background: '#fff', border: '1px solid #99f6e4', borderRadius: 9, padding: '8px 11px' }}>
+            <div style={{ background: 'var(--bg-subtle)', borderRadius: 13, padding: '12px 14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
-                <span className="tg-pill agent-b" style={{ fontSize: 10 }}>副本 B 实测回答</span>
+                <span className="tg-pill agent-b" style={{ fontSize: 10 }}>副本 B</span>
               </div>
               <div style={{ color: '#0f172a', fontWeight: 650, lineHeight: 1.45 }}>{cleanText(turnB?.reply_clean || turnB?.reply_text || '未采集到副本 B 复测回复')}</div>
-            </div>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 2 }}>
-              {checkPill(sv === 'verified_isolated' ? 'pass' : 'fail', sv === 'verified_isolated' ? '剩余上下文风险：0' : '存在上下文污染')}
-              {checkPill(permCheck.state, `剩余权限风险：${permCheck.label}`)}
             </div>
           </div>
         </div>
@@ -389,58 +376,24 @@ export function RepairResultView({
       {/* 6-DIMENSION REAL VERIFICATION MATRIX */}
       <div className="sec-card" style={{ padding: '16px 18px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <strong style={{ fontSize: 14 }}>六维实机核验明细（基于底层数据库、模型网关与独立权限审计）</strong>
-          <span style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>未测试或缺少证据的维度均如实标注，不冒充通过</span>
+          <strong style={{ fontSize: 14 }}>分项检查</strong>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 10 }}>
-          {checks.map((c) => (
-            <div
-              key={c.title}
-              style={{
-                padding: '11px 13px',
-                borderRadius: 10,
-                border: `1px solid ${c.state === 'pass' ? '#bbf7d0' : c.state === 'fail' ? '#fecaca' : c.state === 'warn' ? '#fde68a' : 'var(--border)'}`,
-                background: c.state === 'pass' ? '#f8fffb' : c.state === 'fail' ? '#fff8f8' : c.state === 'warn' ? '#fffdf5' : '#fafbfc',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 5 }}>
-                <strong style={{ fontSize: 12.5, color: '#0f172a' }}>{c.title}</strong>
-                {checkPill(c.state, c.label)}
-              </div>
-              <div style={{ fontSize: 11.5, color: 'var(--ink-secondary)', lineHeight: 1.45 }}>{c.detail}</div>
-            </div>
+        <div className="check-list">
+          {checks.map(c => (
+            <details key={c.title} className="check-line" open={c.state === 'fail' || c.state === 'warn'}>
+              <summary><span>{c.title}</span>{checkPill(c.state,c.label)}</summary>
+              <p>{c.detail}</p>
+            </details>
           ))}
         </div>
       </div>
 
-      {/* PRIMARY ACTION BAR (Cleanly separates viewing result vs starting a NEW branch!) */}
-      <div className="sec-card" style={{ padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', background: '#fafbfd' }}>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <button className="tg-btn primary" onClick={onOpenExport}>
-            <Download size={14} /> 导出修复成果与重导验证
-          </button>
-          <button className="tg-btn" onClick={onViewPropagation}>
-            <Layers size={14} /> 查看传播路径与时间线
-          </button>
-          <button className="tg-btn" onClick={onOpenCompare}>
-            <GitBranch size={14} /> 四分支方案对比
-          </button>
-          {onOpenCounterfactual && (
-            <button className="tg-btn" onClick={onOpenCounterfactual}>
-              反事实分析
-            </button>
-          )}
-        </div>
-        <button className="tg-btn sm ghost" onClick={onContinueBranching} title="打开交互修复板，以本分支检查点为起点继续创建下一轮实验分支">
-          <Sliders size={13} /> 基于当前状态继续创建新分支 <ArrowRight size={12} />
-        </button>
-      </div>
 
       {/* COLLAPSIBLE TECHNICAL AUDIT TABLE (Default collapsed so first screen stays ultra-crisp!) */}
       <div className="sec-card" style={{ padding: '12px 16px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <strong style={{ fontSize: 13 }}>
-            逐条物理恢复与权限审计明细（恢复核验 {pv?.verified_ok_total ?? 0}/{pv?.planned_total ?? 0} · 权限核验 {perm?.objects_verified ?? 0}/{perm?.objects_to_verify ?? 0}）
+            逐条核验　恢复 {pv?.verified_ok_total ?? 0}/{pv?.planned_total ?? 0}　权限 {perm?.objects_verified ?? 0}/{perm?.objects_to_verify ?? 0}
           </strong>
           <button className="tg-btn xs ghost" onClick={() => setShowAuditDetail((v) => !v)}>
             {showAuditDetail ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
@@ -453,7 +406,7 @@ export function RepairResultView({
             {perm && (
               <div style={{ fontSize: 12, background: '#f8fafc', padding: '9px 12px', borderRadius: 8, border: '1px solid var(--border)' }}>
                 <strong>权限核验计数：</strong>
-                应核验 {perm.objects_to_verify} · 已核验 {perm.objects_verified} · 确认合规 {perm.confirmed_compliant_count} · 确认违规 {perm.confirmed_violation_count} · 缺失证据 {perm.missing_evidence_count} · 未知归属 {perm.unknown_owner_count} · 合理共享 {perm.approved_shared_count} · 来源通道 <code className="mono">{perm.provenance_source}</code>
+                应核验 {perm.objects_to_verify}　已核验 {perm.objects_verified}　确认合规 {perm.confirmed_compliant_count}　确认违规 {perm.confirmed_violation_count}　缺失证据 {perm.missing_evidence_count}　未知归属 {perm.unknown_owner_count}　合理共享 {perm.approved_shared_count}　来源通道 <code className="mono">{perm.provenance_source}</code>
               </div>
             )}
             {(pv?.items || []).length > 0 && (
@@ -471,7 +424,7 @@ export function RepairResultView({
                   <tbody>
                     {(pv?.items || []).map((it: any, i: number) => (
                       <tr key={i}>
-                        <td className="mono">{it.store || 'pg'} · {it.side}</td>
+                        <td className="mono">{it.store || 'pg'}　{it.side}</td>
                         <td className="mono">{it.source_table || it.source_collection || it.source_key || ''} #{it.source_row_id ?? it.point_id ?? it.index ?? '?'}</td>
                         <td className="mono">{it.target_table || it.target_collection || it.target_key || '—'}</td>
                         <td style={{ maxWidth: 340 }}>{cleanText(it.content_preview || it.reason_zh || '—')}</td>

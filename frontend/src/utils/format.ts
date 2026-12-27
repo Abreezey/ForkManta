@@ -10,6 +10,13 @@ export function cleanText(input: string | undefined | null): string {
     .trim()
 }
 
+/** Keep generated timestamps in the record ID, out of the display name. */
+export function experimentTitle(input: string): string {
+  const title = cleanText(input)
+  if (!/^(完整重导验证|快速重导验证|分支实测)\s*·/.test(title)) return title
+  return title.replace(/分支实测\s*·\s*/, '').replace(/(\s+\(\d{8}-\d{6}\))+$/, '').replace(/\s*·\s*/g, '　')
+}
+
 export function clip(input: string | undefined | null, max = 56): string {
   const s = cleanText(input)
   return s.length > max ? s.slice(0, max - 1) + '…' : s
@@ -40,7 +47,7 @@ const SAFETY_ZH: Record<string, string> = {
   target_path_not_triggered: '目标业务路径未触发',
   adaptation_failed: '输入适配失败/未执行',
   shared_untested: '仍存在危险共享资源',
-  remediated_unverified_original_fault: '已隔离·未复测原故障',
+  remediated_unverified_original_fault: '已隔离，未复测原故障',
   no_interference_observed: '未观察到干扰（待核验）',
   verified_isolated: '已验证隔离安全',
   insufficient_evidence: '证据不足',

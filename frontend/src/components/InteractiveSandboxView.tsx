@@ -181,8 +181,8 @@ function buildSandboxPreviewGraph(
     const shareQdrant = !hasIsolated && (cfg5508.isolation_mode === 'shared_only' || cfg5508.isolation_mode === 'compare_three_phases')
     const sharePg = !hasIsolated && cfg5508.isolation_mode !== 'full_selective'
     const nodes: GraphNodeData[] = [
-      { id: 'wf:A', kind: 'workflow', category: 'agent_original', side: 'A', label: cfg5508.agent_a_name, subtitle: lastReplyA ? clipClean(lastReplyA.summary, 36) : '原件工作流 · 5508' },
-      { id: 'wf:B', kind: 'workflow', category: 'agent_copy', side: 'B', label: cfg5508.agent_b_name, subtitle: lastReplyB ? clipClean(lastReplyB.summary, 36) : '副本工作流 · 5508' },
+      { id: 'wf:A', kind: 'workflow', category: 'agent_original', side: 'A', label: cfg5508.agent_a_name, subtitle: lastReplyA ? clipClean(lastReplyA.summary, 36) : '原件工作流　5508' },
+      { id: 'wf:B', kind: 'workflow', category: 'agent_copy', side: 'B', label: cfg5508.agent_b_name, subtitle: lastReplyB ? clipClean(lastReplyB.summary, 36) : '副本工作流　5508' },
       { id: 'trig:A', kind: 'trigger', category: 'trigger', side: 'A', label: 'A 专属资料与追问', subtitle: clipClean(cfg5508.doc_a_content, 36) },
       { id: 'trig:B', kind: 'trigger', category: 'trigger', side: 'B', label: 'B 专属资料与问答', subtitle: clipClean(cfg5508.doc_b_content, 36) },
     ]
@@ -235,7 +235,7 @@ function buildSandboxPreviewGraph(
       category: 'agent_original',
       side: 'A',
       label: cfg8238.agent_a_name,
-      subtitle: lastReplyA ? `实测回复: ${clipClean(lastReplyA.summary, 32)}` : '已启用 · 8238 多轮沙盘',
+      subtitle: lastReplyA ? `实测回复: ${clipClean(lastReplyA.summary, 32)}` : '已启用　8238 多轮沙盘',
     },
     {
       id: 'wf:B',
@@ -243,7 +243,7 @@ function buildSandboxPreviewGraph(
       category: 'agent_copy',
       side: 'B',
       label: cfg8238.agent_b_name,
-      subtitle: lastReplyB ? `实测回复: ${clipClean(lastReplyB.summary, 32)}` : '已启用 · 8238 多轮沙盘',
+      subtitle: lastReplyB ? `实测回复: ${clipClean(lastReplyB.summary, 32)}` : '已启用　8238 多轮沙盘',
     },
   ]
   const edges: GraphEdgeData[] = [
@@ -457,6 +457,7 @@ export function InteractiveSandboxView({
   const leftWidth = viewMode === 'graph' ? '100%' : viewMode === 'workbench' ? '0%' : '52%'
   const rightWidth = viewMode === 'workbench' ? '100%' : viewMode === 'graph' ? '0%' : '48%'
 
+  const showRunFeed = activeJob && (activeJob.mode?.includes('generic') || ![8238, 5508].includes(activeJob.template_id))
   const agentAEvents = liveEvents.filter((e) => e.agent_id === 'A')
   const agentBEvents = liveEvents.filter((e) => e.agent_id === 'B')
   const isLiveRunning = activeJob?.status === 'running'
@@ -471,14 +472,14 @@ export function InteractiveSandboxView({
           </button>
           <BrandLogo size={24} onClick={onBackHome} />
           <span style={{ color: 'var(--border-strong)' }}>|</span>
-          <strong style={{ fontSize: 13, maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={activeJob ? cleanText(activeJob.title) : '多轮交互式隔离实验沙盘'}>
-            {activeJob ? cleanText(activeJob.title) : '多轮交互式隔离实验沙盘'}
+          <strong style={{ fontSize: 13, maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={activeJob ? cleanText(activeJob.title) : '多轮沙盘'}>
+            {activeJob ? cleanText(activeJob.title) : '多轮沙盘'}
           </strong>
         </div>
 
         <div className="topbar-center">
           <div className="seg-control">
-            {([['graph', '图谱'], ['split', '双栏推演'], ['workbench', '控制台']] as const).map(([m, lbl]) => (
+            {([['graph', showRunFeed ? '事件' : '图谱'], ['split', '双栏'], ['workbench', '控制台']] as const).map(([m, lbl]) => (
               <button key={m} className={`seg-btn ${viewMode === m ? 'active' : ''}`} onClick={() => setViewMode(m)}>
                 {lbl}
               </button>
@@ -489,10 +490,10 @@ export function InteractiveSandboxView({
         <div className="topbar-right">
           <div className="seg-control">
             <button className={`seg-btn ${experienceMode === 'demo' ? 'active' : ''}`} onClick={() => onExperienceModeChange('demo')}>
-              演示模式
+              简明
             </button>
             <button className={`seg-btn ${experienceMode === 'pro' ? 'active' : ''}`} onClick={() => onExperienceModeChange('pro')}>
-              专业模式
+              专业
             </button>
           </div>
 
@@ -506,7 +507,12 @@ export function InteractiveSandboxView({
       <div className="studio-body">
         {/* Left Pane: Live-Synced Interactive Topology */}
         <div className="studio-pane left-graph" style={{ width: leftWidth, opacity: viewMode === 'workbench' ? 0 : 1 }}>
-          <GraphCanvas
+          {showRunFeed ? <section className="run-log">
+            <h2>运行记录</h2>
+            <p>{activeJob.job_id}</p>
+            {telemetryLogs.length ? telemetryLogs.filter((item,i,list) => i === 0 || item.time !== list[i-1].time || item.text !== list[i-1].text).reverse().map((item,i) =>
+              <div key={i}><time>{item.time}</time><span>{item.text}</span></div>) : <p>等待第一条执行记录…</p>}
+          </section> : <GraphCanvas
             nodes={previewGraph.nodes}
             edges={previewGraph.edges}
             quarantineQueue={[]}
@@ -515,7 +521,7 @@ export function InteractiveSandboxView({
             onLayerChange={setLayer}
             topologyMode={topoMode}
             onTopologyModeChange={setTopoMode}
-          />
+          />}
           <div
             style={{
               height: 44,
@@ -532,7 +538,7 @@ export function InteractiveSandboxView({
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
               <span className={`live-dot ${isLiveRunning ? '' : isLivePaused ? 'red' : 'green'}`} />
               {activeJob
-                ? `实机任务 ${activeJob.job_id} · ${
+                ? `实机任务 ${activeJob.job_id}　${
                     isLivePaused
                       ? `已暂停于检查点（可实时修改策略或单步推进）`
                       : activeJob.pausing
@@ -540,10 +546,10 @@ export function InteractiveSandboxView({
                         : isLiveRunning
                           ? `实时执行中 (${activeJob.progress}%)`
                           : activeJob.status === 'completed'
-                            ? '真实执行已完成'
+                            ? '执行完成'
                             : '执行异常'
                   }`
-                : '左侧图谱与右侧资源共享开关 1:1 实时同步（独立内置运行时 · 绝不触碰生产库）'}
+                : '根据右侧配置预览资源共享关系'}
             </span>
             {activeJob && (
               <button className="tg-btn xs" onClick={onStartNewConfig}>
@@ -569,7 +575,7 @@ export function InteractiveSandboxView({
                   <div>
                     <div style={{ fontWeight: 750, fontSize: 15 }}>{cleanText(activeJob.title)}</div>
                     <div className="mono" style={{ fontSize: 11, color: 'var(--ink-muted)', marginTop: 2 }}>
-                      job={activeJob.job_id} · mode={activeJob.mode} · restart={activeJob.restart_mode || 'none'}
+                      {activeJob.job_id}
                     </div>
                   </div>
                   {isLivePaused ? (
@@ -599,7 +605,7 @@ export function InteractiveSandboxView({
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, paddingTop: 6, borderTop: '1px dashed var(--border)', marginBottom: isLivePaused ? 10 : 0 }}>
                     {isLiveRunning && !activeJob.pausing && (
                       <button className="tg-btn xs" disabled={ctrlBusy} onClick={() => sendCtrl('pause')}>
-                        <Pause size={12} /> 在下一安全边界暂停
+                        <Pause size={12} /> 下一步暂停
                       </button>
                     )}
                     {isLiveRunning && activeJob.pausing && (
@@ -616,7 +622,7 @@ export function InteractiveSandboxView({
                       </>
                     )}
                     <button className="tg-btn xs danger" disabled={ctrlBusy} onClick={() => sendCtrl('stop')}>
-                      <Square size={11} /> 安全停止并保存现场
+                      <Square size={11} /> 停止并保存
                     </button>
                   </div>
                 )}
@@ -663,7 +669,7 @@ export function InteractiveSandboxView({
                 {activeJob.status === 'completed' && activeJob.experiment_id && (
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
                     <button className="tg-btn sm brand" onClick={() => onOpenExperiment(activeJob.experiment_id!)}>
-                      进入完整工作台与多分支对比 ({activeJob.experiment_id}) <ArrowRight size={13} />
+                      打开实验结果 <ArrowRight size={13} />
                     </button>
                     {activeJob.parent_experiment_id && (
                       <button className="tg-btn sm primary" onClick={() => onOpenExperiment(activeJob.parent_experiment_id!)}>
@@ -702,8 +708,8 @@ export function InteractiveSandboxView({
 
               {/* Live Structured Business Event Feed */}
               <div style={{ fontWeight: 700, fontSize: 13.5, marginBottom: 10, display: 'flex', justifyContent: 'space-between' }}>
-                <span>实时结构化业务事件与检查点 ({liveEvents.length})</span>
-                <span className="mono" style={{ fontSize: 11, color: 'var(--ink-muted)' }}>SSE 实时推送 · 刷新可自动重连</span>
+                <span>业务事件与检查点 ({liveEvents.length})</span>
+                <span className="mono" style={{ fontSize: 11, color: 'var(--ink-muted)' }}>自动更新</span>
               </div>
 
               {liveEvents.length === 0 ? (
@@ -983,7 +989,7 @@ export function InteractiveSandboxView({
 
                     <div className="sticky-action-bar" style={{ margin: '12px -20px 0' }}>
                       <span style={{ fontSize: 11.5, color: 'var(--ink-secondary)' }}>
-                        独立内置运行时 · 支持实时暂停与检查点续叉
+                        独立内置运行时　支持实时暂停与检查点续叉
                       </span>
                       <button
                         className="tg-btn brand"
@@ -1023,7 +1029,7 @@ export function InteractiveSandboxView({
                             checked={cfg5508.include_public_knowledge !== false}
                             onChange={(e) => setCfg5508({ ...cfg5508, include_public_knowledge: e.target.checked })}
                           />
-                          包含合法共享公共知识文档（DOC_PUBLIC · 隔离后双方必须仍可正常检索）
+                          包含合法共享公共知识文档（DOC_PUBLIC　隔离后双方必须仍可正常检索）
                         </label>
                         {cfg5508.include_public_knowledge !== false && (
                           <textarea

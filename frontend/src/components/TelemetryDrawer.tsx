@@ -21,7 +21,7 @@ const COLOR_MAP: Record<string, string> = {
 }
 
 /** Collapsed-by-default MiroFish-inspired dark telemetry strip so logs NEVER crowd the workbench. */
-export function TelemetryDrawer({ logs, label = '系统遥测与底层事件流', defaultOpen = false }: TelemetryDrawerProps) {
+export function TelemetryDrawer({ logs, label = '运行日志', defaultOpen = false }: TelemetryDrawerProps) {
   const [open, setOpen] = useState(defaultOpen)
   const bodyRef = useRef<HTMLDivElement | null>(null)
 
@@ -35,21 +35,21 @@ export function TelemetryDrawer({ logs, label = '系统遥测与底层事件流'
 
   return (
     <div className="telemetry-drawer">
-      <div className="telemetry-drawer-bar" onClick={() => setOpen((v) => !v)}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, overflow: 'hidden' }}>
-          <Terminal size={12} color="#e04f16" style={{ flexShrink: 0 }} />
-          <span style={{ fontWeight: 700, color: '#cbd5e1', flexShrink: 0 }}>{label} ({logs.length})</span>
-          {!open && latest && (
-            <span style={{ color: COLOR_MAP[latest.level] || '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              · {latest.time} {latest.text}
+      <button type="button" aria-expanded={open} className="telemetry-drawer-bar" onClick={() => setOpen((v) => !v)}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, overflow: 'hidden' }}>
+          <Terminal size={12} color="currentColor" style={{ flexShrink: 0 }} />
+          <span style={{ fontWeight: 500, color: 'var(--ink-primary)', flexShrink: 0 }}>{label} ({logs.length})</span>
+          {!open && latest?.level === 'danger' && (
+            <span style={{ color: 'var(--danger)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {latest.time} {latest.text}
             </span>
           )}
-        </div>
+        </span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
           {open ? '收起' : '展开'}
           {open ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
         </span>
-      </div>
+      </button>
       {open && (
         <div ref={bodyRef} className="telemetry-drawer-body">
           {logs.length === 0 ? (

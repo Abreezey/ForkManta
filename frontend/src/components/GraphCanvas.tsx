@@ -19,7 +19,7 @@ import {
   Zap,
 } from 'lucide-react'
 import {
-  Background,
+
   BaseEdge,
   Controls,
   EdgeLabelRenderer,
@@ -75,7 +75,7 @@ const isDetailItem = (n: GraphNodeData) => n.kind === 'data_item' || n.kind === 
 
 const STATUS_ZH: Record<string, string> = {
   attributed_exact: '已确定来源与执行',
-  attributed_side_only: '已确定写入方 · 执行存在歧义',
+  attributed_side_only: '已确定写入方　执行存在歧义',
   ambiguous_owner: '无法确定写入方（跨侧并发歧义）',
   ambiguous: '跨侧歧义（隔离待复核）',
   external_or_unattributed: '外部来源 / 无执行支撑',
@@ -189,7 +189,7 @@ function roleStyle(raw: GraphNodeData): { cls: string; accent: string; kicker: s
     return {
       cls: raw.side === 'A' ? 'role-agent-a' : 'role-agent-b',
       accent: raw.side === 'A' ? '#1d4ed8' : '#0f766e',
-      kicker: raw.side === 'A' ? '原件 · AGENT A' : '副本 · AGENT B',
+      kicker: raw.side === 'A' ? '原件　AGENT A' : '副本　AGENT B',
     }
   }
   if (isIsolatedStore(raw)) {
@@ -240,7 +240,7 @@ function StudioCardNode({ data }: NodeProps) {
           {kicker}
         </span>
         {storeTag && (
-          <span className="mono" style={{ fontSize: 9.5, color: accent, background: '#f8fafc', border: `1px solid ${accent}44`, padding: '0 5px', borderRadius: 4, fontWeight: 700 }}>
+          <span className="mono" style={{ fontSize: 9.5, color: accent, background: '#f5f5f7', border: `1px solid ${accent}44`, padding: '0 5px', borderRadius: 4, fontWeight: 700 }}>
             {storeTag}
           </span>
         )}
@@ -398,7 +398,7 @@ function buildLayer1BusinessGraph(
         turns.some((t: any) => (t.seen_in_reply?.length || 0) > 0 || (t.seen_in_memory?.length || 0) > 0 || String(extractReplyStr(t.reply)).includes('is full') || String(extractReplyStr(t.reply)).includes('counter_'))),
   )
 
-  const storeNames = sharedStores.slice(0, 3).map((s) => s.label).join(' · ') || '底层共享资源'
+  const storeNames = sharedStores.slice(0, 3).map((s) => s.label).join('　') || '底层共享资源'
   const nodes: GraphNodeData[] = [
     {
       id: 'l1:user:A',
@@ -406,7 +406,7 @@ function buildLayer1BusinessGraph(
       category: 'user',
       side: 'A',
       label: clipClean(inputA, 46),
-      subtitle: '真实业务输入 · 正式入口',
+      subtitle: '真实业务输入　正式入口',
       metadata: { full_input: inputA, side: 'A', turn: uA || tA },
     },
     {
@@ -415,7 +415,7 @@ function buildLayer1BusinessGraph(
       category: 'user',
       side: 'B',
       label: clipClean(inputB, 46),
-      subtitle: '真实业务输入 · 副本入口',
+      subtitle: '真实业务输入　副本入口',
       metadata: { full_input: inputB, side: 'B', turn: uB || tB },
     },
     {
@@ -453,8 +453,8 @@ function buildLayer1BusinessGraph(
   const showIsolatedView = (showAfter && isoStores.length > 0) || (sharedStores.length === 0 && isoStores.length > 0 && !hasInterference)
 
   if (showIsolatedView) {
-    const isoA = isoStores.filter((s) => s.side === 'A').slice(0, 2).map((s) => s.label).join(' · ') || '独立存储通道 A'
-    const isoB = isoStores.filter((s) => s.side === 'B').slice(0, 2).map((s) => s.label).join(' · ') || '独立存储通道 B'
+    const isoA = isoStores.filter((s) => s.side === 'A').slice(0, 2).map((s) => s.label).join('　') || '独立存储通道 A'
+    const isoB = isoStores.filter((s) => s.side === 'B').slice(0, 2).map((s) => s.label).join('　') || '独立存储通道 B'
     nodes.push(
       {
         id: 'l1:iso:A',
@@ -462,7 +462,7 @@ function buildLayer1BusinessGraph(
         category: 'isolated_resource',
         side: 'A',
         label: clipClean(isoA, 40),
-        subtitle: `原件 A 专属通道 · ${isoStores.filter((s) => s.side === 'A').length} 项隔离绑定`,
+        subtitle: `原件 A 专属通道　${isoStores.filter((s) => s.side === 'A').length} 项隔离绑定`,
         metadata: { isolated_stores: isoStores.filter((s) => s.side === 'A') },
       },
       {
@@ -471,7 +471,7 @@ function buildLayer1BusinessGraph(
         category: 'isolated_resource',
         side: 'B',
         label: clipClean(isoB, 40),
-        subtitle: `副本 B 专属通道 · ${isoStores.filter((s) => s.side === 'B').length} 项隔离绑定`,
+        subtitle: `副本 B 专属通道　${isoStores.filter((s) => s.side === 'B').length} 项隔离绑定`,
         metadata: { isolated_stores: isoStores.filter((s) => s.side === 'B') },
       },
       {
@@ -481,7 +481,7 @@ function buildLayer1BusinessGraph(
         side: 'A',
         status: uv?.safety_verdict === 'output_leaked' || uv?.safety_verdict === 'context_contaminated' ? 'danger' : 'isolated',
         label: clipClean(replyA, 50),
-        subtitle: uv?.business_verdict === 'business_degraded' ? '历史记忆受损（已隔离但丢失旧偏好）' : '隔离后原件业务独立保留 · 0 泄露',
+        subtitle: uv?.business_verdict === 'business_degraded' ? '历史记忆受损（已隔离但丢失旧偏好）' : '隔离后原件业务独立保留　0 泄露',
         metadata: { full_reply: replyA, turn: uA || tA },
       },
       {
@@ -491,7 +491,7 @@ function buildLayer1BusinessGraph(
         side: 'B',
         status: uv?.safety_verdict === 'output_leaked' || uv?.safety_verdict === 'context_contaminated' ? 'danger' : 'isolated',
         label: clipClean(replyB, 50),
-        subtitle: uv?.business_verdict === 'business_degraded' ? '历史记忆受损（已隔离但丢失旧偏好）' : '隔离后副本业务独立运行 · 0 干扰',
+        subtitle: uv?.business_verdict === 'business_degraded' ? '历史记忆受损（已隔离但丢失旧偏好）' : '隔离后副本业务独立运行　0 干扰',
         metadata: { full_reply: replyB, turn: uB || tB },
       },
     )
@@ -518,7 +518,7 @@ function buildLayer1BusinessGraph(
         : 0
     const effStoreNames =
       activeRemKeys !== null && activeRemKeys.length > 0
-        ? activeRemKeys.slice(0, 3).join(' · ')
+        ? activeRemKeys.slice(0, 3).join('　')
         : storeNames
     nodes.push(
       {
@@ -526,7 +526,7 @@ function buildLayer1BusinessGraph(
         kind: 'shared_store',
         category: sharedStores[0]?.category || 'shared_resource',
         label: `共 ${effSharedCount} 组活跃共享资源` + (preIsolatedCount > 0 ? `（另 ${preIsolatedCount} 组已隔离）` : ''),
-        subtitle: clipClean(effStoreNames, 50) + (quarCount > 0 ? ` · ${quarCount} 项隔离待审` : ''),
+        subtitle: clipClean(effStoreNames, 50) + (quarCount > 0 ? `　${quarCount} 项隔离待审` : ''),
         status: 'collision_risk',
         metadata: {
           shared_resources: sharedStores.map((s) => ({ id: s.id, label: s.label, policy: s.policy })),
@@ -953,7 +953,6 @@ function GraphCanvasInner({
           setSelectedEdge(null)
         }}
       >
-        <Background color="#d6dde6" gap={22} size={1} />
         <Controls position="bottom-right" style={{ marginBottom: 10 }} />
         {layer !== 'L1' && (
           <MiniMap
@@ -979,7 +978,7 @@ function GraphCanvasInner({
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 8, height: 8, borderRadius: 2, background: '#dc2626' }} /> 危险共享/污染</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 8, height: 8, borderRadius: 2, background: '#d97706' }} /> 歧义/待复核</span>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><i style={{ width: 8, height: 8, borderRadius: 2, background: '#059669' }} /> 已隔离安全</span>
-        <span style={{ color: '#64748b' }}>单击查看证据 · 双击下钻</span>
+        <span style={{ color: '#64748b' }}>单击查看证据　双击下钻</span>
       </div>
 
       {/* Floating Entity / Edge Evidence & Direct-Intervention Card */}
@@ -1072,7 +1071,7 @@ function GraphCanvasInner({
                 )}
                 {experienceMode === 'pro' && selectedNode.metadata && Object.keys(selectedNode.metadata).length > 0 && (
                   <div>
-                    <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', marginBottom: 3 }}>专业模式 · 原始证据元数据</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', marginBottom: 3 }}>专业模式　原始证据元数据</div>
                     <pre className="code-box">{JSON.stringify(selectedNode.metadata, null, 2)}</pre>
                   </div>
                 )}

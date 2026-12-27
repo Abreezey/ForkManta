@@ -90,8 +90,8 @@ const STAGE_META: Record<string, { short: string; color: string; bg: string }> =
 }
 
 const TAINT_BADGE: Record<string, { label: string; color: string; bg: string }> = {
-  clean_A: { label: '干净 · 原件 A', color: '#1d4ed8', bg: '#eff6ff' },
-  clean_B: { label: '干净 · 副本 B', color: '#0f766e', bg: '#f0fdfa' },
+  clean_A: { label: '干净　原件 A', color: '#1d4ed8', bg: '#eff6ff' },
+  clean_B: { label: '干净　副本 B', color: '#0f766e', bg: '#f0fdfa' },
   approved_shared: { label: '允许共享', color: '#059669', bg: '#ecfdf5' },
   tainted_derived: { label: '污染派生', color: '#dc2626', bg: '#fef2f2' },
   ambiguous: { label: '并发歧义', color: '#d97706', bg: '#fffbeb' },
@@ -129,8 +129,8 @@ function zoneToOverride(z: ZoneId): string {
 }
 
 function zoneLabel(z: ZoneId): string {
-  if (z === 'zone_A') return '原件 A 独立恢复区'
-  if (z === 'zone_B') return '副本 B 独立恢复区'
+  if (z === 'zone_A') return '原件 A'
+  if (z === 'zone_B') return '副本 B'
   if (z === 'zone_shared') return '允许共享区'
   return '隔离待审区'
 }
@@ -223,7 +223,7 @@ export function UnifiedWorkbench({
     recurrence?.culprit_record_ids?.[0] || firstInc?.source_record_id || records[0]?.record_id || null,
   )
   const [showLlmContext, setShowLlmContext] = useState<boolean>(experienceMode === 'pro')
-  const [showBranchDock, setShowBranchDock] = useState<boolean>(true)
+  const [showBranchDock, setShowBranchDock] = useState<boolean>(false)
   const [showFutureTurns, setShowFutureTurns] = useState<boolean>(false)
 
   // === v0.9.1 UNIFIED LOCKED CHECKPOINT STATE (Fixes preview vs execution mismatch!) ===
@@ -588,9 +588,9 @@ export function UnifiedWorkbench({
         title:
           customTitle ||
           (isWrongDemo
-            ? `人工错误改派分支 (${highRiskOverrides.length} 条风险改派 · ${ckptFile || `step_${stepIdx}`})`
+            ? `人工错误改派分支 (${highRiskOverrides.length} 条风险改派　${ckptFile || `step_${stepIdx}`})`
             : useHumanOverrides && overrideEntries.length > 0
-              ? `人工复核恢复分支 (${overrideEntries.length} 项调整 · ${ckptFile || `step_${stepIdx}`})`
+              ? `人工复核恢复分支 (${overrideEntries.length} 项调整　${ckptFile || `step_${stepIdx}`})`
               : `自动选择性恢复分支 (${ckptFile || `检查点#${stepIdx + 1}`})`),
         strategy_id: 'post_pollution_selective_recovery',
         source_step_index: stepIdx,
@@ -698,14 +698,14 @@ export function UnifiedWorkbench({
   // If layoutMode === 'recovery_focus', give interactive 3-zone recovery board the full wide canvas!
   if (layoutMode === 'recovery_focus') {
     return (
-      <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: '#f8fafc', overflowY: 'auto', padding: '14px 20px', gap: 12 }}>
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', background: 'var(--bg-subtle)', overflowY: 'auto', padding: '20px 26px', gap: 12 }}>
         {/* Header Bar with Unified Checkpoint Lock, Undo/Redo & Execution */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', background: '#fff', border: '1px solid var(--border)', borderRadius: 12, padding: '10px 14px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              <strong style={{ fontSize: 14 }}>交互式选择性修复与人工改派沙盘</strong>
+              <strong style={{ fontSize: 14 }}>恢复记忆</strong>
               <span className="tg-pill pass" style={{ fontSize: 10.5, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                <Lock size={10} /> 预览与执行严格锁定同一历史节点
+                <Lock size={10} /> 历史检查点
               </span>
               {availableCheckpoints.length > 0 && (
                 <select
@@ -719,7 +719,7 @@ export function UnifiedWorkbench({
                 >
                   {availableCheckpoints.map((ck) => (
                     <option key={ck.checkpoint_file} value={ck.checkpoint_file}>
-                      {ck.checkpoint_file} · 步骤#{ck.step_index + 1} {ck.contaminated ? '(已污染)' : '(正常)'}
+                      {ck.checkpoint_file}　步骤#{ck.step_index + 1} {ck.contaminated ? '(已污染)' : '(正常)'}
                     </option>
                   ))}
                 </select>
@@ -731,7 +731,7 @@ export function UnifiedWorkbench({
               )}
             </div>
             <div style={{ fontSize: 11.5, color: 'var(--ink-secondary)', marginTop: 4 }}>
-              当前锁定节点 <strong className="mono">{lockedCkpt?.checkpoint_file || '完整记录'}</strong> 继承 <strong>{recoveryRecords.length}</strong> 条记忆{ckptLoading ? '（正在同步快照…）' : ''} · 原件 A 拟恢复 <strong>{zones.zone_A.length}</strong> 条 · 副本 B 拟恢复 <strong>{zones.zone_B.length}</strong> 条 · 允许共享 <strong>{zones.zone_shared.length}</strong> 条 · 隔离待审 <strong>{zones.zone_Q.length}</strong> 条
+              {ckptLoading ? '读取中…' : '继承 ' + recoveryRecords.length + ' 条记忆'}{zones.zone_shared.length > 0 && '，允许共享 ' + zones.zone_shared.length + ' 条'}
             </div>
             {ckptSwitchNote && <div style={{ fontSize: 11, color: '#b45309', marginTop: 3 }}>⚠ {ckptSwitchNote}</div>}
           </div>
@@ -745,18 +745,18 @@ export function UnifiedWorkbench({
             <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 11.5 }}>
               <input type="checkbox" checked={restartMode === 'n8n'} onChange={(e) => setRestartMode(e.target.checked ? 'n8n' : 'none')} /> 重启 n8n
             </label>
-            <button className="tg-btn xs primary" disabled={!liveAvailable || runningAnyJob || launching} onClick={() => handleLaunchRecovery(false)}>
+            <button className="tg-btn brand" disabled={!liveAvailable || runningAnyJob || launching || ckptLoading} onClick={() => handleLaunchRecovery(false)}>
               <Play size={11} /> 执行自动恢复
             </button>
             <button
               className="tg-btn xs"
-              style={{ background: highRiskOverrides.length ? '#dc2626' : '#e04f16', color: '#fff', borderColor: 'transparent' }}
-              disabled={!liveAvailable || runningAnyJob || launching || overrideEntries.length === 0}
+              style={{ background: highRiskOverrides.length ? '#c33128' : 'var(--brand)', color: '#fff', borderColor: 'transparent' }}
+              disabled={!liveAvailable || runningAnyJob || launching || ckptLoading || overrideEntries.length === 0}
               onClick={() => handleLaunchRecovery(true)}
             >
-              <Play size={11} /> {highRiskOverrides.length ? `确认执行风险改派分支 (${overrideEntries.length})` : `按人工方案执行分支 (${overrideEntries.length})`}
+              <Play size={11} /> {highRiskOverrides.length ? `执行高风险改派 (${overrideEntries.length})` : `执行人工方案 (${overrideEntries.length})`}
             </button>
-            <button className="tg-btn xs" onClick={() => onLayoutModeChange('split')}>返回双栏画布</button>
+            <button className="tg-btn xs" onClick={() => onLayoutModeChange('split')}>返回溯源</button>
           </div>
         </div>
 
@@ -764,7 +764,7 @@ export function UnifiedWorkbench({
         {overrideEntries.length > 0 && (
           <div style={{ background: highRiskOverrides.length ? '#fef2f2' : '#fffbeb', border: `1px solid ${highRiskOverrides.length ? '#fca5a5' : '#fcd34d'}`, borderRadius: 10, padding: '10px 14px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 750, fontSize: 12.5, color: highRiskOverrides.length ? '#991b1b' : '#92400e', marginBottom: 6 }}>
-              <ShieldAlert size={14} /> 计划中修改的风险预览（仅在独立实验分支生效，不修改父实验或生产库）
+              <ShieldAlert size={14} /> 改派风险
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 8 }}>
               {overrideEntries.map((ov) => (
@@ -776,7 +776,7 @@ export function UnifiedWorkbench({
                     </span>
                   </div>
                   <div style={{ color: 'var(--ink-secondary)', marginTop: 4 }}>
-                    原归属：{ov.record.business_owner || ov.record.writer_side || '未知'} · 原态：{TAINT_BADGE[ov.record.taint_status]?.label || ov.record.taint_status} · 内容：「{clip(cleanText(ov.record.content_preview), 48)}」
+                    原归属：{ov.record.business_owner || ov.record.writer_side || '未知'}　原态：{TAINT_BADGE[ov.record.taint_status]?.label || ov.record.taint_status}　内容：「{clip(cleanText(ov.record.content_preview), 48)}」
                   </div>
                   <div style={{ color: ov.highRisk ? '#b91c1c' : '#92400e', marginTop: 3, fontWeight: 600 }}>{ov.riskSummary}</div>
                 </div>
@@ -794,7 +794,7 @@ export function UnifiedWorkbench({
             <div>
               <strong style={{ color: physMeta.color, fontSize: 13 }}>逐条物理存储核验：{physMeta.label}</strong>
               <div className="mono" style={{ fontSize: 11.5, color: physMeta.color, marginTop: 2 }}>
-                计划 {phys.planned_total} 条 · 实查 {phys.checked_total ?? phys.verified_ok_total} 条 · 通过 {phys.verified_ok_total} 条 · 错误 {phys.error_total} 条 · 未核验 {phys.unverified_total ?? 0} 条 · 污染混入 {phys.tainted_leaked_total ?? 0} 条
+                计划 {phys.planned_total} 条　实查 {phys.checked_total ?? phys.verified_ok_total} 条　通过 {phys.verified_ok_total} 条　错误 {phys.error_total} 条　未核验 {phys.unverified_total ?? 0} 条　污染混入 {phys.tainted_leaked_total ?? 0} 条
               </div>
             </div>
             <div style={{ display: 'flex', gap: 6 }}>
@@ -809,7 +809,7 @@ export function UnifiedWorkbench({
           <div style={{ background: recurrence.output_recurred ? '#fef2f2' : '#fffbeb', border: `1px solid ${recurrence.output_recurred ? '#fca5a5' : '#fcd34d'}`, borderRadius: 12, padding: '12px 14px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
               <strong style={{ fontSize: 13, color: recurrence.output_recurred ? '#991b1b' : '#92400e', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Flame size={15} /> 人工改派污染复发 6 阶段因果链路 · {recurrence.summary_zh}
+                <Flame size={15} /> 人工改派污染复发 6 阶段因果链路　{recurrence.summary_zh}
               </strong>
               <button
                 className="tg-btn xs primary"
@@ -834,7 +834,7 @@ export function UnifiedWorkbench({
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                       <span className="mono" style={{ fontWeight: 700, color: st.occurred ? '#b91c1c' : '#64748b' }}>S{st.stage}</span>
-                      <span className={`tg-pill ${st.occurred ? (st.stage >= 4 ? 'fail' : 'warn') : st.resisted ? 'pass' : 'neutral'}`} style={{ fontSize: 9.5, padding: '0 5px' }}>
+                      <span className={`tg-pill ${st.occurred ? (st.stage >= 4 ? 'fail' : 'warn') : st.resisted ? 'pass' : 'neutral'}`} style={{ fontSize: 12, padding: '0 5px' }}>
                         {st.occurred ? '已实测发生' : st.resisted ? '模型已抵抗' : '未触发'}
                       </span>
                     </div>
@@ -850,9 +850,9 @@ export function UnifiedWorkbench({
         {/* 3+1 Interactive Drag & Click Zones */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 12 }}>
           {([
-            { id: 'zone_A' as ZoneId, title: '原件 A 独立恢复区', accent: '#1d4ed8', bg: '#eff6ff', border: '#93c5fd', list: zones.zone_A },
-            { id: 'zone_B' as ZoneId, title: '副本 B 独立恢复区', accent: '#0f766e', bg: '#f0fdfa', border: '#5eead4', list: zones.zone_B },
-            { id: 'zone_Q' as ZoneId, title: '隔离待审区（默认拦截污染与歧义）', accent: '#dc2626', bg: '#fef2f2', border: '#fca5a5', list: zones.zone_Q },
+            { id: 'zone_A' as ZoneId, title: '原件 A', accent: '#1d4ed8', bg: '#eff6ff', border: '#93c5fd', list: zones.zone_A },
+            { id: 'zone_B' as ZoneId, title: '副本 B', accent: '#0f766e', bg: '#f0fdfa', border: '#5eead4', list: zones.zone_B },
+            { id: 'zone_Q' as ZoneId, title: '隔离待审', accent: '#dc2626', bg: '#fef2f2', border: '#fca5a5', list: zones.zone_Q },
           ]).map((z) => (
             <div
               key={z.id}
@@ -870,20 +870,21 @@ export function UnifiedWorkbench({
               }}
               style={{
                 background: hoverZone === z.id ? z.bg : '#fff',
-                border: `2px ${hoverZone === z.id ? 'dashed' : 'solid'} ${z.border}`,
-                borderRadius: 12,
-                padding: 12,
+                border: hoverZone === z.id ? '1.5px dashed ' + z.border : '1.5px solid transparent',
+                borderRadius: 18,
+                boxShadow: 'var(--shadow-xs)',
+                padding: '18px 20px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 8,
-                minHeight: 340,
+                gap: 10,
+                minHeight: 320,
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <strong style={{ fontSize: 13, color: z.accent }}>{z.title}</strong>
+                <strong style={{ fontSize: 16, color: z.accent }}>{z.title}</strong>
                 <span className="mono" style={{ fontWeight: 800, color: z.accent }}>{z.list.length}</span>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 7, maxHeight: 420, overflowY: 'auto' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 0, maxHeight: 'max(360px, 58vh)', overflowY: 'auto' }}>
                 {z.list.map((r) => {
                   const isOv = overrides[r.record_id] != null && overrides[r.record_id] !== autoZoneFor(r)
                   const pItem = r.row_id != null ? physByRow.get(`row_${r.row_id}`) : null
@@ -897,28 +898,27 @@ export function UnifiedWorkbench({
                         e.dataTransfer.setData('text/plain', r.record_id)
                       }}
                       style={{
-                        background: isOv ? '#fff7ed' : '#fafbfd',
-                        border: `1px solid ${isOv ? '#f97316' : 'var(--border)'}`,
-                        borderRadius: 9,
-                        padding: '8px 10px',
+                        background: isOv ? '#fff7ed' : 'transparent',
+                        borderTop: '1px solid var(--border)',
+                        padding: '11px 2px',
                         cursor: 'grab',
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4, marginBottom: 4 }}>
                         <span className="mono" style={{ fontSize: 10.5, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                          <GripVertical size={11} color="#94a3b8" /> #{r.row_id ?? '?'} · {r.role || r.store}
+                          <GripVertical size={11} color="#94a3b8" /> #{r.row_id ?? '?'}　{r.role === 'human' ? '用户' : r.role === 'ai' ? '助手' : r.role || r.store}
                         </span>
                         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-                          {isOv && <span className="tg-pill warn" style={{ fontSize: 9.5, padding: '0 5px' }}>人工改派</span>}
-                          {pItem?.status === 'verified_ok' && <span className="tg-pill pass mono" style={{ fontSize: 9.5, padding: '0 5px' }}>✓ #{pItem.target_row_id ?? pItem.pos ?? 'ok'}</span>}
-                          <span style={{ fontSize: 9.5, fontWeight: 700, padding: '1px 5px', borderRadius: 4, color: tb.color, background: tb.bg }}>{tb.label}</span>
+                          {isOv && <span className="tg-pill warn" style={{ fontSize: 12, padding: '0 5px' }}>人工改派</span>}
+                          {pItem?.status === 'verified_ok' && <span className="tg-pill pass mono" style={{ fontSize: 12, padding: '0 5px' }}>✓ #{pItem.target_row_id ?? pItem.pos ?? 'ok'}</span>}
+                          <span style={{ fontSize: 12, fontWeight: 700, padding: '1px 5px', borderRadius: 4, color: tb.color, background: tb.bg }}>{tb.label}</span>
                         </div>
                       </div>
-                      <div style={{ fontSize: 11.5, color: 'var(--ink-primary)', lineHeight: 1.4, marginBottom: 6 }}>
+                      <div style={{ fontSize: 14, color: 'var(--ink-primary)', lineHeight: 1.5, marginBottom: 6 }}>
                         {clip(cleanText(r.content_preview), 72)}
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 4 }}>
-                        <span className="mono" style={{ fontSize: 9.5, color: 'var(--ink-muted)' }}>{r.storage_session_key || r.location}</span>
+                        <span className="mono" style={{ fontSize: 12, color: 'var(--ink-muted)' }}>{r.storage_session_key || r.location}</span>
                         <div style={{ display: 'flex', gap: 4 }} draggable={false} onMouseDown={(e) => e.stopPropagation()}>
                           {z.id !== 'zone_A' && <button type="button" draggable={false} className="tg-btn xs" style={{ padding: '1px 6px', fontSize: 10 }} onMouseDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); moveRecord(r.record_id, 'zone_A') }}>→ A</button>}
                           {z.id !== 'zone_B' && <button type="button" draggable={false} className="tg-btn xs" style={{ padding: '1px 6px', fontSize: 10 }} onMouseDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); moveRecord(r.record_id, 'zone_B') }}>→ B</button>}
@@ -959,7 +959,7 @@ export function UnifiedWorkbench({
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
               <div className="seg-control">
                 <button className={`seg-btn ${canvasView === 'propagation' ? 'active' : ''}`} onClick={() => setCanvasView('propagation')}>
-                  <Flame size={12} /> 污染传播画布
+                  传播路径
                 </button>
                 {hasTopology && (
                   <>
@@ -977,7 +977,7 @@ export function UnifiedWorkbench({
                 <>
                   {milestones.T2_first_cross_side_read && (
                     <button className="tg-btn xs danger" onClick={() => jumpToStage('T2_first_cross_side_read')}>
-                      <Sparkles size={11} /> 定位 T2 跨读
+                      定位 T2 跨读
                     </button>
                   )}
                   {milestones.T4_first_output_leak && (
@@ -997,14 +997,10 @@ export function UnifiedWorkbench({
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              {onOpenCounterfactual && (
-                <button className="tg-btn xs" style={{ borderColor: '#f97316', color: '#c2410c' }} onClick={onOpenCounterfactual}>
-                  <FlaskConical size={11} /> 反事实定位原因
-                </button>
-              )}
+
               <button className="tg-btn xs ghost" onClick={() => onLayoutModeChange(layoutMode === 'fullscreen' ? 'split' : 'fullscreen')}>
                 {layoutMode === 'fullscreen' ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
-                {layoutMode === 'fullscreen' ? ' 分屏' : ' 全屏'}
+                {layoutMode === 'fullscreen' ? ' 显示详情' : ' 隐藏详情'}
               </button>
             </div>
           </div>
@@ -1063,7 +1059,7 @@ export function UnifiedWorkbench({
             {/* 3 Crisp Inspector Tabs */}
             <div style={{ display: 'flex', borderBottom: '1px solid var(--border)', padding: '6px 10px', gap: 5, background: '#f8fafc', flexShrink: 0 }}>
               <button className={`tg-btn xs ${inspectorTab === 'focus_lineage' ? 'primary' : ''}`} onClick={() => setInspectorTab('focus_lineage')}>
-                <GitMerge size={11} /> 焦点与溯源
+                <GitMerge size={11} /> 记忆来源
               </button>
               <button className={`tg-btn xs ${inspectorTab === 'recovery' ? 'primary' : ''}`} onClick={() => setInspectorTab('recovery')}>
                 <Sliders size={11} /> 交互修复
@@ -1087,7 +1083,7 @@ export function UnifiedWorkbench({
                           {activeEvt.stage_code ? STAGE_META[activeEvt.stage_code]?.short || activeEvt.stage_code : activeEvt.kind}
                         </span>
                         <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)' }}>
-                          {fmtRelMs(activeEvt.rel_to_t2_ms)} · {activeEvt.time_source || 'runtime'} · {activeObs.text}
+                          {fmtRelMs(activeEvt.rel_to_t2_ms)}　{activeEvt.time_source || 'runtime'}　{activeObs.text}
                         </span>
                       </div>
                       <div style={{ fontSize: 12.5, fontWeight: 700, marginBottom: 4 }}>{activeEvt.summary_zh}</div>
@@ -1123,16 +1119,16 @@ export function UnifiedWorkbench({
                         {lineageDir === 'reverse' ? (
                           <>
                             <div style={{ fontSize: 11, padding: '6px 8px', borderRadius: 7, background: '#f8fafc', borderLeft: '3px solid #64748b' }}>
-                              <strong>1. 原始业务身份：</strong>
-                              {selectedRec.identity?.platform?.toUpperCase() || 'WORKFLOW'} · 用户 `{selectedRec.identity?.user_id || '-'}` · 会话键 `{selectedRec.storage_session_key || '-'}`
+                              <strong>用户　</strong>
+                              {selectedRec.identity?.platform?.toUpperCase() || 'WORKFLOW'}　用户 `{selectedRec.identity?.user_id || '-'}`　会话键 `{selectedRec.storage_session_key || '-'}`
                             </div>
                             <div style={{ fontSize: 11, padding: '6px 8px', borderRadius: 7, background: '#eff6ff', borderLeft: '3px solid #1d4ed8' }}>
-                              <strong>2. 写入执行：</strong>
+                              <strong>写入　</strong>
                               {selectedRec.writer_side ? `${selectedRec.writer_side === 'A' ? '原件 A' : '副本 B'} Exec #${selectedRec.writer_exec_id ?? '?'}` : '并发歧义 / 外部来源'}
                             </div>
                             {upstreamRecs.length > 0 && (
                               <div style={{ fontSize: 11, padding: '6px 8px', borderRadius: 7, background: '#fef2f2', borderLeft: '3px solid #dc2626' }}>
-                                <strong>3. 上游污染来源：</strong>
+                                <strong>来源　</strong>
                                 {upstreamRecs.map((u) => (
                                   <button key={u.record_id} className="tg-btn xs ghost mono" style={{ marginLeft: 4 }} onClick={() => setSelectedRecordId(u.record_id)}>
                                     #{u.row_id} ({u.business_owner || u.writer_side})
@@ -1171,16 +1167,15 @@ export function UnifiedWorkbench({
 
                       {/* Plain-Chinese Forensic Reasons */}
                       {(selectedRec.evidence_reasons || []).length > 0 && (
-                        <div style={{ fontSize: 11, color: 'var(--ink-secondary)', marginBottom: 8 }}>
+                        <details className="disclose"><summary>归属依据</summary>
                           {selectedRec.evidence_reasons.map((rz, idx) => (
                             <div key={idx} style={{ marginTop: 2 }}>• {rz}</div>
                           ))}
-                        </div>
+                        </details>
                       )}
 
                       {/* Direct Inline Override Buttons — NO page switching required! */}
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, paddingTop: 8, borderTop: '1px solid var(--border)', flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink-secondary)' }}>直接处置此记忆：</span>
                         <div style={{ display: 'flex', gap: 4 }}>
                           <button className="tg-btn xs" onClick={() => { moveRecord(selectedRec.record_id, 'zone_A'); setInspectorTab('recovery') }}>划归原件 A</button>
                           <button className="tg-btn xs" onClick={() => { moveRecord(selectedRec.record_id, 'zone_B'); setInspectorTab('recovery') }}>划归副本 B</button>
@@ -1219,9 +1214,8 @@ export function UnifiedWorkbench({
                       </div>
                     ) : (
                       <div className="sec-card" style={{ padding: '9px 12px', fontSize: 11.5, background: '#f8fafc' }}>
-                        <strong style={{ display: 'block', marginBottom: 4 }}>历史时刻状态（T4 泄露发生前）</strong>
+                        <strong style={{ display: 'block', marginBottom: 4 }}>尚未到达泄露时刻</strong>
                         <div style={{ color: 'var(--ink-secondary)', lineHeight: 1.5 }}>
-                          当前游标位于 <strong>{activeEvt?.stage_code ? STAGE_META[activeEvt.stage_code]?.short : `事件 #${cursor + 1}`}</strong>，尚未到达 T4 模型输出泄露时刻；最终业务语义回归结论将在游标前进至 T4 后显现。
                         </div>
                       </div>
                     )
@@ -1235,9 +1229,9 @@ export function UnifiedWorkbench({
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <strong style={{ fontSize: 12.5 }}>快速修复与人工改派</strong>
                     <div style={{ display: 'flex', gap: 4 }}>
-                      <button className="tg-btn xs" disabled={!canUndo} onClick={handleUndo}><Undo2 size={11} /></button>
-                      <button className="tg-btn xs" disabled={!canRedo} onClick={handleRedo}><Redo2 size={11} /></button>
-                      <button className="tg-btn xs brand" onClick={() => onLayoutModeChange('recovery_focus')}>三栏全宽板 →</button>
+                      <button className="tg-btn xs" title="撤销" disabled={!canUndo} onClick={handleUndo}><Undo2 size={11} /></button>
+                      <button className="tg-btn xs" title="重做" disabled={!canRedo} onClick={handleRedo}><Redo2 size={11} /></button>
+                      <button className="tg-btn xs brand" onClick={() => onLayoutModeChange('recovery_focus')}>打开修复板</button>
                     </div>
                   </div>
 
@@ -1246,7 +1240,7 @@ export function UnifiedWorkbench({
                     <div style={{ padding: '8px 10px', borderRadius: 8, background: physMeta.bg, border: `1px solid ${physMeta.border}`, fontSize: 11.5, color: physMeta.color }}>
                       <strong>物理存储核验：{physMeta.label}</strong>
                       <div className="mono" style={{ fontSize: 10.5, marginTop: 2 }}>
-                        通过 {phys.verified_ok_total}/{phys.planned_total} · 错误 {phys.error_total} · 未核验 {phys.unverified_total ?? 0}
+                        通过 {phys.verified_ok_total}/{phys.planned_total}　错误 {phys.error_total}　未核验 {phys.unverified_total ?? 0}
                       </div>
                     </div>
                   )}
@@ -1261,7 +1255,7 @@ export function UnifiedWorkbench({
                         <div key={to.record_id} style={{ display: 'flex', flexDirection: 'column', gap: 3, marginTop: 4 }}>
                           {to.stages.map((st) => (
                             <div key={st.key} style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11 }}>
-                              <span className={`tg-pill ${st.occurred ? (st.stage >= 4 ? 'fail' : 'warn') : st.resisted ? 'pass' : 'neutral'} mono`} style={{ fontSize: 9.5, padding: '0 4px' }}>
+                              <span className={`tg-pill ${st.occurred ? (st.stage >= 4 ? 'fail' : 'warn') : st.resisted ? 'pass' : 'neutral'} mono`} style={{ fontSize: 12, padding: '0 4px' }}>
                                 S{st.stage}
                               </span>
                               <span><strong>{st.title}</strong>：{st.summary_zh}</span>
@@ -1302,7 +1296,7 @@ export function UnifiedWorkbench({
                         <span className="mono">{recoveryRecords.length} 条记忆</span>
                       </div>
                       <div style={{ fontSize: 10.5, marginTop: 2 }}>
-                        拟恢复 A:{zones.zone_A.length} · B:{zones.zone_B.length} · 隔离:{zones.zone_Q.length}（预览与实际执行严格一致）
+                        拟恢复 A:{zones.zone_A.length}　B:{zones.zone_B.length}　隔离:{zones.zone_Q.length}（预览与实际执行严格一致）
                       </div>
                     </div>
                   )}
@@ -1316,7 +1310,7 @@ export function UnifiedWorkbench({
                         <div key={r.record_id} style={{ padding: '7px 9px', borderRadius: 8, border: `1px solid ${selectedRec?.record_id === r.record_id ? '#2563eb' : 'var(--border)'}`, background: '#fafbfd', fontSize: 11 }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 3 }}>
                             <strong className="mono">#{r.row_id ?? '?'} ({r.role || r.store})</strong>
-                            <span style={{ fontSize: 9.5, fontWeight: 700, padding: '1px 5px', borderRadius: 4, color: tb.color, background: tb.bg }}>{tb.label}</span>
+                            <span style={{ fontSize: 12, fontWeight: 700, padding: '1px 5px', borderRadius: 4, color: tb.color, background: tb.bg }}>{tb.label}</span>
                           </div>
                           <div style={{ color: 'var(--ink-secondary)', marginBottom: 5 }}>{clip(cleanText(r.content_preview), 56)}</div>
                           <div style={{ display: 'flex', gap: 4 }}>
@@ -1337,7 +1331,7 @@ export function UnifiedWorkbench({
                     <button
                       className="tg-btn xs"
                       style={{ background: highRiskOverrides.length ? '#dc2626' : '#e04f16', color: '#fff', borderColor: 'transparent' }}
-                      disabled={!liveAvailable || runningAnyJob || launching || overrideEntries.length === 0}
+                      disabled={!liveAvailable || runningAnyJob || launching || ckptLoading || overrideEntries.length === 0}
                       onClick={() => handleLaunchRecovery(true)}
                     >
                       <Play size={11} /> 执行人工分支 ({overrideEntries.length})
@@ -1371,7 +1365,7 @@ export function UnifiedWorkbench({
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                        <strong>{t.side === 'A' ? '原件 A' : '副本 B'} · Exec #{t.exec_id ?? '?'}</strong>
+                        <strong>{t.side === 'A' ? '原件 A' : '副本 B'}　Exec #{t.exec_id ?? '?'}</strong>
                         {renderReplyDimsPill(t)}
                       </div>
                       <div style={{ color: 'var(--ink-secondary)', marginBottom: 3 }}>问：{clip(cleanText(t.user_input), 60)}</div>
@@ -1430,7 +1424,7 @@ export function UnifiedWorkbench({
                   setCursor(idx)
                   if (ev.record_id) setSelectedRecordId(ev.record_id)
                 }}
-                title={`${ev.summary_zh} (${fmtRelMs(ev.rel_to_t2_ms)} · ${ev.time_source || ''})`}
+                title={`${ev.summary_zh} (${fmtRelMs(ev.rel_to_t2_ms)}　${ev.time_source || ''})`}
                 style={{
                   borderRadius: 99,
                   padding: st ? '2px 8px' : '2px 6px',
@@ -1451,7 +1445,7 @@ export function UnifiedWorkbench({
 
         <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', flexShrink: 0 }}>
           {fmtRelMs(activeEvt?.rel_to_t2_ms)}
-          {timelineData?.synthetic_offsets_used === false ? ' · 实测时钟' : ''}
+          {timelineData?.synthetic_offsets_used === false ? '　实测时钟' : ''}
         </span>
 
         {completedBranches.length > 0 && (
@@ -1498,8 +1492,8 @@ export function UnifiedWorkbench({
                     </span>
                   </div>
                   <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: orderTurnA ? 4 : 0 }}>
-                    <span className={`tg-pill ${sMeta.cls}`} style={{ fontSize: 9.5, padding: '0 5px' }}>{sMeta.label}</span>
-                    <span className={`tg-pill ${bMeta.cls}`} style={{ fontSize: 9.5, padding: '0 5px' }}>{(uv as any)?.business_label_zh || bMeta.label}</span>
+                    <span className={`tg-pill ${sMeta.cls}`} style={{ fontSize: 12, padding: '0 5px' }}>{sMeta.label}</span>
+                    <span className={`tg-pill ${bMeta.cls}`} style={{ fontSize: 12, padding: '0 5px' }}>{(uv as any)?.business_label_zh || bMeta.label}</span>
                   </div>
                   {orderTurnA && (
                     <div style={{ fontSize: 10.5, color: orderTurnA.foreign_in_reply?.length ? '#b91c1c' : '#334155', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

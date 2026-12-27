@@ -14,7 +14,6 @@ import {
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
   Trash2,
   Upload,
 } from 'lucide-react'
@@ -60,6 +59,8 @@ export function WorkflowImportStudio({
   const [wfBJson, setWfBJson] = useState<Record<string, any> | null>(null)
   const [fileAName, setFileAName] = useState('')
   const [fileBName, setFileBName] = useState('')
+  const [pasteSide, setPasteSide] = useState<string | null>(null)
+  const [jsonText, setJsonText] = useState('')
 
   const [experimentId, setExperimentId] = useState<string | null>(null)
   const [analysis, setAnalysis] = useState<GenericWorkflowAnalysis | null>(null)
@@ -115,7 +116,7 @@ export function WorkflowImportStudio({
       reader.readAsText(file, 'utf-8')
     })
 
-  const handleAnalyze = async (nextA?: Record<string, any>, nextB?: Record<string, any> | null) => {
+  const handleAnalyze = async (nextA?: Record<string, any>, nextB?: Record<string, any> | null, sourceName = fileAName) => {
     const a = nextA || wfAJson
     const b = nextB !== undefined ? nextB : importMode === 'pair' ? wfBJson : null
     if (!a) return
@@ -125,12 +126,12 @@ export function WorkflowImportStudio({
     setSelectedNodeName(null)
     setStepsEditedManually(false)
     try {
-      const wfTitle = title.trim() || String(a.name || fileAName.replace(/\.json$/i, '') || '自定义 n8n 工作流')
+      const wfTitle = title.trim() || String(a.name || sourceName.replace(/\.json$/i, '') || '自定义 n8n 工作流')
       const res = await api.importStudio({
         title: wfTitle,
         workflow_a: a,
         workflow_b: b,
-        name_a: fileAName || a.name || '原件 A',
+        name_a: sourceName || a.name || '原件 A',
         name_b: b ? fileBName || b.name || '副本 B' : undefined,
       })
       setExperimentId(res.experiment_id)
@@ -225,7 +226,7 @@ export function WorkflowImportStudio({
       ...prev,
       {
         step_id: `custom_${n}`,
-        title: `第${n}轮 · 自定义验证`,
+        title: `第${n}轮　自定义验证`,
         phase_tag: 'followup_verify',
         kind: 'followup_shared',
         session_id: sessionId,
@@ -248,7 +249,7 @@ export function WorkflowImportStudio({
       if (customJsonTextB.trim()) customB = JSON.parse(customJsonTextB)
 
       const res = await api.runGenericExperiment(experimentId, {
-        title: title.trim() || `${analysis.workflow_name} · 隔离实机实验`,
+        title: title.trim() || `${analysis.workflow_name}　隔离实机实验`,
         // Only send explicit steps if user manually edited the step list; otherwise backend builds fresh steps from message_a/b/pref_a/b/session_id!
         steps: stepsEditedManually ? steps : null,
         resource_policies: rules,
@@ -266,7 +267,7 @@ export function WorkflowImportStudio({
       })
       onLiveJobStarted(res.job)
     } catch (e: any) {
-      setError(e?.message || '启动隔离实机实验失败')
+      setError(e?.message || '运行隔离实验失败')
     } finally {
       setLaunching(false)
     }
@@ -301,7 +302,7 @@ export function WorkflowImportStudio({
           </button>
           <BrandLogo size={23} onClick={onBackHome} />
           <span style={{ color: 'var(--border-strong)' }}>|</span>
-          <strong style={{ fontSize: 13.5 }}>工作流理解与输入适配工作台</strong>
+          <strong style={{ fontSize: 13.5 }}>新建实验</strong>
           {analysis && (
             <span className={`tg-pill ${analysis.executable ? 'pass' : 'warn'}`}>
               {analysis.executable ? '可实机隔离运行' : '仅静态分析（含受限节点）'}
@@ -312,124 +313,78 @@ export function WorkflowImportStudio({
         <div className="topbar-right">
           {experimentId && (
             <button className="tg-btn sm" onClick={() => onOpenExperiment(experimentId)}>
-              直接查看静态分析工作台 <ArrowRight size={12} />
+              查看静态分析 <ArrowRight size={12} />
             </button>
           )}
         </div>
       </header>
 
-      {/* Clean 6-Step Primary Journey Strip */}
-      <div className="workflow-stepper">
-        {[
-          { num: '01', lbl: '导入工作流', active: !analysis, done: Boolean(analysis) },
-          { num: '02', lbl: '理解业务与输入', active: Boolean(analysis) && rightTab === 'input', done: Boolean(analysis) },
-          { num: '03', lbl: '准备实验与规则', active: Boolean(analysis) && rightTab !== 'input', done: Boolean(analysis) },
-          { num: '04', lbl: '实时推演', active: false, done: false },
-          { num: '05', lbl: '修复对比', active: false, done: false },
-          { num: '06', lbl: '导出交付', active: false, done: false },
-        ].map((s, i) => (
-          <div key={s.num} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <button
-              className={`workflow-step-pill ${s.active ? 'active' : s.done ? 'done' : ''}`}
-              onClick={() => {
-                if (s.num === '02' && analysis) setRightTab('input')
-                if (s.num === '03' && analysis) setRightTab('resources')
-              }}
-              style={{ cursor: analysis && (s.num === '02' || s.num === '03') ? 'pointer' : 'default' }}
-            >
-              <span className="mono">{s.num}</span> {s.lbl}
-            </button>
-            {i < 5 && <span className="workflow-step-arrow">→</span>}
-          </div>
-        ))}
-      </div>
-
-      {/* Split MiroFish-style Workspace: Dominant Left Topology Canvas + Focused Right Business Understanding Studio */}
-      <div className="studio-body" style={{ display: 'grid', gridTemplateColumns: 'minmax(500px, 1.15fr) minmax(440px, 0.95fr)', minHeight: 0, flex: 1, overflow: 'hidden' }}>
-        {/* LEFT PANE: Compact Upload Bar + Live Interactive Workflow Topology Canvas */}
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0, borderRight: '1px solid var(--border)', background: '#fafbfc' }}>
-          {/* Compact Top Upload Strip */}
-          <div style={{ padding: '12px 16px', background: '#fff', borderBottom: '1px solid var(--border)', flexShrink: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <div className="seg-control">
-                  <button className={`seg-btn ${importMode === 'single' ? 'active' : ''}`} onClick={() => setImportMode('single')}>
-                    单工作流自动克隆
-                  </button>
-                  <button className={`seg-btn ${importMode === 'pair' ? 'active' : ''}`} onClick={() => setImportMode('pair')}>
-                    原件 + 副本成对上传
-                  </button>
-                </div>
-
-                <input
-                  ref={fileARef}
-                  type="file"
-                  accept=".json"
-                  style={{ display: 'none' }}
-                  onChange={async (e) => {
-                    const f = e.target.files?.[0]
-                    if (!f) return
-                    try {
-                      const obj = await readJsonFile(f)
-                      setWfAJson(obj)
-                      setFileAName(f.name)
-                      setTitle('')
-                      if (importMode === 'single') handleAnalyze(obj, null)
-                    } catch {
-                      setError('文件不是有效的 JSON 格式')
-                    }
-                  }}
-                />
-                <button className="tg-btn sm primary" onClick={() => fileARef.current?.click()} disabled={parsing}>
-                  <Upload size={13} /> {fileAName ? `已选: ${fileAName}` : importMode === 'single' ? '选择 n8n 工作流 JSON' : '选择原件 A'}
-                </button>
-
-                {importMode === 'pair' && (
-                  <>
-                    <input
-                      ref={fileBRef}
-                      type="file"
-                      accept=".json"
-                      style={{ display: 'none' }}
-                      onChange={async (e) => {
-                        const f = e.target.files?.[0]
-                        if (!f) return
-                        try {
-                          const obj = await readJsonFile(f)
-                          setWfBJson(obj)
-                          setFileBName(f.name)
-                          if (wfAJson) handleAnalyze(wfAJson, obj)
-                        } catch {
-                          setError('副本文件不是有效的 JSON 格式')
-                        }
-                      }}
-                    />
-                    <button className="tg-btn sm" onClick={() => fileBRef.current?.click()} disabled={parsing}>
-                      <Upload size={13} /> {fileBName ? `副本: ${fileBName}` : '选择副本 B'}
-                    </button>
-                  </>
-                )}
-              </div>
-
-              {wfAJson && (
-                <input
-                  className="tg-input"
-                  style={{ width: 200, padding: '5px 9px', fontSize: 12 }}
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="实验标题（可选）"
-                />
-              )}
+      {!analysis ? (
+        <main className="import-start">
+          <section className="import-sheet">
+            <h1>导入工作流</h1>
+            <p>请使用脱敏的 n8n 工作流。</p>
+            <div className="seg-control">
+              {(['single', 'pair'] as const).map(m => <button key={m} disabled={parsing} aria-pressed={importMode === m}
+                className={'seg-btn ' + (importMode === m ? 'active' : '')}
+                onClick={() => {
+                  if (importMode !== m) { setImportMode(m); setFileAName(''); setFileBName(''); setWfAJson(null); setWfBJson(null); setError(null); setPasteSide(null); setJsonText('') }
+                }}>{m === 'single' ? '自动创建副本' : '已有原件和副本'}</button>)}
             </div>
-
-            {error && (
-              <div style={{ marginTop: 8, padding: '6px 10px', borderRadius: 7, background: '#fef2f2', border: '1px solid #fca5a5', color: '#dc2626', fontSize: 12 }}>
-                <AlertTriangle size={13} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-                {error}
-              </div>
-            )}
+            <div className="file-slots">
+              {(importMode === 'pair' ? ['A','B'] : ['A']).map(side => {
+                const ref = side === 'A' ? fileARef : fileBRef
+                const filename = side === 'A' ? fileAName : fileBName
+                const choose = async (file?: File) => {
+                  if (!file || parsing) return
+                  setError(null)
+                  setParsing(true)
+                  try {
+                    const obj = await readJsonFile(file)
+                    if (!Array.isArray(obj?.nodes)) throw new Error()
+                    setPasteSide(null)
+                    setJsonText('')
+                    if (side === 'A') { setWfAJson(obj); setFileAName(file.name) }
+                    else { setWfBJson(obj); setFileBName(file.name) }
+                    if (importMode === 'single') await handleAnalyze(obj, null, file.name)
+                  } catch { setError('请选择包含节点列表的 n8n 工作流 JSON 文件。') }
+                  finally { setParsing(false) }
+                }
+                return <div key={side}>
+                  <input ref={ref} type="file" hidden accept=".json,application/json" onChange={e => { choose(e.target.files?.[0]); e.target.value = '' }}/>
+                  {pasteSide === side ? <div className="paste-workflow">
+                    <textarea autoFocus className="tg-textarea" aria-label={'工作流 JSON ' + side} placeholder="粘贴从 n8n 复制的工作流 JSON" spellCheck={false} value={jsonText} onChange={e => setJsonText(e.target.value)}/>
+                    <div className="button-row">
+                      <button className="link-action" disabled={parsing} onClick={() => { setPasteSide(null); setJsonText(''); setError(null) }}>取消</button>
+                      <button className="tg-btn primary" disabled={parsing || !jsonText.trim()} onClick={() => choose(new File([jsonText], 'workflow-' + side + '.json', {type:'application/json'}))}>读取工作流</button>
+                    </div>
+                  </div> : <>
+                  <button className="drop-file" disabled={parsing} onClick={() => ref.current?.click()}
+                    onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); choose(e.dataTransfer.files[0]) }}>
+                    <FileJson size={40} strokeWidth={1.4}/>
+                    <strong>{filename || (importMode === 'single' ? '将 JSON 文件拖到这里' : side === 'A' ? '原件 A' : '副本 B')}</strong>
+                    <span>{parsing ? '正在解析…' : filename ? '更换文件' : '选择文件'}</span>
+                  </button>
+                  <button className="link-action paste-link" disabled={parsing} onClick={() => { setPasteSide(side); setJsonText(''); setError(null) }}>粘贴 JSON{importMode === 'pair' && ' ' + side}</button>
+                  </>}
+                </div>
+              })}
+            </div>
+            {error && <p role="alert">{error}</p>}
+            {importMode === 'pair' && <button className="tg-btn primary" disabled={parsing || !!pasteSide || !wfAJson || !wfBJson} onClick={() => handleAnalyze()}>检查这两份工作流</button>}
+          </section>
+        </main>
+      ) : (
+      <div className="studio-body" style={{ display: 'grid', gridTemplateColumns: 'minmax(420px, 1fr) minmax(500px, 1fr)', minHeight: 0, flex: 1, overflow: 'hidden' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0, borderRight: '1px solid var(--border)', background: 'var(--bg-subtle)' }}>
+          <div className="import-files">
+            <input className="tg-input" value={title} onChange={e => setTitle(e.target.value)} placeholder={fileAName + (fileBName ? ' / ' + fileBName : '')} aria-label="实验标题"/>
+            <button disabled={launching} className="link-action" onClick={() => {
+              setAnalysis(null); setExperimentId(null); setWfAJson(null); setWfBJson(null); setFileAName(''); setFileBName('')
+              setTitle(''); setError(null); setRightTab('input'); setRulesSavedMsg(null); setPayloadErr(null)
+            }}>重新选择</button>
           </div>
-
+          {error && <div className="import-error" role="alert">{error}</div>}
           {/* Dominant Real Workflow Topology Canvas */}
           {topology && topology.nodes.length > 0 ? (
             <WorkflowTopologyGraph
@@ -463,46 +418,7 @@ export function WorkflowImportStudio({
                 </div>
               }
             />
-          ) : (
-            <div
-              onClick={() => fileARef.current?.click()}
-              style={{
-                flex: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: 40,
-                textAlign: 'center',
-                cursor: 'pointer',
-              }}
-            >
-              <div
-                style={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: 16,
-                  background: '#fff',
-                  border: '1.5px dashed var(--border-strong)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: 16,
-                }}
-              >
-                <FileJson size={28} color="#e04f16" />
-              </div>
-              <div style={{ fontSize: 17, fontWeight: 750, color: 'var(--ink-primary)', marginBottom: 8 }}>
-                拖拽或点击上传任意 n8n 工作流 JSON
-              </div>
-              <div style={{ fontSize: 13, color: 'var(--ink-secondary)', maxWidth: 460, lineHeight: 1.65, marginBottom: 18 }}>
-                ForkManta 将立即在左侧展开真实节点拓扑，自动推断业务入口类型（Telegram / Slack / WhatsApp / Webhook / Chat）、IF 路由约束、字段依赖与隐藏共享存储。
-              </div>
-              <span className="tg-btn brand">
-                <Upload size={14} /> {parsing ? '正在解析拓扑与字段依赖…' : '选择工作流文件开始分析'}
-              </span>
-            </div>
-          )}
+          ) : <p className="empty">没有可显示的拓扑节点</p>}
 
           {/* Compact Bottom Service & Boundary Bar */}
           {analysis && (
@@ -525,7 +441,7 @@ export function WorkflowImportStudio({
                 <strong>{analysis.executable ? '安全边界通过' : '安全边界拦截'}</strong>
                 <span style={{ color: 'var(--ink-secondary)' }}>
                   {analysis.executable
-                    ? `${analysis.archetype_info.label_zh} · 原生 ${analysis.node_summary.native} / 适配 ${analysis.node_summary.adaptable} / 旁路 ${analysis.node_summary.stubbed}`
+                    ? `${analysis.archetype_info.label_zh}　原生 ${analysis.node_summary.native} / 适配 ${analysis.node_summary.adaptable} / 旁路 ${analysis.node_summary.stubbed}`
                     : analysis.block_reasons[0] || '包含未审查代码节点或暂不支持的外部存储'}
                 </span>
               </div>
@@ -546,43 +462,28 @@ export function WorkflowImportStudio({
           {analysis && (
             <div className="wb-tabs">
               <button className={`wb-tab ${rightTab === 'input' ? 'active' : ''}`} onClick={() => setRightTab('input')}>
-                <Sparkles size={12} /> 01 业务理解与输入
+                业务输入
                 {inputSchema && <span className="tg-pill agent-a mono" style={{ padding: '0 6px', fontSize: 10 }}>{inputSchema.fields.length} 字段</span>}
               </button>
               <button className={`wb-tab ${rightTab === 'resources' ? 'active' : ''}`} onClick={() => setRightTab('resources')}>
-                <Database size={12} /> 02 共享资源规则
+                共享规则
                 <span className={`tg-pill ${analysis.resource_rules.length > 0 ? 'fail' : 'neutral'} mono`} style={{ padding: '0 6px', fontSize: 10 }}>
                   {analysis.resource_rules.length}
                 </span>
               </button>
               <button className={`wb-tab ${rightTab === 'steps' ? 'active' : ''}`} onClick={() => setRightTab('steps')}>
-                <GitBranch size={12} /> 03 多轮时序 ({steps.length})
+                对话顺序 ({steps.length})
               </button>
             </div>
           )}
 
           <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '16px 18px' }}>
-            {!analysis ? (
-              <div className="sec-card" style={{ padding: '32px 22px', textAlign: 'center', color: 'var(--ink-muted)' }}>
-                <Sparkles size={28} color="#e04f16" style={{ opacity: 0.7, marginBottom: 10 }} />
-                <div style={{ fontSize: 14.5, fontWeight: 750, color: 'var(--ink-primary)', marginBottom: 6 }}>
-                  通用业务输入自动推断引擎 (v0.9.0)
-                </div>
-                <div style={{ fontSize: 12.5, lineHeight: 1.7, maxWidth: 420, margin: '0 auto' }}>
-                  上传工作流后，右侧将自动列出入口事件结构、表达式字段依赖（支持与左侧拓扑双向联动高亮）、IF/Switch 路由约束，以及可直接修改并预览的真实业务输入表单。
-                </div>
-              </div>
-            ) : rightTab === 'input' ? (
+            {rightTab === 'input' ? (
               <>
                 {/* Inferred Entry & Routing Constraints */}
                 {inputSchema && (
-                  <div className="sec-card" style={{ background: '#fafbfd' }}>
-                    <div className="sec-card-head">
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                        <Sparkles size={14} color="var(--brand)" /> 业务入口与自动推断字段
-                      </span>
-                      <span className="tg-pill brand">{inputSchema.entry_label_zh || inputSchema.platform}</span>
-                    </div>
+                  <details className="disclose sec-card" open={!!selectedNodeName}>
+                    <summary>入口与路由　{inputSchema.entry_label_zh || inputSchema.platform}</summary>
 
                     <div style={{ fontSize: 12, color: 'var(--ink-secondary)', marginBottom: 10 }}>
                       入口节点 <code>{inputSchema.entry_node || '未命名'}</code>（{inputSchema.platform} / {inputSchema.envelope}），
@@ -593,9 +494,6 @@ export function WorkflowImportStudio({
                     {/* Bidirectional Clickable Field Chips */}
                     {inputSchema.fields.length > 0 && (
                       <div style={{ marginBottom: 10 }}>
-                        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--ink-muted)', marginBottom: 5 }}>
-                          点击任意推断字段，在左侧拓扑中高亮依赖节点{selectedNodeName ? `（当前节点 ${selectedNodeName} 的依赖字段已标橙）` : ''}：
-                        </div>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                           {inputSchema.fields.map((f) => {
                             const active = selectedFieldPath === f.path
@@ -608,13 +506,10 @@ export function WorkflowImportStudio({
                                   setSelectedFieldPath(active ? null : f.path)
                                   setSelectedNodeName(null)
                                 }}
-                                title={`用途: ${f.label_zh} · 被节点使用: ${(f.dependent_nodes || []).join(', ') || '入口载荷'}`}
+                                title={`用途: ${f.label_zh}　被节点使用: ${(f.dependent_nodes || []).join(', ') || '入口载荷'}`}
                                 style={{ fontFamily: 'var(--font-mono)', fontSize: 11 }}
                               >
                                 {f.path}
-                                <span style={{ opacity: 0.75, fontFamily: 'var(--font-sans)', fontSize: 10.5 }}>
-                                  · {f.role}
-                                </span>
                               </button>
                             )
                           })}
@@ -626,7 +521,7 @@ export function WorkflowImportStudio({
                     {inputSchema.routing_constraints.length > 0 && (
                       <div style={{ padding: '7px 10px', borderRadius: 7, background: '#fff', border: '1px solid var(--border)', fontSize: 11.5 }}>
                         <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: 4 }}>
-                          自动识别的 IF / Switch 路由约束（保留原逻辑，不绕过）：
+                          路由条件
                         </div>
                         {inputSchema.routing_constraints.map((c, idx) => (
                           <div key={idx} className="mono" style={{ color: '#475569', fontSize: 11, marginTop: 2 }}>
@@ -635,19 +530,19 @@ export function WorkflowImportStudio({
                         ))}
                       </div>
                     )}
-                  </div>
+                  </details>
                 )}
 
                 {/* Simple Editable Business Input Form */}
                 <div className="sec-card">
                   <div className="sec-card-head">
-                    <span>业务输入与并发参数（你的修改会直接生效）</span>
-                    <span className="tg-pill pass" style={{ fontSize: 10 }}>优先级高于默认模板</span>
+                    <span>会话与消息</span>
+
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginBottom: 10 }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: 11, fontWeight: 700, marginBottom: 3 }}>共享会话 / 线程 ID</label>
+                      <label style={{ display: 'block', fontSize: 11, fontWeight: 700, marginBottom: 3 }}>会话 ID</label>
                       <input className="tg-input mono" style={{ fontSize: 12 }} value={sessionId} onChange={(e) => setSessionId(e.target.value)} />
                     </div>
                     <div>
@@ -666,22 +561,22 @@ export function WorkflowImportStudio({
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 8 }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'var(--agent-a)', marginBottom: 3 }}>原件 A 关键业务消息</label>
+                      <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'var(--agent-a)', marginBottom: 3 }}>原件 A 消息</label>
                       <textarea className="tg-textarea" rows={2} style={{ fontSize: 12 }} value={messageA} onChange={(e) => setMessageA(e.target.value)} />
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'var(--agent-b)', marginBottom: 3 }}>副本 B 关键业务消息</label>
+                      <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'var(--agent-b)', marginBottom: 3 }}>副本 B 消息</label>
                       <textarea className="tg-textarea" rows={2} style={{ fontSize: 12 }} value={messageB} onChange={(e) => setMessageB(e.target.value)} />
                     </div>
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginBottom: 8 }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'var(--ink-secondary)', marginBottom: 3 }}>原件 A 正常历史偏好（留存验证）</label>
+                      <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'var(--ink-secondary)', marginBottom: 3 }}>A 的偏好</label>
                       <input className="tg-input" style={{ fontSize: 12 }} value={prefA} onChange={(e) => setPrefA(e.target.value)} />
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'var(--ink-secondary)', marginBottom: 3 }}>副本 B 正常历史偏好（留存验证）</label>
+                      <label style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'var(--ink-secondary)', marginBottom: 3 }}>B 的偏好</label>
                       <input className="tg-input" style={{ fontSize: 12 }} value={prefB} onChange={(e) => setPrefB(e.target.value)} />
                     </div>
                   </div>
@@ -693,10 +588,10 @@ export function WorkflowImportStudio({
                         checked={restartMode === 'n8n'}
                         onChange={(e) => setRestartMode(e.target.checked ? 'n8n' : 'none')}
                       />
-                      完成后执行真实 n8n 进程重启持久化复测
+                      重启 n8n 后复测
                     </label>
                     <button className="tg-btn xs ghost" onClick={() => setShowPayloadJson((v) => !v)}>
-                      <Code2 size={12} /> {showPayloadJson ? '收起原始事件 JSON' : '查看 / 自定义结构化载荷 JSON'}
+                      <Code2 size={12} /> {showPayloadJson ? '收起原始事件 JSON' : '请求内容'}
                     </button>
                   </div>
                 </div>
@@ -706,7 +601,7 @@ export function WorkflowImportStudio({
                   <div className="sec-card" style={{ background: '#f8fafc' }}>
                     <div className="sec-card-head">
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                        <Code2 size={13} /> 最终发送给原生入口的结构化事件载荷预览
+                        <Code2 size={13} /> 请求预览
                       </span>
                       <button className="tg-btn xs" onClick={refreshPayloadPreview} disabled={previewLoading}>
                         <RefreshCw size={11} /> 刷新预览
@@ -795,7 +690,7 @@ export function WorkflowImportStudio({
                             </select>
                           </div>
                           <div style={{ fontSize: 11.5, color: 'var(--ink-secondary)' }}>
-                            涉及节点：{r.nodes_a.join(', ') || '-'} · {r.rationale}
+                            涉及节点：{r.nodes_a.join(', ') || '-'}　{r.rationale}
                           </div>
                         </div>
                       ))}
@@ -806,7 +701,7 @@ export function WorkflowImportStudio({
                 {/* Node Safety Breakdown */}
                 <div className="sec-card">
                   <div className="sec-card-head">
-                    <span>全部节点安全边界审查 ({analysis.node_summary.total})</span>
+                    <span>节点检查 ({analysis.node_summary.total})</span>
                     <div style={{ display: 'flex', gap: 4 }}>
                       <span className="tg-pill pass">原生 {analysis.node_summary.native}</span>
                       <span className="tg-pill agent-a">适配 {analysis.node_summary.adaptable}</span>
@@ -849,7 +744,7 @@ export function WorkflowImportStudio({
               /* Step 03: Editable Multi-Turn Steps */
               <div className="sec-card">
                 <div className="sec-card-head">
-                  <span>多轮业务干扰与保留验证序列 ({steps.length} 轮)</span>
+                  <span>对话顺序 ({steps.length} 轮)</span>
                   <button className="tg-btn xs" onClick={addCustomStep}>
                     <Plus size={11} /> 新增轮次
                   </button>
@@ -905,29 +800,25 @@ export function WorkflowImportStudio({
               <div style={{ fontSize: 12, color: 'var(--ink-secondary)' }}>
                 {analysis.executable
                   ? liveAvailable
-                    ? '原件逻辑与 IF 路由已完整保留，点击右侧即可在隔离沙盘执行真实双副本实验。'
-                    : '本地隔离运行时未就绪，可先进入静态分析工作台。'
-                  : '包含受限节点，为保护本机安全已自动锁定为静态分析与差异预览模式。'}
+                    ? '可能产生模型费用'
+                    : '运行环境未就绪'
+                  : '含受限节点，仅可静态检查'}
               </div>
               <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
-                {experimentId && (
-                  <button className="tg-btn" onClick={() => onOpenExperiment(experimentId)}>
-                    静态工作台
-                  </button>
-                )}
                 <button
                   className="tg-btn brand"
                   disabled={!canRunLive || launching}
                   onClick={handleLaunchGenericLive}
                   title={!analysis.executable ? '存在安全拦截节点，无法实机执行' : !liveAvailable ? '隔离运行时未就绪' : '启动真实隔离实机实验'}
                 >
-                  <Play size={14} /> {launching ? '正在拉起隔离沙盘…' : '启动隔离实机实验'}
+                  <Play size={14} /> {launching ? '正在启动…' : '运行隔离实验'}
                 </button>
               </div>
             </div>
           )}
         </div>
       </div>
+      )}
     </div>
   )
 }

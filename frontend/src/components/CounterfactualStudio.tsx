@@ -25,7 +25,6 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sliders,
-  Sparkles,
   XCircle,
 } from 'lucide-react'
 import { api } from '../api/client'
@@ -43,12 +42,12 @@ interface CounterfactualStudioProps {
 }
 
 const EFF_PILL: Record<string, { label: string; cls: string }> = {
-  effective_fault_eliminated: { label: '有效 · 故障消失', cls: 'pass' },
-  effective_fault_persisted: { label: '有效 · 故障持续', cls: 'fail' },
-  storage_changed_unread: { label: '存储已变 · 未读取', cls: 'neutral' },
-  retrieval_changed_input_unchanged: { label: '检索变 · 输入未变', cls: 'warn' },
+  effective_fault_eliminated: { label: '有效　故障消失', cls: 'pass' },
+  effective_fault_persisted: { label: '有效　故障持续', cls: 'fail' },
+  storage_changed_unread: { label: '存储已变　未读取', cls: 'neutral' },
+  retrieval_changed_input_unchanged: { label: '检索变　输入未变', cls: 'warn' },
   ineffective_no_change: { label: '干预未生效', cls: 'warn' },
-  not_applicable: { label: '已跳过 · 不适用', cls: 'neutral' },
+  not_applicable: { label: '已跳过　不适用', cls: 'neutral' },
   same_fault_reproduced: { label: 'D0 同故障复现', cls: 'warn' },
   baseline_reproduced: { label: 'D0 原故障复现', cls: 'warn' },
   original_fault_disappeared: { label: 'D0 自行消失(波动)', cls: 'fail' },
@@ -260,7 +259,7 @@ export function CounterfactualStudio({
         <div style={{ minWidth: 260 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <strong style={{ fontSize: 15, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <FlaskConical size={16} color="#7c3aed" /> 反事实实验推演与三层最小安全修复
+              <FlaskConical size={16} color="#7c3aed" /> 反事实实验
             </strong>
             <span className="tg-pill neutral mono" style={{ fontSize: 10.5 }}>
               锁定节点：{study?.checkpoint?.checkpoint_file || candInfo?.checkpoint?.checkpoint_file || '自动识别'}
@@ -287,8 +286,8 @@ export function CounterfactualStudio({
             disabled={!liveAvailable || isRunning || runningAnyJob}
             onClick={() => handleRunStudy(true)}
           >
-            {isRunning ? <Loader2 size={14} className="spin" /> : <Sparkles size={14} />}
-            {isRunning ? `正在分析 (${activeJob?.completed_interventions ?? 0}/${activeJob?.budget ?? budget})` : (study ? '重新开始反事实实验' : '开始反事实实验')}
+            {isRunning ? <Loader2 size={14} className="spin" /> : <FlaskConical size={14} />}
+            {isRunning ? `分析中 (${activeJob?.completed_interventions ?? 0}/${activeJob?.budget ?? budget})` : (study ? '重新开始反事实实验' : '开始反事实实验')}
           </button>
           <button className="tg-btn sm" onClick={() => setShowProOptions((v) => !v)}>
             <Sliders size={12} /> {showProOptions ? '收起研究参数' : '研究参数'}
@@ -306,8 +305,8 @@ export function CounterfactualStudio({
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
             干预模式：
             <select className="tg-select" style={{ width: 'auto', padding: '3px 8px', fontSize: 11.5 }} value={mode} onChange={(e) => setMode(e.target.value as any)}>
-              <option value="pre_answer">模式一：回答前干预（重测当前业务问题）</option>
-              <option value="pre_propagation">模式二：传播前干预（污染前提前隔离并重演后续传播）</option>
+              <option value="pre_answer">回答前干预</option>
+              <option value="pre_propagation">传播前干预</option>
             </select>
           </label>
           <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -380,11 +379,11 @@ export function CounterfactualStudio({
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 8, fontSize: 11.5 }}>
             <div style={{ background: '#fff', padding: '8px 10px', borderRadius: 8, border: '1px solid #fecaca' }}>
               <strong style={{ color: '#991b1b' }}>保持共享重演 (D0)</strong>
-              <div>跨读：{prePropCmp.d0_shared?.cross_side_reads_count ?? 0} · 派生污染写回：{prePropCmp.d0_shared?.derived_tainted_writes_count ?? 0} · 上下文暴露：{prePropCmp.d0_shared?.context_contaminated ? '是' : '否'}</div>
+              <div>跨读：{prePropCmp.d0_shared?.cross_side_reads_count ?? 0}　派生污染写回：{prePropCmp.d0_shared?.derived_tainted_writes_count ?? 0}　上下文暴露：{prePropCmp.d0_shared?.context_contaminated ? '是' : '否'}</div>
             </div>
             <div style={{ background: '#fff', padding: '8px 10px', borderRadius: 8, border: '1px solid #86efac' }}>
               <strong style={{ color: '#065f46' }}>污染前提前隔离</strong>
-              <div>跨读：{prePropCmp.early_isolated?.cross_side_reads_count ?? 0} · 派生污染写回：{prePropCmp.early_isolated?.derived_tainted_writes_count ?? 0} · 上下文暴露：{prePropCmp.early_isolated?.context_contaminated ? '是' : '否'}</div>
+              <div>跨读：{prePropCmp.early_isolated?.cross_side_reads_count ?? 0}　派生污染写回：{prePropCmp.early_isolated?.derived_tainted_writes_count ?? 0}　上下文暴露：{prePropCmp.early_isolated?.context_contaminated ? '是' : '否'}</div>
             </div>
           </div>
         </div>
@@ -437,7 +436,7 @@ export function CounterfactualStudio({
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                 <strong style={{ fontSize: 13 }}>分层污染归因（按安全目标拆解）</strong>
                 <span className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)' }}>
-                  有效 {study.effective_interventions_count ?? study.interventions_executed} · 跳过 {study.skipped_noop_count ?? 0} · {study.total_chat_calls}次/{study.total_tokens}t
+                  有效 {study.effective_interventions_count ?? study.interventions_executed}　跳过 {study.skipped_noop_count ?? 0}　{study.total_chat_calls}次/{study.total_tokens}t
                 </span>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 11.5 }}>
@@ -456,7 +455,7 @@ export function CounterfactualStudio({
                 <div style={{ padding: '6px 9px', borderRadius: 7, background: '#f8fafc', border: '1px solid var(--border)' }}>
                   <strong style={{ color: '#475569' }}>无关对照 / 已跳过不适用：</strong>
                   <span className="mono" style={{ color: '#64748b' }}>
-                    排除 {study.ruled_out_candidates.length} · 不适用 {(study.not_applicable_candidates || []).length}
+                    排除 {study.ruled_out_candidates.length}　不适用 {(study.not_applicable_candidates || []).length}
                   </span>
                 </div>
               </div>
@@ -467,7 +466,7 @@ export function CounterfactualStudio({
           {study && (
             <div className="sec-card" style={{ padding: '12px 13px', borderColor: '#86efac', background: '#f8fffb' }}>
               <strong style={{ fontSize: 13, color: '#065f46', display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
-                <ShieldCheck size={15} color="#059669" /> 三层修复目标对照与实机核验回填
+                <ShieldCheck size={15} color="#059669" /> 修复目标
               </strong>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
                 {tierRows.map((tr) => {
@@ -485,7 +484,7 @@ export function CounterfactualStudio({
                         <strong style={{ color: tr.accent }}>{tr.title}</strong>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
                           <span className={`tg-pill ${!tr.data ? 'neutral' : verStatus === 'verified_with_issues' ? 'fail' : isVerifiedPass ? 'pass' : 'warn'}`} style={{ fontSize: 9.5 }}>
-                            {!tr.data ? '未找到' : verStatus === 'verified_with_issues' ? '实机回填存在未通过项' : verified ? (tr.data?.verified_experiment_id ? '实机已回填通过' : '已实测') : '推荐候选 · 待执行'}
+                            {!tr.data ? '未找到' : verStatus === 'verified_with_issues' ? '实机回填存在未通过项' : verified ? (tr.data?.verified_experiment_id ? '实机已回填通过' : '已实测') : '推荐候选　待执行'}
                           </span>
                           {tr.data && (
                             <span
@@ -562,7 +561,7 @@ export function CounterfactualStudio({
                   onClick={() => handleApplyRepair('minimal_security')}
                 >
                   <ShieldCheck size={13} />
-                  {study.recommended_security_repair?.verified_experiment_id ? '重新执行推荐安全最小修复' : '执行推荐安全最小修复并验证'}
+                  {study.recommended_security_repair?.verified_experiment_id ? '重新执行推荐安全最小修复' : '修复并验证'}
                 </button>
                 {study.minimal_context_fix && !study.recommended_security_repair?.same_as_minimal_context_fix && (
                   <button
@@ -581,7 +580,7 @@ export function CounterfactualStudio({
                   {appliedRepairs.map((ar) => (
                     <div key={ar.applied_id || ar.executed_experiment_id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginTop: 4 }}>
                       <span style={{ color: '#334155' }}>
-                        {ar.title} · <span className="mono">{ar.executed_experiment_id}</span>
+                        {ar.title}　<span className="mono">{ar.executed_experiment_id}</span>
                       </span>
                       <button className="tg-btn xs ghost" onClick={() => onOpenExperiment(String(ar.executed_experiment_id))}>
                         打开 <ArrowRight size={10} />
@@ -638,7 +637,7 @@ export function CounterfactualStudio({
                       </td>
                       <td><span className={`tg-pill ${ep.cls}`} style={{ fontSize: 10 }}>{ep.label}</span></td>
                       <td className="mono" style={{ fontSize: 10.5 }}>
-                        库:{eff.storage_changed ? '✓' : '—'} · 检:{eff.retrieval_changed ? '✓' : '—'} · 输:{eff.model_input_changed ? '✓' : '—'}
+                        库:{eff.storage_changed ? '✓' : '—'}　检:{eff.retrieval_changed ? '✓' : '—'}　输:{eff.model_input_changed ? '✓' : '—'}
                       </td>
                       <td style={{ maxWidth: 200, color: iv.fault_eliminated ? '#065f46' : '#991b1b', fontWeight: 600 }}>
                         {iv.skipped_noop ? '已跳过（未消耗调用）' : cleanText(iv.representative_reply || '—')}
@@ -682,7 +681,7 @@ export function CounterfactualStudio({
         {showTable && showProOptions && allCandidates.length > 0 && (
           <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--border)' }}>
             <div style={{ fontSize: 11.5, fontWeight: 700, marginBottom: 6, color: 'var(--ink-secondary)' }}>
-              专业候选勾选（取消勾选可缩小反事实搜索范围）：
+              候选记忆
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 6 }}>
               {allCandidates.map((c) => {
@@ -696,7 +695,7 @@ export function CounterfactualStudio({
                       style={{ marginTop: 2 }}
                     />
                     <div style={{ minWidth: 0 }}>
-                      <strong className="mono">#{c.row_id ?? '?'} · {c.business_owner || c.taint_status}</strong>
+                      <strong className="mono">#{c.row_id ?? '?'}　{c.business_owner || c.taint_status}</strong>
                       {c.in_target_store === false && <span className="tg-pill neutral" style={{ fontSize: 9, marginLeft: 4 }}>不在目标库</span>}
                       <div style={{ color: 'var(--ink-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {cleanText(c.content_preview)}

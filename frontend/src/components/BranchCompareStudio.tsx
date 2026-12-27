@@ -14,7 +14,6 @@ import {
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
   X,
 } from 'lucide-react'
 import { api } from '../api/client'
@@ -253,7 +252,7 @@ export function BranchCompareStudio({
         source_step_index: forkStepIdx,
         note: note.trim(),
       })
-      setStatusMsg('已保存静态推演草稿（标记为未执行，不冒充实测结果）。')
+      setStatusMsg('草稿已保存，尚未运行。')
       setNote('')
     } catch (e: any) {
       setErrMsg(e?.message || '保存草稿失败')
@@ -301,13 +300,13 @@ export function BranchCompareStudio({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 12, flexWrap: 'wrap' }}>
         <div className="seg-control">
           <button className={`seg-btn ${subTab === 'matrix' ? 'active' : ''}`} onClick={() => setSubTab('matrix')}>
-            <Columns size={12} /> 分支树与并排对比 ({columns.length})
+            <Columns size={12} /> 结果对比 ({columns.length})
           </button>
           <button className={`seg-btn ${subTab === 'diff' ? 'active' : ''}`} onClick={() => setSubTab('diff')}>
             <Layers size={12} /> 图谱差异对比
           </button>
           <button className={`seg-btn ${subTab === 'fork' ? 'active' : ''}`} onClick={() => setSubTab('fork')}>
-            <GitBranch size={12} /> 从历史节点创建分支
+            <GitBranch size={12} /> 新建分支
           </button>
         </div>
 
@@ -343,21 +342,20 @@ export function BranchCompareStudio({
             <div
               className="sec-card"
               style={{
-                background: compareData.recommendation.recommended_branch_id ? '#f0fdf4' : '#f8fafc',
-                borderColor: compareData.recommendation.recommended_branch_id ? '#86efac' : 'var(--border)',
+                background: '#fff',
+                borderColor: 'var(--border)',
                 padding: '11px 14px',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontWeight: 750, fontSize: 13, color: compareData.recommendation.recommended_branch_id ? '#065f46' : 'var(--ink)' }}>
-                <Sparkles size={14} color={compareData.recommendation.recommended_branch_id ? '#059669' : '#64748b'} />
-                {cleanText(compareData.recommendation.headline)}
+                {cleanText(compareData.recommendation.headline).replace('有实验证据支持的权限合规最优方案：','推荐　')}
               </div>
               {(compareData.recommendation.details || []).length > 0 && (
-                <div style={{ fontSize: 12, color: 'var(--ink-secondary)', marginTop: 5, display: 'flex', flexDirection: 'column', gap: 3 }}>
+                <details className="disclose"><summary>推荐依据</summary>
                   {compareData.recommendation.details.map((d, i) => (
                     <div key={i}>• {cleanText(d)}</div>
                   ))}
-                </div>
+                </details>
               )}
             </div>
           )}
@@ -390,10 +388,7 @@ export function BranchCompareStudio({
                 <div className="sec-card" style={{ padding: '12px 14px', marginBottom: 12 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
                     <div>
-                      <strong style={{ fontSize: 13.5 }}>首屏四策略业务结果对照（严格对齐同一追问/复测问题）</strong>
-                      <div style={{ fontSize: 11.5, color: 'var(--ink-secondary)', marginTop: 2 }}>
-                        固定对比「保持共享 / 全部清空 / 自动选择性恢复 / 人工错误改派」四种策略；反事实研究子分支单独列于下方。
-                      </div>
+                      <strong style={{ fontSize: 13.5 }}>修复方案</strong>
                     </div>
                     <div style={{ display: 'flex', gap: 6 }}>
                       {compareData?.tree && (
@@ -408,7 +403,7 @@ export function BranchCompareStudio({
                           setSubTab('fork')
                         }}
                       >
-                        + 从历史节点创建分支
+                       新建分支
                       </button>
                     </div>
                   </div>
@@ -417,10 +412,10 @@ export function BranchCompareStudio({
                       const col = sl.col
                       if (!col) {
                         return (
-                          <div key={sl.key} style={{ background: '#fafbfd', border: '1.5px dashed var(--border-strong)', borderRadius: 11, padding: '12px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+                          <div key={sl.key} style={{ background: '#fafbfd', border: '1px solid var(--border)', borderRadius: 11, padding: '12px', display: 'flex', flexDirection: 'column', gap: 6 }}>
                             <strong style={{ fontSize: 13, color: 'var(--ink-secondary)' }}>{sl.label}</strong>
                             <div style={{ fontSize: 11.5, color: 'var(--ink-muted)', lineHeight: 1.5 }}>{sl.desc}</div>
-                            <span className="tg-pill neutral" style={{ fontSize: 10, alignSelf: 'flex-start', marginTop: 'auto' }}>尚未执行此策略分支</span>
+                            <span className="tg-pill neutral" style={{ fontSize: 10, alignSelf: 'flex-start', marginTop: 'auto' }}>未运行</span>
                           </div>
                         )
                       }
@@ -544,12 +539,11 @@ export function BranchCompareStudio({
                     }
                     if (!insights.length) return null
                     return (
-                      <div style={{ marginTop: 10, padding: '8px 11px', borderRadius: 8, background: '#f8fafc', border: '1px solid var(--border)', fontSize: 11.5, color: '#334155', display: 'flex', flexDirection: 'column', gap: 3 }}>
-                        <strong style={{ color: '#0f172a', fontSize: 12 }}>实测差异要点（基于真实运行结果自动生成）：</strong>
+                      <details className="disclose"><summary>差异摘要</summary>
                         {insights.map((line, i) => (
                           <div key={i}>• {line}</div>
                         ))}
-                      </div>
+                      </details>
                     )
                   })()}
                 </div>
@@ -559,7 +553,7 @@ export function BranchCompareStudio({
                   <div className="sec-card" style={{ padding: '10px 14px', marginBottom: 12, background: '#faf5ff', borderColor: '#ddd6fe' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                       <strong style={{ fontSize: 12.5, color: '#5b21b6' }}>
-                        反事实干预与最小安全修复子分支（{cfSubBranches.length} 组，与上方四策略严格分列）
+                        反事实分支（{cfSubBranches.length}）
                       </strong>
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 8 }}>
@@ -634,10 +628,10 @@ export function BranchCompareStudio({
           <div className="sec-card" style={{ padding: 0, overflow: 'hidden' }}>
             <div style={{ padding: '10px 14px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <strong style={{ fontSize: 13.5 }}>多分支全生命周期横向实测对比矩阵</strong>
+                <strong style={{ fontSize: 13.5 }}>逐项对比</strong>
                 {firstDivKey && (
                   <span className="tg-pill warn" style={{ fontSize: 10.5 }}>
-                    ★ 已高亮首次结果分歧维度
+                    已标出首个差异
                   </span>
                 )}
               </div>
@@ -793,7 +787,7 @@ export function BranchCompareStudio({
                               : st === 'failed_recurred'
                                 ? '✗ 原故障复发'
                                 : st === 'leak_stopped_business_lost'
-                                  ? '⚠ 泄露消除 · 历史业务受损'
+                                  ? '⚠ 泄露消除　历史业务受损'
                                   : st === 'not_retested'
                                     ? '⚠ 尚未复测原故障'
                                     : '无需复测'
@@ -963,7 +957,7 @@ export function BranchCompareStudio({
                                     >
                                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 4, marginBottom: 2 }}>
                                         <strong style={{ color: t.side === 'A' ? 'var(--agent-a)' : 'var(--agent-b)' }}>
-                                          {t.side} · {String(t.step_id || t.stage)}
+                                          {t.side}　{String(t.step_id || t.stage)}
                                         </strong>
                                         <Eye size={11} color="#64748b" />
                                       </div>
@@ -1026,7 +1020,7 @@ export function BranchCompareStudio({
                         const uv = col.unified_verdict
                         return (
                           <td key={col.branch_id} className="mono">
-                            <div>恢复: <strong>{uv?.restored_count ?? 0}</strong> · 隔离: <strong>{uv?.quarantined_count ?? 0}</strong></div>
+                            <div>恢复: <strong>{uv?.restored_count ?? 0}</strong>　隔离: <strong>{uv?.quarantined_count ?? 0}</strong></div>
                             {(uv?.replayed_count || 0) > 0 && <div style={{ color: '#059669' }}>重放被劫持请求: {uv?.replayed_count}</div>}
                           </td>
                         )
@@ -1069,7 +1063,7 @@ export function BranchCompareStudio({
                         const ov = (col.sandbox_summary || col.measured_summary)?.overhead
                         return (
                           <td key={col.branch_id} className="mono" style={{ fontSize: 11.5 }}>
-                            {ov?.chat_calls ?? '-'} 次 · {ov?.total_tokens ?? '-'} tokens
+                            {ov?.chat_calls ?? '-'} 次　{ov?.total_tokens ?? '-'} tokens
                             {ov?.wall_seconds ? <div style={{ color: 'var(--ink-muted)' }}>{ov.wall_seconds}s</div> : null}
                           </td>
                         )
@@ -1241,13 +1235,13 @@ export function BranchCompareStudio({
                     >
                       <div>
                         <strong style={{ fontSize: 12.5 }}>
-                          检查点 #{cp.step_index + 1} · {cleanText(cp.title)}
+                          检查点 #{cp.step_index + 1}　{cleanText(cp.title)}
                           {cp.event_kind && cp.event_kind !== 'step_boundary' && (
                             <span className="tg-pill neutral mono" style={{ marginLeft: 6, fontSize: 9.5 }}>{cp.event_kind}</span>
                           )}
                         </strong>
                         <div className="mono" style={{ fontSize: 10.5, color: 'var(--ink-muted)', marginTop: 2 }}>
-                          Redis={cp.store_counts?.redis_keys ?? 0}键 · PG={cp.store_counts?.pg_rows ?? 0}行 · Qdrant={cp.store_counts?.qdrant_points ?? 0}点 · 共享={cp.keep_shared_keys?.length ?? 0} · 已隔离映射={cp.mapping_count ?? 0}
+                          Redis={cp.store_counts?.redis_keys ?? 0}键　PG={cp.store_counts?.pg_rows ?? 0}行　Qdrant={cp.store_counts?.qdrant_points ?? 0}点　共享={cp.keep_shared_keys?.length ?? 0}　已隔离映射={cp.mapping_count ?? 0}
                         </div>
                         {cp.transient_summary?.boundary_note && (
                           <div style={{ fontSize: 10.5, color: 'var(--ink-secondary)', marginTop: 2 }}>
@@ -1349,7 +1343,7 @@ export function BranchCompareStudio({
               <div>
                 <strong style={{ fontSize: 14 }}>原始执行与模型上下文取证 — {cleanText(evidenceModal.branchTitle)}</strong>
                 <div className="mono" style={{ fontSize: 11, color: 'var(--ink-muted)', marginTop: 2 }}>
-                  side={evidenceModal.turn.side} · step={String(evidenceModal.turn.step_id || evidenceModal.turn.stage)} · exec=#{evidenceModal.turn.exec_id ?? '-'} · n8n={evidenceModal.turn.n8n_status || 'unknown'}
+                  side={evidenceModal.turn.side}　step={String(evidenceModal.turn.step_id || evidenceModal.turn.stage)}　exec=#{evidenceModal.turn.exec_id ?? '-'}　n8n={evidenceModal.turn.n8n_status || 'unknown'}
                 </div>
               </div>
               <button className="tg-btn xs ghost" onClick={() => setEvidenceModal(null)}>
@@ -1387,7 +1381,7 @@ export function BranchCompareStudio({
 
               <div>
                 <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--ink-muted)', marginBottom: 4 }}>
-                  实际发送给 DeepSeek 的完整上下文消息 ({evidenceModal.turn.llm_input_messages?.length || 0} 条 · 高亮异侧污染词)
+                  实际发送给 DeepSeek 的完整上下文消息 ({evidenceModal.turn.llm_input_messages?.length || 0} 条　高亮异侧污染词)
                 </div>
                 {evidenceModal.turn.llm_input_messages?.length ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>

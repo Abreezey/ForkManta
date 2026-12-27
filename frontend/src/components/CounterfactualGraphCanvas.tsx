@@ -13,8 +13,8 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Background,
-  BackgroundVariant,
+
+
   Controls,
   Handle,
   MarkerType,
@@ -115,17 +115,17 @@ function CfCardNode({ data, selected }: NodeProps) {
     badgeText = ok ? '实机修复与重启通过' : '已实机执行(待核查)'
   } else if (d.skipped_noop || d.effectiveness_status === 'not_applicable') {
     border = '#94a3b8'
-    bg = '#f8fafc'
+    bg = '#f5f5f7'
     badgeBg = '#f1f5f9'
     badgeColor = '#64748b'
-    badgeText = '已跳过 · 不适用'
+    badgeText = '已跳过　不适用'
   } else if (kind === 'repair_tier') {
     const isSec = d.repair_tier === 'minimal_security'
     border = isSec ? '#059669' : d.repair_tier === 'minimal_context' ? '#0d9488' : '#2563eb'
     bg = isSec ? '#f0fdf4' : '#ffffff'
     badgeBg = d.execution_verified ? '#dcfce7' : '#fef3c7'
     badgeColor = d.execution_verified ? '#065f46' : '#92400e'
-    badgeText = d.execution_verified ? '已实机核验' : '推荐候选 · 待执行'
+    badgeText = d.execution_verified ? '已实机核验' : '推荐候选　待执行'
   } else if (d.fault_eliminated && d.context_clean && d.permission_compliant) {
     border = '#059669'
     bg = '#f0fdf4'
@@ -149,7 +149,7 @@ function CfCardNode({ data, selected }: NodeProps) {
     bg = '#fff5f5'
     badgeBg = '#fee2e2'
     badgeColor = '#b91c1c'
-    badgeText = d.effectiveness_status === 'storage_changed_unread' ? '存储已变 · 未读取' : '故障持续'
+    badgeText = d.effectiveness_status === 'storage_changed_unread' ? '存储已变　未读取' : '故障持续'
   }
 
   const roleBadge = d.impact_role ? IMPACT_ROLE_BADGE[d.impact_role] : null
@@ -313,7 +313,7 @@ export function CounterfactualGraphCanvas({
           data: {
             id: nid,
             kind: idx === steps.length - 1 ? 'running' : 'checkpoint',
-            title: `步骤 #${idx + 1} · ${ev.stage === 'no_intervention_control' ? 'D0 对照' : '反事实分支'}`,
+            title: `步骤 #${idx + 1}　${ev.stage === 'no_intervention_control' ? 'D0 对照' : '反事实分支'}`,
             subtitle: ev.label,
           },
         })
@@ -377,7 +377,7 @@ export function CounterfactualGraphCanvas({
             source: anchor.id,
             target: tn.id,
             kind: isSec ? 'success' : 'planned_repair',
-            label: (tn.repair_tier === 'minimal_fault' || tn.repair_tier === 'minimal_business') ? '改动 1 步 · 业务正确' : tn.repair_tier === 'minimal_context' ? '上下文干净' : isSec ? '推荐 · 权限全合规' : '修复候选',
+            label: (tn.repair_tier === 'minimal_fault' || tn.repair_tier === 'minimal_business') ? '改动 1 步　业务正确' : tn.repair_tier === 'minimal_context' ? '上下文干净' : isSec ? '推荐　权限全合规' : '修复候选',
           })
         }
         const secTier = l2.find((n) => n.repair_tier === 'minimal_security') || l2[l2.length - 1]
@@ -495,7 +495,7 @@ export function CounterfactualGraphCanvas({
         style={{
           padding: '9px 12px',
           borderBottom: '1px solid var(--border)',
-          background: '#f8fafc',
+          background: '#f5f5f7',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -514,7 +514,7 @@ export function CounterfactualGraphCanvas({
               onClick={() => setViewMode('decision')}
               title="聚焦 D0 复现、关键影响来源、三层修复与实机回填验证节点"
             >
-              <Sparkles size={11} /> 修复决策图
+              修复决策图
             </button>
             <button
               className={`seg-btn ${viewMode === 'parallel' ? 'active' : ''}`}
@@ -594,7 +594,6 @@ export function CounterfactualGraphCanvas({
               if (eid) onOpenExperiment(String(eid))
             }}
           >
-            <Background variant={BackgroundVariant.Dots} gap={20} size={1.2} color="#cbd5e1" />
             <Controls showInteractive={false} />
             <MiniMap
               nodeColor={(n) => {
@@ -612,15 +611,6 @@ export function CounterfactualGraphCanvas({
         )}
       </div>
 
-      {/* Footer Hint Bar */}
-      <div style={{ padding: '6px 12px', borderTop: '1px solid var(--border)', background: '#fff', fontSize: 11, color: 'var(--ink-muted)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
-        <span>
-          {viewMode === 'decision'
-            ? '修复决策图：聚焦 D0 确认、致错/暴露/越权关键来源、三层修复与实机回填结果（切换「实验关系图」查看全部并行兄弟分支）'
-            : '实验关系图：全部并行兄弟分支均真实派生自同一历史检查点，单击查看明细，双击直达对应实验页'}
-        </span>
-        <span className="mono">{nodes.length} 节点 · {edges.length} 连线</span>
-      </div>
     </div>
   )
 }

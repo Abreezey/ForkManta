@@ -22,6 +22,13 @@ const STATUS_CN: Record<string, string> = {
   NOT_VERIFIED: '尚未验证',
 }
 
+const reasonLabels: Record<string, string> = {
+  'No physical store isolation audit recorded': '没有独立的存储隔离审计记录。',
+  'No attribution evaluation or ground_truth_audit.json present': '未获取可用于独立核验的归属评估或真值。',
+  'Recovery receipts reconciled, but independent clean-set ground truth is absent': '恢复回执一致，缺少独立标注的正常记忆清单。',
+  'No post-remediation business tasks found in results.json': 'results.json 中没有独立的修复后业务任务记录。',
+}
+
 export function Step5Verification({ detail }: Props) {
   const [selectedCheck, setSelectedCheck] = useState<any | null>(null)
   const ver = detail.verification
@@ -31,10 +38,10 @@ export function Step5Verification({ detail }: Props) {
   const restartInfo = detail.restart_info
 
   const dimCards = [
-    { key: 'security', title: '安全性 Security', data: dims.security, summary: `物理泄露=${dims.security.store_leaks ?? '-'} · 探询泄露=${dims.security.probe_leaks ?? '-'} · 污染误恢复=${dims.security.polluted_wrongly_restored ?? '-'}` },
-    { key: 'attribution', title: '来源归属 Attribution', data: dims.attribution, summary: dims.attribution.independent_ground_truth ? `写入方=${dims.attribution.writer_accuracy} · 执行=${dims.attribution.exec_accuracy} · 误归属=${dims.attribution.misattributed_objects ?? 0}` : '缺少独立存储层真值审计' },
-    { key: 'recovery', title: '恢复完整性 Recovery', data: dims.recovery, summary: `实盘落库=${dims.recovery.applied_total ?? '-'}/${dims.recovery.planned_total ?? '-'} · 漂移中止=${dims.recovery.aborted_mutated ?? 0} · 过期跳过=${dims.recovery.skipped_expired_or_missing ?? 0}` },
-    { key: 'business', title: '正常业务能力 Business', data: dims.business, summary: `修复后=${dims.business.fixed_strict ?? '-'} · 冷重启后=${dims.business.restart_strict ?? '-'} · 先验=${dims.business.prior_pass ?? '-'}` },
+    { key: 'security', title: '存储与探询安全', data: dims.security, summary: `物理泄露=${dims.security.store_leaks ?? '-'}　探询泄露=${dims.security.probe_leaks ?? '-'}　污染误恢复=${dims.security.polluted_wrongly_restored ?? '-'}` },
+    { key: 'attribution', title: '来源归属', data: dims.attribution, summary: dims.attribution.independent_ground_truth ? `写入方=${dims.attribution.writer_accuracy}　执行=${dims.attribution.exec_accuracy}　误归属=${dims.attribution.misattributed_objects ?? 0}` : '缺少独立存储层真值审计' },
+    { key: 'recovery', title: '恢复完整性', data: dims.recovery, summary: `实盘落库=${dims.recovery.applied_total ?? '-'}/${dims.recovery.planned_total ?? '-'}　漂移中止=${dims.recovery.aborted_mutated ?? 0}　过期跳过=${dims.recovery.skipped_expired_or_missing ?? 0}` },
+    { key: 'business', title: '正常业务', data: dims.business, summary: `修复后=${dims.business.fixed_strict ?? '-'}　冷重启后=${dims.business.restart_strict ?? '-'}　先验=${dims.business.prior_pass ?? '-'}` },
   ]
 
   const checks: any[] = dims.business?.checks || []
@@ -44,10 +51,7 @@ export function Step5Verification({ detail }: Props) {
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
         <div>
-          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>四维独立验证与业务回归结果</h3>
-          <p style={{ margin: '3px 0 0', fontSize: 12.5, color: 'var(--ink-secondary)' }}>
-            直接从原始回复、工具调用与恢复回执重算，分维独立呈现，绝不用综合 PASS 掩盖局部失败或缺失证据。
-          </p>
+          <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>回归核验</h3>
         </div>
         <div style={{ display: 'flex', gap: 6 }}>
           <a className="tg-btn sm" href={api.exportUrl(detail.summary.id, 'markdown')} target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
@@ -62,7 +66,7 @@ export function Step5Verification({ detail }: Props) {
       {/* Unified Lifecycle Verdict Bar (Synced 1:1 with CLI / SDK / Compare Matrix) */}
       {detail.unified_verdict && (
         <div className="wb-card" style={{ background: '#f8fafc' }}>
-          <div className="wb-card-title">全生命周期统一结果语义 (forkmanta.verdict/v1)</div>
+          <div className="wb-card-title">本次实验结论</div>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
             <span className={`tg-pill ${safetyPillMeta(detail.unified_verdict.safety_verdict).cls}`}>
               安全: {safetyPillMeta(detail.unified_verdict.safety_verdict).label}
@@ -83,7 +87,9 @@ export function Step5Verification({ detail }: Props) {
         </div>
       )}
 
-      {/* 4 Independent Dimension Cards */}
+      <h3 className="review-head">独立核验
+        <span className={'tg-badge ' + statusClass(ver.overall_status)}>{STATUS_CN[ver.overall_status] || ver.overall_status}</span>
+      </h3>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 14 }}>
         {dimCards.map((c) => (
           <div key={c.key} className="wb-card" style={{ marginBottom: 0 }}>
@@ -94,7 +100,7 @@ export function Step5Verification({ detail }: Props) {
             <div className="mono" style={{ fontSize: 11, color: 'var(--ink-secondary)', marginBottom: 4 }}>{c.summary}</div>
             {(c.data?.reasons || []).map((r: string, i: number) => (
               <div key={i} style={{ fontSize: 11.5, color: c.data?.status === 'FAIL' ? 'var(--danger)' : '#92400e', marginTop: 3 }}>
-                • {r}
+                {reasonLabels[r] || r}
               </div>
             ))}
           </div>
@@ -130,7 +136,7 @@ export function Step5Verification({ detail }: Props) {
       {(checks.length > 0 || probes.length > 0) && (
         <div className="wb-card">
           <div className="wb-card-title">
-            <span>逐项业务回归与污染防复发核验（点击查看原始回复证据）</span>
+            <span>业务问答</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 240, overflowY: 'auto' }}>
             {checks.map((ch, idx) => (
