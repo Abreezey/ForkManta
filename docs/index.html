@@ -11,57 +11,98 @@
 <meta property="og:image" content="https://abreezey.github.io/ForkManta/images/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/manta.svg">
-<link rel="stylesheet" href="lab.css">
-<script defer src="lab.js?v=2"></script>
+<link rel="stylesheet" href="lab.css?v=3">
+<script defer src="lab.js?v=3"></script>
 </head>
 <body>
-<header><nav>
-<a class="brand" href="#demo"><img src="images/manta-mark.svg" alt="">Fork<span>Manta</span></a>
-<a href="#demo" id="demoLink"></a>
-<a href="#check" id="checkLink"></a>
-<div class="spacer"></div>
-<button id="lang"></button>
-<a class="git" href="https://github.com/Abreezey/ForkManta">GitHub ↗</a>
-</nav></header>
-<main>
-<section id="demo">
-<div class="eyebrow"><i></i> n8n &nbsp; / &nbsp; PostgreSQL &nbsp; / &nbsp; DeepSeek V4.1 Flash</div>
-<h1 id="headline"></h1><p id="intro"></p>
-<div class="panel">
-<div class="label"><b id="case"></b><span id="recording"></span></div>
-<div class="map">
-<div class="people">
-<article><small id="a"></small><strong>Maple8462</strong></article>
-<article class="coral"><small id="b"></small><strong>Hazel3927</strong></article>
-</div>
-<svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true">
-<path class="stream" d="M0 45 C62 45 38 100 100 100"/>
-<path class="stream coral" d="M0 155 C62 155 38 100 100 100"/>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="checkmark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.8 12 2.9 2.9 5.8-6"/></symbol>
+  <symbol id="warning" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.8v6.5m0 3v.4"/></symbol>
+  <symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 6"/></symbol>
 </svg>
-<div class="records"><small id="focus"></small><div id="rows"></div></div>
-<svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path id="flow" class="stream" d="M0 100 H100"/></svg>
-<article id="result" aria-live="polite"><small id="answer"></small><strong id="order"></strong><span id="status"></span></article>
-</div>
-<div id="steps"></div>
-<div class="explain"><p id="why"></p><button class="primary" id="next"></button></div>
-</div>
-<div class="note"><span id="source"></span> <a id="report"></a></div>
-</section>
-<section id="check">
-<div class="eyebrow"><i></i> LOCAL JSON</div>
-<h2 id="checkTitle"></h2><p id="scope"></p>
-<div class="panel upload">
-<div class="actions"><label class="primary" for="files" id="choose"></label><input type="file" multiple accept=".json,application/json" id="files"><button id="sample"></button><button id="clear"></button></div>
-<p id="privacy"></p>
-<div id="findings" aria-live="polite"></div>
-</div>
-<p class="note" id="limits"></p>
-</section>
-<footer>
-<a id="install"></a>
-<a id="feedback" href="https://github.com/Abreezey/ForkManta/issues/new/choose"></a>
-<a id="mirror"></a>
-<span>ForkManta / MIT</span>
-</footer>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#"><img src="images/manta.svg" alt="" width="32" height="32">ForkManta</a>
+    <a href="#demo" id="demoLink"></a>
+    <a href="#check" id="checkLink"></a>
+    <button id="lang"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span id="language"></span></button>
+    <a class="git" href="https://github.com/Abreezey/ForkManta">GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+  </nav>
+</header>
+<main>
+  <section aria-labelledby="headline">
+    <div class="hero">
+      <div class="wrap">
+        <div class="copy">
+          <h1 id="headline"></h1>
+          <p id="intro"></p>
+          <a href="#check"><span id="try"></span><svg aria-hidden="true"><use href="#forward"/></svg></a>
+        </div>
+        <img class="art" src="images/manta-glass.webp" alt="" width="2172" height="724" fetchpriority="high">
+      </div>
+    </div>
+    <div class="wrap lab" id="demo">
+      <div class="heading">
+        <h2 id="case"></h2>
+        <a id="report"><span id="reportText"></span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="stage">
+        <div class="comparison">
+          <section class="conversation">
+            <div class="title"><h3 id="answer"></h3><span class="status" id="result"><svg aria-hidden="true"><use href="#checkmark"/></svg><span id="correct"></span></span></div>
+            <p class="meta" id="orders"></p>
+            <div class="bubble question" id="question"></div>
+            <div class="bubble reply"><span id="prefix"></span><strong id="order"></strong><span id="suffix"></span></div>
+          </section>
+          <section class="records">
+            <div class="title"><h3 id="focus"></h3><span class="status" id="risk"><svg aria-hidden="true"><use href="#warning"/></svg><span id="status"></span></span></div>
+            <ul id="rows">
+              <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V3l3 1.5L12 3l4 1.5L19 3v18l-3-1.5-4 1.5-4-1.5zM9 9h6m-6 5h4"/></svg></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 11.4c0 5-4.3 8.6-9.5 8.6a10 10 0 0 1-4.4-.9L3 21l1.4-4.5a7.6 7.6 0 0 1-2-5.1C2.4 6.8 6.7 3 12 3s9.5 3.8 9.5 8.4Z"/><path d="m8.5 11.5 2.3 2.3L15.5 9"/></svg></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 4.8v10.4L12 22l-9-4.8V6.8zM3 6.8l9 4.8 9-4.8M12 11.6V22M7.5 4.4l9 4.8v4"/></svg></li>
+            </ul>
+          </section>
+        </div>
+        <div class="controls">
+          <div id="steps" role="group" aria-labelledby="case"></div>
+          <button class="primary" id="next"><span id="nextText"></span><svg aria-hidden="true"><use href="#forward"/></svg></button>
+        </div>
+        <p id="why" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <p class="note" id="source"></p>
+    </div>
+  </section>
+  <section id="check" aria-labelledby="checkTitle">
+    <div class="wrap">
+      <div class="instructions">
+        <h2 id="checkTitle"></h2>
+        <p id="scope"></p>
+        <p class="note"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2"/></svg><span id="privacy"></span></p>
+      </div>
+      <div id="drop">
+        <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M20 4H9a3 3 0 0 0-3 3v18a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3V10L20 4v5a1 1 0 0 0 1 1h5M13 14c-4 0 0 5-4 5 4 0 0 5 4 5m6-10c4 0 0 5 4 5-4 0 0 5-4 5"/></svg>
+        <p id="drag"></p>
+        <div class="actions">
+          <button class="primary" id="choose"></button>
+          <input type="file" multiple accept=".json,application/json" id="files" hidden>
+          <button id="sample"></button>
+        </div>
+      </div>
+      <div class="results" hidden>
+        <div class="title"><h3 id="output"></h3><button id="clear"></button></div>
+        <div id="findings" aria-live="polite"></div>
+      </div>
+      <p class="note" id="limits"></p>
+    </div>
+  </section>
 </main>
-</body></html>
+<footer class="wrap">
+  <span>ForkManta / MIT</span>
+  <a id="install"></a>
+  <a id="feedback" href="https://github.com/Abreezey/ForkManta/issues/new/choose"></a>
+  <a id="mirror"></a>
+</footer>
+</body>
+</html>

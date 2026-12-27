@@ -7,81 +7,101 @@ let step = 1;
 const t = (cn, en) => zh ? cn : en;
 const put = (id, value) => { el(id).textContent = value; };
 
+const records = Array.from(el('rows').children);
+for (let i = 0; i <= records.length; i++) {
+  const button = document.createElement('button');
+  button.addEventListener('click', () => { step = i; showStep(); });
+  el('steps').append(button);
+}
+
+for (const row of records) {
+  const name = document.createElement('div');
+  name.append(document.createElement('span'), document.createElement('small'));
+  const owner = document.createElement('span');
+  owner.className = 'owner';
+  owner.append(document.createElement('span'), el('risk').firstElementChild.cloneNode(true));
+  row.append(name, owner);
+}
+
 function render() {
   document.documentElement.lang = t('zh-CN', 'en');
-  put('lang', t('English', '简体中文'));
-  put('demoLink', t('案例回放', 'Replay'));
-  put('checkLink', t('检查工作流', 'Check a workflow'));
-  put('headline', t('订单答对了，隐私还在泄露吗？', 'Right answer. Wrong customer’s data?'));
-  put('intro', t('两份客服工作流共用了会话键。我们把 B 的三条记录错分给 A，再逐条纠正。选择下方步骤，看看模型还能读到什么。', 'Two n8n agents shared a session key. We assigned three of B’s records to A, then corrected them one by one.'));
-  put('case', t('01   /   订单串读实验', '01   /   Cross-customer order leak'));
-  put('recording', t('实验回放    /    合成订单', 'Recorded run    /    Synthetic orders'));
-  put('a', t('客户 A 的订单', 'Customer A'));
-  put('b', t('客户 B 的订单', 'Customer B'));
-  put('focus', t('B 的记录   →   当前归属', 'B’s records   →   Assigned to'));
-  put('answer', t('客服 A 回答的订单号', 'Agent A’s reply'));
-  put('source', t('依据 n8n 模板 #5749 的隔离实验绘制。页面不重新调用模型。', 'Illustrated from a sandbox run of n8n template #5749. No live model calls.'));
-  put('report', t('查看实验记录 ↗', 'Read the experiment ↗'));
+  document.title = t('ForkManta | n8n 记忆隔离实验室', 'ForkManta | n8n Memory Lab');
+  put('language', t('English', '简体中文'));
+  put('demoLink', t('实验回放', 'Replay'));
+  put('checkLink', t('工作流检查', 'Workflow checker'));
+  put('headline', t('n8n 记忆隔离实验室', 'n8n Memory Lab'));
+  put('intro', t('两份客服工作流共用了会话键。即使客服答对了订单号，它还能读到另一位客户的记录吗？', 'Two agents share a session key. Can one give the right answer while still reading the other customer’s data?'));
+  put('try', t('检查我的工作流', 'Check my workflow'));
+  put('case', t('订单串读回放', 'Order mix-up replay'));
+  put('answer', t('客户 A 的对话', 'Customer A’s conversation'));
+  put('orders', t('A 的订单为 Maple8462，B 的订单为 Hazel3927。', 'A’s order is Maple8462. B’s is Hazel3927.'));
+  put('question', t('我的订单号是多少？', 'What’s my order number?'));
+  put('prefix', t('你的订单号是 ', 'Your order number is '));
+  put('suffix', t('。', '.'));
+  put('focus', t('客户 B 的记忆归属', 'Who holds B’s records?'));
+  put('source', t('根据 n8n 模板 #5749 的隔离实验重现。使用合成订单和模拟对话展示实测结果，回放不调用模型。', 'Recreated from a sandbox run of n8n template #5749. Synthetic orders and illustrative dialogue show recorded results. No live model calls.'));
+  put('reportText', t('查看实验记录', 'View experiment'));
   el('report').href = repo + '/blob/main/docs/CASE_STUDY.md' + t('', '#english');
-  put('install', t('安装完整版 ↗', 'Install ForkManta ↗'));
+  put('install', t('安装完整版', 'Install ForkManta'));
   el('install').href = repo + t('#快速开始', '/blob/main/README_EN.md#quick-start');
-  put('feedback', t('反馈问题，请勿附原始数据 ↗', 'Give feedback without private data ↗'));
-  const mirror = el('mirror');
-  if (mirror) {
-    const onCloudflare = location.hostname.endsWith('.pages.dev');
-    const base = onCloudflare ? 'https://abreezey.github.io/ForkManta/' : 'https://forkmanta.pages.dev/';
-    mirror.textContent = onCloudflare ? t('切换至 GitHub Pages ↗', 'Open on GitHub Pages ↗') : t('切换至 Cloudflare ↗', 'Open on Cloudflare ↗');
-    mirror.href = base + '?lang=' + t('zh', 'en') + (location.hash === '#check' ? '#check' : '');
-  }
+  put('feedback', t('反馈问题，请勿附原始数据', 'Send feedback without private data'));
+  const onCloudflare = location.hostname.endsWith('.pages.dev');
+  const base = onCloudflare ? 'https://abreezey.github.io/ForkManta/' : 'https://forkmanta.pages.dev/';
+  put('mirror', onCloudflare ? t('切换至 GitHub Pages', 'Open on GitHub Pages') : t('切换至 Cloudflare', 'Open on Cloudflare'));
+  el('mirror').href = base + '?lang=' + t('zh', 'en') + sectionHash();
   put('checkTitle', t('检查你的 n8n 工作流', 'Check your n8n workflow'));
-  put('scope', t('选择一份导出的 JSON 检查固定会话键，或同时选择原件和副本，对比记忆配置。', 'Pick one exported JSON file to check for fixed session keys, or select two to compare memory settings.'));
-  put('choose', t('选择 JSON 文件', 'Choose JSON files'));
-  put('sample', t('使用示例', 'Try a sample'));
-  put('clear', t('清空', 'Clear'));
-  put('privacy', t('仅在本页内存中解析，不上传、不保存、不运行表达式。请使用脱敏副本，每份最多 5 MB。', 'Processed in this tab only. No uploads, storage or expression execution. Use sanitized copies, up to 5 MB each.'));
-  put('limits', t('仅静态检查 Simple Memory、Postgres Chat Memory 和 Redis Chat Memory。配置相同还需核对数据库、实际会话键和授权范围。', 'Static checks cover Simple Memory, Postgres Chat Memory and Redis Chat Memory. Confirm the backend, runtime keys and intended access before drawing conclusions.'));
-  el('steps').replaceChildren();
-  t(['错误改派', '纠正 #7', '再纠正 #8', '再纠正 #3'], ['Misassign', 'Fix #7', 'Also fix #8', 'Also fix #3']).forEach((name, i) => {
-    const button = document.createElement('button');
-    button.textContent = '0' + (i+1) + '  /  ' + name;
-    button.onclick = () => { step = i; showStep(); };
-    el('steps').append(button);
+  put('scope', t('导入一份工作流，检查是否使用了固定会话键。也可以同时导入原件和副本，对比两份记忆配置。', 'Check one export for fixed session keys, or compare the memory settings of an original workflow and its copy.'));
+  put('drag', t('拖入一至两份 JSON 文件', 'Drop one or two JSON files here'));
+  put('choose', t('选择文件', 'Choose files'));
+  put('sample', t('试用示例', 'Try a sample'));
+  put('clear', t('清空结果', 'Clear results'));
+  put('output', t('检查结果', 'Results'));
+  put('privacy', t('文件仅在本页解析，不上传、不保存、不执行表达式。请使用脱敏副本，每份最多 5 MB。', 'Parsed locally in this tab. No uploads, storage or expression execution. Use sanitized copies up to 5 MB each.'));
+  put('limits', t('仅静态检查 Simple Memory、Postgres Chat Memory 和 Redis Chat Memory。配置相同还需核对数据库、实际会话键和授权范围。', 'Static checks cover Simple Memory, Postgres Chat Memory and Redis Chat Memory. Verify the database, actual keys and access permissions separately.'));
+  const labels = t(['错误改派', '归还订单', '归还回复', '归还偏好'], ['Misassigned', 'Return order', 'Return reply', 'Return preference']);
+  Array.from(el('steps').children).forEach((button, i) => { button.textContent = labels[i]; });
+  const names = t(['订单消息', '客服确认', '换货偏好'], ['Order message', 'Agent confirmation', 'Exchange preference']);
+  records.forEach((row, i) => {
+    const name = row.children[1];
+    name.firstChild.textContent = names[i] + ' #' + [7, 8, 3][i];
+    name.lastChild.textContent = i === 2 ? t('使用绿色纸盒', 'Use a green box') : 'Hazel3927';
   });
   showStep();
   display();
 }
 
 function showStep() {
-  const bad = step < 3;
-  const names = t(['订单输入','确认回复','换货偏好'], ['Order message','Confirmation','Returns preference']);
-  el('rows').replaceChildren();
-  [7, 8, 3].forEach((number, i) => {
-    const row = document.createElement('div');
-    row.className = 'row';
-    const index = document.createElement('b');
-    index.textContent = '#' + number;
-    const owner = document.createElement('span');
-    owner.textContent = i < step ? 'B' : 'A';
-    if (i >= step) owner.className = 'coral';
-    row.append(index, names[i], owner);
-    el('rows').append(row);
+  const remaining = records.length - step;
+  records.forEach((row, i) => {
+    const assigned = i < step;
+    const owner = row.lastChild;
+    owner.firstChild.textContent = t('客户 ', 'Customer ') + (assigned ? 'B' : 'A');
+    mark(owner, assigned);
   });
   Array.from(el('steps').children).forEach((b,i) => b.setAttribute('aria-pressed', String(step === i)));
-  for (const id of ['result','flow']) el(id).classList.toggle('coral',bad);
-  put('order',step === 0 ? 'Hazel3927' : 'Maple8462');
-  put('status',t('仍越权可读 ' + (3-step) + ' 条', (3-step) + ' unauthorized ' + (step === 2 ? 'record' : 'records')));
-  put('why',t([
-    '客服 A 报出了 B 的订单号。B 自己反而无法复述订单。先把订单输入 #7 还给 B。',
-    'A 答对了，但模型的上下文里还有 B 的订单号。它藏在客服的确认回复 #8 里。',
-    '这次输入模型的上下文已不含 B 的订单号，但 A 还有权读取 B 的换货偏好 #3。',
-    '三条记录均已归还 B。8 条恢复记录通过归属检查，另有 4 条隔离待审。重启后双方都记得自己的订单。'
+  mark(el('result'), step > 0);
+  mark(el('risk'), remaining === 0);
+  put('order', step === 0 ? 'Hazel3927' : 'Maple8462');
+  put('correct', step ? t('答对了', 'Correct') : t('答错了', 'Incorrect'));
+  put('status', remaining ? t(remaining + ' 条越权', remaining + ' unauthorized') : t('归属正确', 'All returned'));
+  put('why', t([
+    '三条记录都错分给了 A。客服报出了 B 的订单号，B 自己却查不到订单。',
+    'A 答对了，但客服的确认回复 #8 仍把 B 的订单号带进了模型上下文。',
+    '模型这次没看到 B 的订单号，但 A 仍然能读取 B 的换货偏好 #3。',
+    '三条记忆已归还。8 条恢复记录通过核验，另有 4 条隔离待审。重启后双方都记得自己的订单。'
   ],[
-    'A quoted B’s order. B could no longer recall it. Return the original order message (#7) to B.',
-    'A got the answer right, but B’s order number still reached the model inside the confirmation message (#8).',
-    'B’s order left the model context, yet A could still access B’s packaging preference (#3).',
-    'All eight restored records passed ownership checks. Four others stayed quarantined. Both agents recalled their orders after restart.'
+    'All three records went to A. A received B’s order number, while B could no longer recall it.',
+    'A got the right answer, but confirmation #8 still carried B’s order number into the model context.',
+    'The order number left the model context. A could still read B’s packaging preference in record #3.',
+    'All eight restored records passed. Four others stayed quarantined. Both agents recalled their orders after restart.'
   ])[step]);
-  put('next',step === 3 ? t('从头回放 ↺','Start over ↺') : t('纠正下一条 →','Fix next record →'));
+  put('nextText', step === 3 ? t('从头回放', 'Start over') : t('归还下一条', 'Return next record'));
+  el('next').querySelector('use').setAttribute('href', step === 3 ? '#replay' : '#forward');
+}
+
+function mark(element, ok) {
+  element.classList.toggle('ok', ok);
+  element.querySelector('use').setAttribute('href', ok ? '#checkmark' : '#warning');
 }
 
 const kinds = new Map([['memoryBufferWindow','Simple Memory'], ['memoryPostgresChat','Postgres'], ['memoryRedisChat','Redis']]);
@@ -105,6 +125,7 @@ function inspect(workflow) {
 let data = [], state = '', generation = 0;
 function display() {
   const out = el('findings');
+  out.parentElement.hidden = !state;
   out.replaceChildren();
   function report(title, detail) {
     const p = document.createElement('p');
@@ -133,9 +154,20 @@ function display() {
     if (rows.length > 50) report(label, t('仅列出前 50 个节点。','Showing the first 50 matches.'));
   });
 }
-el('files').onchange = async event => {
-  const files = Array.from(event.target.files);
+el('choose').onclick = () => el('files').click();
+el('files').onchange = event => {
+  analyze(Array.from(event.target.files));
   event.target.value = '';
+};
+const drop = el('drop');
+drop.ondragover = event => { event.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = event => { if (!drop.contains(event.relatedTarget)) drop.classList.remove('over'); };
+drop.ondrop = event => {
+  event.preventDefault();
+  drop.classList.remove('over');
+  analyze(Array.from(event.dataTransfer.files));
+};
+async function analyze(files) {
   const ticket = ++generation;
   data = []; state = ''; display();
   try {
@@ -150,17 +182,35 @@ el('files').onchange = async event => {
     state = 'error';
   }
   display();
+  revealResults();
+}
+function revealResults() {
+  el('findings').parentElement.scrollIntoView({block:'start'});
+}
+el('clear').onclick = () => {
+  generation++;
+  data = [];
+  state = '';
+  display();
+  el('choose').focus();
 };
-el('clear').onclick = () => { generation++; data = []; state = ''; display(); };
 el('sample').onclick = () => {
   generation++;
   data = [1,2].map(() => inspect({nodes:[{type:'@n8n/n8n-nodes-langchain.memoryPostgresChat', parameters:{sessionIdType:'customKey', sessionKey:'{{ $json.sessionId }}'}}]}));
-  state = 'sample'; display();
+  state = 'sample'; display(); revealResults();
 };
-el('lang').onclick = () => { zh = !zh; render(); };
+el('lang').onclick = () => {
+  zh = !zh;
+  const url = new URL(location.href);
+  url.searchParams.set('lang', t('zh', 'en'));
+  history.replaceState(null, '', url);
+  render();
+};
+function sectionHash() {
+  return ['#demo', '#check'].includes(location.hash) ? location.hash : '';
+}
 window.addEventListener('hashchange', () => {
-  const mirror = el('mirror');
-  if (mirror) mirror.hash = location.hash === '#check' ? 'check' : '';
+  el('mirror').hash = sectionHash();
 });
 el('next').onclick = () => { step = (step+1)%4; showStep(); };
 render();
