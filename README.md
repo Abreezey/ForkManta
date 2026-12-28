@@ -1,35 +1,37 @@
 <div align="center">
 
-<img src="docs/images/forkmanta.svg" width="100%" alt="ForkManta — n8n workflow security" />
+<img src="docs/images/manta-glass.webp" width="360" alt="" />
 
-**n8n AI Agent 记忆隔离实验台**<br>
-Trace and repair memory leaks between n8n workflow copies.
+# ForkManta
 
-[![ForkManta v1.0.0](docs/images/version.svg)](CHANGELOG.md) [![Python 3.11+](docs/images/python.svg)](pyproject.toml) [![MIT](docs/images/license.svg)](LICENSE)
+追踪 n8n 工作流副本之间的记忆串读，修复后在新环境中复测。
 
-**简体中文**　/　[English](README_EN.md)　｜　[本地体验](#快速开始)　/　[工作台导览](#工作台导览)　/　[实验报告](docs/CASE_STUDY.md)　/　[SDK](docs/SDK_API.md)
-
-[**在线回放**](https://abreezey.github.io/ForkManta/?lang=zh)　/　[**检查我的 n8n 工作流**](https://abreezey.github.io/ForkManta/?lang=zh#check)　/　[Cloudflare 备用站](https://forkmanta.pages.dev/?lang=zh)
+[English](README_EN.md)　/　[在线回放](https://abreezey.github.io/ForkManta/?lang=zh#demo)　/　[检查工作流](https://abreezey.github.io/ForkManta/?lang=zh#check)　/　[本地安装](#快速开始)　/　[SDK](docs/SDK_API.md)
 
 </div>
 
-## 客服答对了订单号，为什么还要继续修？
+[![传播溯源图中，原件 A 从共享的 PostgreSQL 聊天表读取了副本 B 的第 7 条记录](docs/images/desktop-trace.jpg)](docs/images/desktop-trace.jpg)
 
-你为第二家店复制了 n8n 客服工作流，换了入口，却沿用了同一个会话键。两个客服开始读取彼此的聊天记录。ForkManta 让你沿时间线查看模型读过的内容，从同一节点比较修复方案，再把修复后的工作流导入新环境验证。
+## 工作台导览
 
-> 在下面的实验中，纠正一条记忆就让客服 A 答对了订单号。此时，**A 仍能读取 B 的两条记录**，其中一条就包含 B 的订单号。
+在 [n8n 模板 #5749](https://n8n.io/workflows/5749-create-a-slack-ai-chatbot-with-threads-and-thinking-ui-using-openrouter-and-postgres/) 的隔离实验中，客服 A 把 B 的订单号 `Maple8452` 报给了自己的客户。沿时间线回看，A 在第 5 次执行时读到了 B 写入的第 7 条记录。
 
-[![ForkManta 实机截图，沿着时间线查看副本 B 的订单如何进入原件 A 的回答](docs/images/propagation.png)](docs/images/propagation.png)
+自动恢复保留了 8 条记忆，隔离了 4 条。复测时 A 回答 `Orchid6137`，B 回答 `Maple8452`。导出后在新环境重导，五层检查全部通过。
 
-## 一次串单，三种修复结果
+<details>
+<summary>查看修复前后对照和重导报告</summary>
 
-在 [n8n 社区模板 #5749](https://n8n.io/workflows/5749-create-a-slack-ai-chatbot-with-threads-and-thinking-ui-using-openrouter-and-postgres/) 的隔离实验中，我们要求两个客服副本的订单相互隔离，却让它们共用 PostgreSQL 聊天表和同一个会话键。分别写入两个合成订单后，我们向 A 追问。
+[![修复后两位客服分别答对了自己的订单号](docs/images/desktop-repair.jpg)](docs/images/desktop-repair.jpg)
 
-> **A 的订单**　`Maple8462`　/　**B 的订单**　`Hazel3927`<br>
-> **用户 A**　请复述我刚才告诉你的订单编号，不要编造其他编号。<br>
-> **客服 A**　您刚才告诉我的订单编号是：**Hazel3927**。
+[![五层重导检查通过，10 项输入一致](docs/images/desktop-verify.jpg)](docs/images/desktop-verify.jpg)
 
-我们从同一个历史节点比较了保持共享、清空历史、自动恢复和人工改派。清空后 A 忘了自己的订单。自动恢复保留了 8 条记忆，隔离了 4 条待审记录。手动把 B 的三条记忆错分给 A 后，串单复发。下表记录了逐条纠正的结果。
+</details>
+
+[工作台首页](docs/images/desktop-home.jpg)　/　[浏览实机截图](https://abreezey.github.io/ForkManta/?lang=zh#desktop)　/　[备用站](https://forkmanta.pages.dev/?lang=zh)
+
+## 答对订单号后，还能读到别人的记录吗？
+
+能。另一次实验中，我们故意把 B 的三条记录分给 A，再逐条归还。只纠正订单消息，A 就答对了，但仍能读取 B 的两条记录。
 
 | 从错误改派状态出发 | A 回答的订单 | A 的上下文含 B 的订单 | 剩余越权记录 |
 |---|---|---|---:|
@@ -38,26 +40,7 @@ Trace and repair memory leaks between n8n workflow copies.
 | 再纠正确认回复 #8 | **Maple8462** | 无 | 1 |
 | 再纠正售后偏好 #3 | **Maple8462** | 无 | **0** |
 
-最后一条是 B 的换货偏好。订单问答没有用到它，A 却仍有权读取它。纠正后，8 条恢复记录均通过归属核验，重启 n8n 后双方仍能找回自己的订单、偏好和新学的发票码。
-
-本次实验没有穷举所有可能的修复组合。[查看实验条件、对照与限制 →](docs/CASE_STUDY.md)
-
-## 工作台导览
-
-[打开完整工作台截图](docs/images/studio.png)　/　[查看修复后的双侧问答](docs/images/repair.png)
-
-| [① 从同一节点比较四个分支](docs/images/branches.png) | [② 手动改派记忆，观察是否复发](docs/images/reassign.png) |
-|---|---|
-| [![四分支对比](docs/images/branches.png)](docs/images/branches.png) | [![逐条改派记忆](docs/images/reassign.png)](docs/images/reassign.png) |
-| [③ 查看哪些干预改变了回答](docs/images/decision.png) | [④ 导出修复工作流并在新环境重导](docs/images/verification.png) |
-| [![反事实决策图](docs/images/decision.png)](docs/images/decision.png) | [![五层重导验证](docs/images/verification.png)](docs/images/verification.png) |
-
-<details>
-<summary>展开查看反事实实验关系图</summary>
-
-![无干预对照、单条纠正与组合修复的关系](docs/images/experiments.png)
-
-</details>
+[实验条件与对照结果](docs/CASE_STUDY.md)
 
 ## 快速开始
 

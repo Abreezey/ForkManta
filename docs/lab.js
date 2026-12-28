@@ -23,14 +23,42 @@ for (const row of records) {
   row.append(name, owner);
 }
 
+const views = [
+  ['home', '首页', 'Home', '工作台首页和内置实验', 'Desktop workbench and recorded cases'],
+  ['trace', '传播溯源', 'Trace', '原件 A 读取副本 B 的第 7 条记录', 'Agent A reads record #7 written by B'],
+  ['repair', '修复结果', 'Recovery', '恢复 8 条记忆，隔离 4 条，两侧分别答对订单号', 'Eight records restored, four quarantined. Both agents recall their own order.'],
+  ['verify', '重导验证', 'Re-import', '五层重导检查通过，10 项输入一致', 'All five re-import checks passed with 10 matching inputs']
+];
+let activeView = 1;
+function showView(index) {
+  activeView = index;
+  const [key, , , cn, en] = views[index];
+  const path = 'images/desktop-' + key + '.jpg';
+  el('original').href = path;
+  el('screen').src = path;
+  el('screen').alt = t(cn, en);
+  Array.from(el('views').children).forEach((button, i) => {
+    button.textContent = t(views[i][1], views[i][2]);
+    button.setAttribute('aria-pressed', String(index === i));
+  });
+}
+views.forEach((_, i) => {
+  const button = document.createElement('button');
+  button.onclick = () => showView(i);
+  el('views').append(button);
+});
+
 function render() {
+  put('desktopLink', t('工作台', 'Workbench'));
+  put('desktopTitle', t('桌面工作台', 'Desktop workbench'));
+  showView(activeView);
   document.documentElement.lang = t('zh-CN', 'en');
   document.title = t('ForkManta | n8n 记忆隔离实验室', 'ForkManta | n8n Memory Lab');
   put('language', t('English', '简体中文'));
   put('demoLink', t('实验回放', 'Replay'));
   put('checkLink', t('工作流检查', 'Workflow checker'));
   put('headline', t('n8n 记忆隔离实验室', 'n8n Memory Lab'));
-  put('intro', t('两份客服工作流共用了会话键。即使客服答对了订单号，它还能读到另一位客户的记录吗？', 'Two agents share a session key. Can one give the right answer while still reading the other customer’s data?'));
+  put('intro', t('追踪工作流副本之间的记忆串读。', 'Trace memory leaks between workflow copies.'));
   put('try', t('检查我的工作流', 'Check my workflow'));
   put('case', t('订单串读回放', 'Order mix-up replay'));
   put('answer', t('客户 A 的对话', 'Customer A’s conversation'));
@@ -39,7 +67,7 @@ function render() {
   put('prefix', t('你的订单号是 ', 'Your order number is '));
   put('suffix', t('。', '.'));
   put('focus', t('客户 B 的记忆归属', 'Who holds B’s records?'));
-  put('source', t('根据 n8n 模板 #5749 的隔离实验重现。使用合成订单和模拟对话展示实测结果，回放不调用模型。', 'Recreated from a sandbox run of n8n template #5749. Synthetic orders and illustrative dialogue show recorded results. No live model calls.'));
+  put('source', t('另一次 #5749 实验的合成订单回放，不调用模型。', 'A separate run of #5749 with synthetic orders. No live model calls.'));
   put('reportText', t('查看实验记录', 'View experiment'));
   el('report').href = repo + '/blob/main/docs/CASE_STUDY.md' + t('', '#english');
   put('install', t('安装完整版', 'Install ForkManta'));
@@ -50,13 +78,13 @@ function render() {
   put('mirror', onCloudflare ? t('切换至 GitHub Pages', 'Open on GitHub Pages') : t('切换至 Cloudflare', 'Open on Cloudflare'));
   el('mirror').href = base + '?lang=' + t('zh', 'en') + sectionHash();
   put('checkTitle', t('检查你的 n8n 工作流', 'Check your n8n workflow'));
-  put('scope', t('导入一份工作流，检查是否使用了固定会话键。也可以同时导入原件和副本，对比两份记忆配置。', 'Check one export for fixed session keys, or compare the memory settings of an original workflow and its copy.'));
+  put('scope', t('检查固定会话键，或对比原件和副本。', 'Check for fixed session keys or compare two workflows.'));
   put('drag', t('拖入一至两份 JSON 文件', 'Drop one or two JSON files here'));
   put('choose', t('选择文件', 'Choose files'));
   put('sample', t('试用示例', 'Try a sample'));
   put('clear', t('清空结果', 'Clear results'));
   put('output', t('检查结果', 'Results'));
-  put('privacy', t('文件仅在本页解析，不上传、不保存、不执行表达式。请使用脱敏副本，每份最多 5 MB。', 'Parsed locally in this tab. No uploads, storage or expression execution. Use sanitized copies up to 5 MB each.'));
+  put('privacy', t('文件仅在本地解析。请使用脱敏副本，每份最多 5 MB。', 'Files stay in your browser. Use sanitized exports up to 5 MB each.'));
   put('limits', t('仅静态检查 Simple Memory、Postgres Chat Memory 和 Redis Chat Memory。配置相同还需核对数据库、实际会话键和授权范围。', 'Static checks cover Simple Memory, Postgres Chat Memory and Redis Chat Memory. Verify the database, actual keys and access permissions separately.'));
   const labels = t(['错误改派', '归还订单', '归还回复', '归还偏好'], ['Misassigned', 'Return order', 'Return reply', 'Return preference']);
   Array.from(el('steps').children).forEach((button, i) => { button.textContent = labels[i]; });
@@ -207,7 +235,7 @@ el('lang').onclick = () => {
   render();
 };
 function sectionHash() {
-  return ['#demo', '#check'].includes(location.hash) ? location.hash : '';
+  return ['#desktop', '#demo', '#check'].includes(location.hash) ? location.hash : '';
 }
 window.addEventListener('hashchange', () => {
   el('mirror').hash = sectionHash();

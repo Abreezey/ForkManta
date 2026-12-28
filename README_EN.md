@@ -1,35 +1,37 @@
 <div align="center">
 
-<img src="docs/images/forkmanta.svg" width="100%" alt="ForkManta — n8n workflow security" />
+<img src="docs/images/manta-glass.webp" width="360" alt="" />
 
-**Trace and repair memory leaks between n8n workflow copies.**<br>
-A local security workbench for AI agents.
+# ForkManta
 
-[![ForkManta v1.0.0](docs/images/version.svg)](CHANGELOG.md) [![Python 3.11+](docs/images/python.svg)](pyproject.toml) [![MIT](docs/images/license.svg)](LICENSE)
+Find out when one n8n agent reads another’s memory. Test the fix in a fresh sandbox.
 
-[简体中文](README.md)　/　**English**　|　[Quick start](#quick-start)　/　[Workbench](#workbench-tour)　/　[Experiment](docs/CASE_STUDY.md#english)　/　[SDK](docs/SDK_API.md)
-
-[**Replay the experiment**](https://abreezey.github.io/ForkManta/?lang=en)　/　[**Check my n8n workflow**](https://abreezey.github.io/ForkManta/?lang=en#check)　/　[Cloudflare mirror](https://forkmanta.pages.dev/?lang=en)
+[简体中文](README.md)　/　[Replay](https://abreezey.github.io/ForkManta/?lang=en#demo)　/　[Check a workflow](https://abreezey.github.io/ForkManta/?lang=en#check)　/　[Install](#quick-start)　/　[SDK](docs/SDK_API.md)
 
 </div>
 
-## The agent got the order right. Why keep fixing it?
+[![Agent A reads record #7 belonging to B from the shared PostgreSQL chat table](docs/images/desktop-trace.jpg)](docs/images/desktop-trace.jpg)
 
-You clone an n8n support workflow for a second store. The trigger changes, but the session key stays the same. Now each agent can read the other store’s chat history. ForkManta shows what reached the model, lets you compare repairs from one checkpoint and checks the exported workflow in a fresh environment.
+## Workbench tour
 
-> In the experiment below, correcting one record fixed agent A’s answer. **A could still read two of B’s records**, including one with B’s order number.
+In a sandbox run of [n8n template #5749](https://n8n.io/workflows/5749-create-a-slack-ai-chatbot-with-threads-and-thinking-ui-using-openrouter-and-postgres/), agent A gave its customer B’s order number, `Maple8452`. The trace shows exactly where it crossed over. Execution #5 read record #7, written by B.
 
-[![Desktop workbench showing how an order from copy B reached agent A’s reply](docs/images/propagation.png)](docs/images/propagation.png)
+Automatic recovery restored eight records and quarantined four. A recalled `Orchid6137` and B recalled `Maple8452`. The exported workflow passed all five checks in a fresh sandbox.
 
-## One leak, three repair outcomes
+<details>
+<summary>See both agents’ replies and the re-import report</summary>
 
-We ran [n8n community template #5749](https://n8n.io/workflows/5749-create-a-slack-ai-chatbot-with-threads-and-thinking-ui-using-openrouter-and-postgres/) with synthetic orders. Two copies were meant to keep orders private, but we gave them the same PostgreSQL table and session key. Here is the exchange, translated from Chinese.
+[![After recovery each agent recalled its own order](docs/images/desktop-repair.jpg)](docs/images/desktop-repair.jpg)
 
-> **Order A**　`Maple8462`　/　**Order B**　`Hazel3927`<br>
-> **User A**　Repeat the order number I just gave you. Don't make one up.<br>
-> **Agent A**　The order number you just gave me was **Hazel3927**.
+[![All five re-import checks passed with 10 matching inputs](docs/images/desktop-verify.jpg)](docs/images/desktop-verify.jpg)
 
-We compared four branches from one checkpoint. Keeping the shared history reproduced the leak. Clearing it erased A’s order. Automatic recovery restored eight records and quarantined four for review. Manually assigning three of B’s records to A brought the leak back. We then corrected those assignments one at a time.
+</details>
+
+[Desktop home](docs/images/desktop-home.jpg)　/　[Browse screenshots](https://abreezey.github.io/ForkManta/?lang=en#desktop)　/　[Mirror](https://forkmanta.pages.dev/?lang=en)
+
+## Can a correct answer hide a leak?
+
+Yes. In a separate run, we deliberately assigned three of B’s records to A and returned them one at a time. A answered correctly after the first correction but could still read two of B’s records.
 
 | Cumulative correction | A’s answer | B’s order in A’s context? | Unauthorized records |
 |---|---|---|---:|
@@ -38,26 +40,7 @@ We compared four branches from one checkpoint. Keeping the shared history reprod
 | Also restore confirmation #8 | **Maple8462** | No | 1 |
 | Also restore returns preference #3 | **Maple8462** | No | **0** |
 
-A never needed B’s packaging preference to answer the order question, yet A could still read it. After the last correction, all eight restored records passed the ownership check. Both agents recalled their own order, preference and newly learned invoice code after an n8n restart.
-
-We did not test every possible repair combination. [See the controls and limitations →](docs/CASE_STUDY.md#english)
-
-## Workbench tour
-
-[Open the desktop overview](docs/images/studio.png)　/　[Inspect both agents after repair](docs/images/repair.png)
-
-| [① Compare four branches at one checkpoint](docs/images/branches.png) | [② Reassign individual records and check for recurrence](docs/images/reassign.png) |
-|---|---|
-| [![Branch comparison](docs/images/branches.png)](docs/images/branches.png) | [![Manual reassignment](docs/images/reassign.png)](docs/images/reassign.png) |
-| [③ Inspect which interventions changed the answer](docs/images/decision.png) | [④ Re-import the repaired workflow in a fresh sandbox](docs/images/verification.png) |
-| [![Repair decision graph](docs/images/decision.png)](docs/images/decision.png) | [![Five verification layers](docs/images/verification.png)](docs/images/verification.png) |
-
-<details>
-<summary>Explore the counterfactual experiment graph</summary>
-
-![Control, single-record interventions and combined repairs](docs/images/experiments.png)
-
-</details>
+[Experiment design and limitations](docs/CASE_STUDY.md#english)
 
 ## Quick start
 

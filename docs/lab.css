@@ -12,6 +12,14 @@
   background: var(--paper);
   scroll-padding-top: 64px;
 }
+
+.showcase { padding-block: 32px; }
+#views { display: flex; padding: 4px; background: #e9e9ec; border-radius: 13px; }
+#views button { padding: 7px 20px; font-size: 14px; border-radius: 9px; color: var(--muted); }
+#views button:hover { color: var(--ink); }
+#views button[aria-pressed=true] { background: white; color: var(--ink); box-shadow: 0 1px 4px #0002; font-weight: 600; }
+#original { display: block; border-radius: 18px; overflow: hidden; cursor: zoom-in; box-shadow: 0 12px 36px #14254410, 0 0 0 1px #1425440c; }
+#screen { display: block; width: 100%; height: auto; }
 body, h1, h2, h3, p, ul { margin: 0; }
 body { min-width: 940px; }
 .wrap { width: min(90%, 1100px); margin-inline: auto; }
